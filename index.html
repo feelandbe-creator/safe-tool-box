@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안심 도구함 — 서버 전송 0건, 브라우저에서만 처리하는 한국형 웹 도구 9종</title>
+  <meta name="description" content="PDF 병합·개인정보 마스킹·한글 워터마크·페이지 편집, HWPX→Markdown 변환, 신분증 모자이크·이미지 압축·엑셀 CSV 한글 깨짐 복구·글자수 세기까지. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 안심 도구 모음.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="안심 도구함">
+  <meta property="og:title" content="안심 도구함 — 서버 전송 0건, 브라우저에서만 처리하는 한국형 웹 도구 9종">
+  <meta property="og:description" content="PDF 병합·개인정보 마스킹·한글 워터마크·페이지 편집, HWPX→Markdown 변환, 신분증 모자이크·이미지 압축·엑셀 CSV 한글 깨짐 복구·글자수 세기까지. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 안심 도구 모음.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "안심 도구함",
+      "alternateName": "Safe Tool Box",
+      "url": "https://feelandbe-creator.github.io/safe-tool-box/",
+      "inLanguage": "ko-KR",
+      "description": "파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 유틸리티 모음"
+    },
+    {
+      "@type": "Organization",
+      "name": "안심 도구함",
+      "founder": {
+        "@type": "Person",
+        "name": "박정준"
+      },
+      "email": "j2doc@naver.com"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="안심 도구함 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>안심 도구함</strong><small>Safe Tool Box</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#tools" aria-current="page">도구 전체</a>
+        <a href="index.html#guide">사용법·FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg> 100% 브라우저 내 처리 · 서버 전송 0건</span>
+          <h1>파일은 내 컴퓨터를<br><em>떠나지 않습니다.</em></h1>
+          <p class="hero-lead">PDF 병합·개인정보 가림·HWPX→Markdown 변환·이미지 압축·엑셀 한글 깨짐 복구까지 — 설치 없이, 회원가입 없이 브라우저에서 끝내는 한국형 안심 도구 9가지.</p>
+          <div class="hero-cta">
+            <a class="btn primary big" href="#tools">도구 둘러보기</a>
+            <a class="btn ghost big" href="#why">어떻게 안전한가요?</a>
+          </div>
+          <ul class="hero-points">
+            <li>파일 업로드 없음</li>
+            <li>외부 CDN·추적 없음</li>
+            <li>오프라인 동작</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="console-card">
+            <div class="console-head"><span class="console-dots"><i></i><i></i><i></i></span><span class="console-title">local-only · 이 브라우저 안에서만</span></div>
+            <div class="console-row"><span>업로드된 파일</span><strong class="ok">0개</strong></div>
+            <div class="console-row"><span>서버 전송 데이터</span><strong class="ok">0 KB</strong></div>
+            <div class="console-row"><span>외부 요청</span><strong class="ok">0건</strong></div>
+            <div class="console-row"><span>처리 위치</span><strong>내 기기의 브라우저</strong></div>
+            <div class="console-ok">
+              <span>🔒</span>
+              <div><strong>파일이 서버로 전송되지 않았습니다</strong><small>이 화면의 모든 계산은 지금 보고 있는 탭의 메모리에서 실행됩니다.</small></div>
+            </div>
+          </div>
+          <span class="float-chip fc-1">📄 PDF 도구 4종</span>
+          <span class="float-chip fc-2">📝 HWPX → Markdown</span>
+          <span class="float-chip fc-3">📊 CSV · 글자수</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="trust-strip" aria-label="안심 포인트">
+        <div class="trust-item"><span class="trust-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg></span><div><strong>서버 전송 0건</strong><small>파일은 업로드되지 않습니다</small></div></div>
+        <div class="trust-item"><span class="trust-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span><div><strong>설치 · 회원가입 없음</strong><small>열자마자 바로 사용</small></div></div>
+        <div class="trust-item"><span class="trust-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5a15 15 0 0 1 19 0"/><path d="M5.5 13a10.5 10.5 0 0 1 13 0"/><path d="M8.5 16.5a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="0.9" fill="currentColor"/><path d="M3 3l18 18"/></svg></span><div><strong>오프라인 동작</strong><small>외부 CDN · 폰트 요청 없음</small></div></div>
+        <div class="trust-item"><span class="trust-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15h4"/></svg></span><div><strong>무료 · 제한 없음</strong><small>워터마크 · 횟수 제한 없음</small></div></div>
+      </div>
+    </div>
+
+    <section class="section" id="tools">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Tools · 도구 9종</span>
+          <h2>무엇을 도와드릴까요?</h2>
+          <p>서류 제출·개인정보 보호·문서 변환·행정 업무에서 자주 막히는 순간을 브라우저 안에서 바로 해결합니다. 모든 도구는 각각 별도 페이지로 열리고, 결과물은 내 컴퓨터로만 저장됩니다.</p>
+        </div>
+
+        <h3 class="group-title"><span class="dot red"></span>PDF 도구 <small>서류 제출 전에 한 번에 정리</small></h3>
+        <div class="tool-grid">
+        <a class="tool-card" href="pdf-merge.html" aria-label="PDF 병합 사용하기">
+          <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+          <h3>PDF 병합</h3>
+          <p>PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 합칩니다.</p>
+          <div class="tool-tags"><span>PDF</span><span>JPG</span><span>PNG</span><span>순서 변경</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        <a class="tool-card" href="pdf-mask.html" aria-label="PDF 개인정보 영구 마스킹 사용하기">
+          <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
+          <h3>PDF 개인정보 영구 마스킹</h3>
+          <p>주민번호·계좌번호를 드래그해 가리고, 고해상도 이미지로 평탄화해 원본 글자를 제거합니다.</p>
+          <div class="tool-tags"><span>PDF</span><span>개인정보</span><span>모자이크</span><span>평탄화</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        <a class="tool-card" href="pdf-watermark.html" aria-label="PDF 제출용 한글 워터마크 사용하기">
+          <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.2 17.6 15.8 10"/><path d="M8.2 13.4 10.8 10.8"/></svg></span>
+          <h3>PDF 제출용 한글 워터마크</h3>
+          <p>제출용 문구를 대각선 반투명 워터마크로 모든 페이지에 넣습니다. 한글도 깨지지 않습니다.</p>
+          <div class="tool-tags"><span>PDF</span><span>워터마크</span><span>한글</span><span>제출용</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        </div>
+
+        <h3 class="group-title"><span class="dot teal"></span>문서 변환 · 편집 <small>한글 · CSV · PDF 문서를 원하는 형식으로</small></h3>
+        <div class="tool-grid">
+        <a class="tool-card" href="pdf-edit.html" aria-label="PDF 페이지 편집 사용하기">
+          <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+          <h3>PDF 페이지 편집</h3>
+          <p>페이지 썸네일을 보며 순서를 바꾸고, 90° 회전하거나 필요 없는 페이지를 삭제합니다.</p>
+          <div class="tool-tags"><span>PDF</span><span>페이지 순서</span><span>회전</span><span>삭제</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        <a class="tool-card" href="hwpx-markdown.html" aria-label="HWPX → Markdown 변환기 사용하기">
+          <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/><path d="m11.5 18.6 3.2-2.2 3.2 2.2"/></svg></span>
+          <h3>HWPX → Markdown 변환기</h3>
+          <p>한글 HWPX 문서를 제목·표·목록 구조를 유지한 Markdown으로 바꿔 AI에 붙여넣기 좋게 만듭니다.</p>
+          <div class="tool-tags"><span>HWPX</span><span>한글</span><span>Markdown</span><span>AI</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        <a class="tool-card" href="csv-fix.html" aria-label="엑셀 한글 깨짐 CSV 복구 사용하기">
+          <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+          <h3>엑셀 한글 깨짐 CSV 복구</h3>
+          <p>깨진 CSV의 인코딩을 자동 감지해 엑셀에서 한글이 깨지지 않는 UTF-8 BOM CSV로 바꿉니다.</p>
+          <div class="tool-tags"><span>CSV</span><span>엑셀</span><span>UTF-8 BOM</span><span>CP949</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        </div>
+
+        <h3 class="group-title"><span class="dot green"></span>이미지 · 텍스트 도구 <small>사진과 글을 안전하게 다듬기</small></h3>
+        <div class="tool-grid">
+        <a class="tool-card" href="image-mask.html" aria-label="이미지 개인정보 가리기 사용하기">
+          <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.3" cy="9.4" r="1.5"/><path d="m4 17 4.8-4.2 3.6 3.1 2.4-2 4.2 3.3"/><rect x="12.6" y="13.4" width="6.4" height="4.2" rx="0.7" fill="currentColor" stroke="none"/></svg></span>
+          <h3>이미지 개인정보 가리기</h3>
+          <p>신분증·계약서·사진의 개인정보를 드래그해 가리고 EXIF를 자동 제거해 저장합니다.</p>
+          <div class="tool-tags"><span>이미지</span><span>신분증</span><span>모자이크</span><span>EXIF 제거</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        <a class="tool-card" href="image-compress.html" aria-label="이미지 용량 줄이기 · 크기 조절 사용하기">
+          <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+          <h3>이미지 용량 줄이기 · 크기 조절</h3>
+          <p>품질·크기를 조절해 이미지 용량을 줄이고 JPG·PNG·WebP로 변환합니다. EXIF도 제거합니다.</p>
+          <div class="tool-tags"><span>이미지</span><span>압축</span><span>크기 조절</span><span>WebP</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        <a class="tool-card" href="text-clean.html" aria-label="글자수 세기 · 텍스트 정리 사용하기">
+          <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+          <h3>글자수 세기 · 텍스트 정리</h3>
+          <p>글자수(공백 포함·제외)를 실시간으로 세고 공백·줄바꿈·특수문자를 한 번에 정리합니다.</p>
+          <div class="tool-tags"><span>글자수</span><span>자기소개서</span><span>공백 정리</span><span>특수문자</span></div>
+          <span class="tool-open">바로 사용하기 →</span>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Why Safe · 안심 원리</span>
+          <h2>왜 ‘서버 전송 0건’인가요?</h2>
+          <p>온라인 도구는 보통 파일을 서버로 올려 처리합니다. 안심 도구함은 모든 처리를 <b>지금 보고 있는 탭의 브라우저</b>가 직접 수행합니다. 서버에는 파일이 전달될 곳이 없습니다.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-num">1</div>
+            <h3>파일이 어디로도 가지 않습니다</h3>
+            <p>파일을 선택하면 서버로 업로드되지 않고 지금 보고 있는 탭의 메모리에서만 읽습니다. 브라우저 개발자 도구(F12)의 <b>네트워크 탭</b>에서도 파일 전송 요청이 0건인 것을 직접 확인할 수 있습니다.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-num">2</div>
+            <h3>외부 CDN · 분석 스크립트가 없습니다</h3>
+            <p>폰트, 아이콘, PDF 처리 라이브러리(pdf-lib · PDF.js)까지 모두 이 사이트 폴더 안에 들어 있습니다. 페이지를 열어도 외부 서버와 통신하지 않아 추적·유출 통로가 없습니다.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-num">3</div>
+            <h3>인터넷이 끊겨도 그대로 동작합니다</h3>
+            <p>한 번 열어 둔 페이지는 비행기 모드에서도 모든 기능이 작동합니다. 회원가입·설치·앱 권한 요청도 없고, 사용 횟수나 용량 제한도 없습니다.</p>
+          </div>
+        </div>
+        <div class="steps-flow" aria-label="동작 순서">
+          <div class="step-card"><span class="step-num">1</span><div><strong>파일 선택</strong><span>브라우저가 내 컴퓨터에서 파일을 읽습니다. 업로드가 아닙니다.</span></div></div>
+          <div class="step-card"><span class="step-num">2</span><div><strong>이 브라우저 안에서 처리</strong><span>Canvas · WebAssembly · 로컬 라이브러리로 이 탭의 메모리에서 계산합니다.</span></div></div>
+          <div class="step-card"><span class="step-num">3</span><div><strong>결과 저장 — 끝</strong><span>완성된 파일은 내 다운로드 폴더로만 저장됩니다.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Guide · 사용법 &amp; FAQ</span>
+          <h2>도구별 사용 방법과 자주 묻는 질문</h2>
+          <p>처음 쓰는 도구라면 항목을 펼쳐 3단계 사용법을 확인하세요. 각 도구 페이지에는 더 자세한 설명과 전체 FAQ가 있습니다.</p>
+        </div>
+        <div class="home-guide">
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico red" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+            <span class="hg-head"><strong>PDF 병합</strong><span class="hg-tag">PDF 도구</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>PDF · JPG · PNG · WebP 파일을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. 여러 개를 한 번에 고를 수 있습니다.</li><li>목록에서 ↑ ↓ 버튼이나 드래그로 병합 순서를 바꿉니다. 이미지는 긴 변 방향에 맞춰 A4 페이지에 비율을 유지해 배치됩니다.</li><li>저장 파일 이름을 확인하고 ‘PDF로 병합 · 다운로드’를 누릅니다.</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 파일이 서버로 전송되나요?</b>아니요. 파일은 브라우저가 읽어 이 탭의 메모리 안에서만 합칩니다. 브라우저 개발자 도구(F12)의 <b>네트워크 탭</b>에서도 파일 전송 요청이 0건인 것을 직접 확인할 수 있습니다.</p><p><b>Q. 한 번에 몇 개까지 합칠 수 있나요?</b>파일 개수 제한은 없습니다. 다만 아주 큰 PDF를 수십 개 합치면 컴퓨터 메모리를 많이 사용하므로, 나눠서 병합하는 것이 좋습니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="pdf-merge.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico red" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
+            <span class="hg-head"><strong>PDF 개인정보 영구 마스킹</strong><span class="hg-tag">PDF 도구</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>마스킹할 PDF를 선택합니다. 불러오면 페이지마다 미리보기가 나타납니다.</li><li>가림 방식을 ‘검은색 박스’ 또는 ‘모자이크’로 고르고, 페이지 위에서 주민등록번호·계좌번호 등 가릴 부분을 드래그합니다.</li><li>잘못 그렸다면 ↶ 실행취소 또는 가림 영역의 × 버튼으로 지웁니다. (Ctrl/⌘ + Z도 됩니다)</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 가린 부분은 나중에 복원할 수 없나요?</b>네. 저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 <b>원본 글자 데이터(텍스트 레이어)를 남기지 않습니다</b>. 새 PDF에는 가린 부분의 글자가 데이터로 존재하지 않으므로 복원할 수 없습니다.</p><p><b>Q. 검은색 박스와 모자이크는 어떻게 다른가요?</b>검은색 박스는 영역을 완전한 검정으로 덮어 가장 확실합니다. 모자이크는 영역을 블록 단위 평균색으로 뭉개 글자가 읽히지 않게 하면서 문서의 모양은 덜 가립니다. 주민등록번호·계좌번호처럼 민감한 번호는 <b>검은색 박스</b>를 권장합니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="pdf-mask.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico red" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.2 17.6 15.8 10"/><path d="M8.2 13.4 10.8 10.8"/></svg></span>
+            <span class="hg-head"><strong>PDF 제출용 한글 워터마크</strong><span class="hg-tag">PDF 도구</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>워터마크를 넣을 PDF를 선택하면 미리보기가 나타납니다.</li><li>문구를 입력하거나 프리셋(은행 제출용 · 관공서 제출용 등)을 클릭합니다. 색상·투명도·배치(대각선 1줄 또는 2×3 반복)를 고릅니다.</li><li>미리보기에서 페이지를 넘겨가며 배치를 확인합니다. 저장 결과와 같은 좌표로 미리 보여 줍니다.</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 한글이 깨지지 않나요?</b>네. 워터마크 문구를 브라우저의 <b>시스템 한글 폰트로 캔버스에 그린 뒤 투명 PNG 이미지</b>로 PDF 페이지 위에 얹습니다. 별도의 한글 폰트 파일을 서버에서 받지 않으며, 글자가 깨지는 폰트 임베딩 문제가 없습니다.</p><p><b>Q. 원본 PDF의 글자는 그대로인가요?</b>네. 원본 페이지는 그대로 두고 위에 반투명 워터마크 이미지만 추가하므로 원본 텍스트와 벡터가 유지됩니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="pdf-watermark.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico red" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+            <span class="hg-head"><strong>PDF 페이지 편집</strong><span class="hg-tag">문서 변환 · 편집</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>편집할 PDF를 선택하면 페이지마다 썸네일이 나타납니다.</li><li>카드를 끌어다 놓거나 ← → 버튼으로 페이지 순서를 바꿉니다.</li><li>↻ 90° 버튼으로 페이지를 시계 방향으로 회전하고, ✕ 버튼으로 필요 없는 페이지를 삭제합니다. (최소 1페이지는 남아야 합니다)</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 회전은 저장된 각도로 반영되나요?</b>네. 페이지의 회전(/Rotate) 값을 누적해 저장하므로 PDF 뷰어나 인쇄에서도 회전된 방향으로 보입니다. 원본 텍스트와 벡터는 그대로 유지됩니다.</p><p><b>Q. 페이지를 잘못 삭제했어요.</b>저장하기 전이라면 <b>‘↶ 처음 상태로’</b>를 누르면 원래 순서·회전·삭제 상태로 돌아갑니다. 원본 파일은 수정되지 않으니 파일을 다시 불러와도 됩니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="pdf-edit.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico teal" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/><path d="m11.5 18.6 3.2-2.2 3.2 2.2"/></svg></span>
+            <span class="hg-head"><strong>HWPX → Markdown 변환기</strong><span class="hg-tag">문서 변환 · 편집</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>변환할 .hwpx 파일을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. (구형 .hwp 파일은 한글에서 ‘다른 이름으로 저장 → HWPX’로 저장한 뒤 사용하세요)</li><li>제목 스타일·굵은 글씨·표·목록·각주 구조를 유지한 Markdown으로 자동 변환됩니다. 결과는 왼쪽 Markdown 영역에 표시됩니다.</li><li>Markdown을 직접 수정하면 오른쪽 미리보기가 바로 반영됩니다.</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 파일이 서버로 올라가나요?</b>아니요. 변환은 전부 이 브라우저 안에서 일어납니다. ZIP 해제에는 브라우저 내장 기능(DecompressionStream)을, XML 분석과 Markdown 변환에는 순수 JavaScript만 사용하므로 인터넷 연결을 끊고도 동작합니다.</p><p><b>Q. .hwp 파일도 되나요?</b>구형 .hwp는 바이너리 형식이라 아직 직접 변환할 수 없습니다. 한글에서 파일을 열고 <b>파일 → 다른 이름으로 저장 → 파일 형식: HWPX</b>로 저장한 뒤, 그 .hwpx 파일을 넣어 주세요. .hwp 파일을 넣으면 이 안내가 표시됩니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="hwpx-markdown.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico green" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.3" cy="9.4" r="1.5"/><path d="m4 17 4.8-4.2 3.6 3.1 2.4-2 4.2 3.3"/><rect x="12.6" y="13.4" width="6.4" height="4.2" rx="0.7" fill="currentColor" stroke="none"/></svg></span>
+            <span class="hg-head"><strong>이미지 개인정보 가리기</strong><span class="hg-tag">이미지 · 텍스트 도구</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>신분증·계약서·사진 등 가릴 이미지(JPG · PNG · WebP)를 선택합니다.</li><li>가림 방식을 ‘검은 박스’ · ‘모자이크’ · ‘블러’ 중에서 고르고, 강도 슬라이더로 모자이크 블록 크기나 블러 반경을 조절합니다.</li><li>이미지 위에서 개인정보 부분을 드래그합니다. 영역마다 방식을 바꿔 여러 곳을 가릴 수 있습니다.</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 모자이크와 블러 중 어떤 것이 더 안전한가요?</b>둘 다 글자를 읽기 어렵게 만들지만, 블러는 반경이 작으면 형태가 남아 복원될 여지가 있습니다. 번호·주민등록번호처럼 확실히 가려야 하는 정보는 <b>‘검은 박스’</b>를 권장하고, 모자이크·블러는 강도를 충분히 높여 사용하세요.</p><p><b>Q. EXIF·위치정보가 정말 제거되나요?</b>네. 저장할 때 이미지를 캔버스에 다시 그려 PNG·JPG로 새로 인코딩하므로 촬영 시각, GPS 좌표, 기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="image-mask.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico green" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+            <span class="hg-head"><strong>이미지 용량 줄이기 · 크기 조절</strong><span class="hg-tag">이미지 · 텍스트 도구</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>압축할 이미지를 선택합니다. 원본 크기와 미리보기가 나타나고 압축 후 용량이 자동으로 계산됩니다.</li><li>출력 형식(JPG · PNG · WebP)과 품질, 최대 크기(긴 변 기준)를 고릅니다. 필요하면 ‘직접 입력’으로 가로·세로 픽셀을 정합니다.</li><li>‘EXIF · GPS 위치정보 제거’ 옵션을 확인합니다. (기본: 제거)</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 화질은 얼마나 유지되나요?</b>JPG·WebP는 품질 슬라이더로 조절합니다. 80% 정도면 눈으로 구분하기 어려우면서 용량을 크게 줄일 수 있습니다. 글자 위주의 스크린샷은 PNG나 품질 90% 이상을 권장합니다.</p><p><b>Q. PNG에서 JPG로 바꾸면 투명 배경이 어떻게 되나요?</b>JPG는 투명을 지원하지 않으므로 <b>흰색 배경으로 채워집니다</b>. 투명 배경이 필요하면 PNG나 WebP를 선택하세요.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="image-compress.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico teal" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+            <span class="hg-head"><strong>엑셀 한글 깨짐 CSV 복구</strong><span class="hg-tag">문서 변환 · 편집</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>엑셀에서 한글이 깨진 CSV 파일을 끌어다 놓거나 클릭해서 선택합니다.</li><li>자동으로 인코딩을 감지합니다. (UTF-8 BOM / UTF-8 / EUC-KR·CP949 / UTF-16)</li><li>변환될 표 미리보기에서 한글이 정상인지 확인합니다. 저장 형식은 기본 ‘UTF-8 + BOM(엑셀 권장)’입니다.</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 왜 엑셀에서 한글이 깨지나요?</b>윈도우 한국어 엑셀은 CSV를 열 때 기본적으로 <b>CP949(EUC-KR 계열)</b> 인코딩으로 읽습니다. 파일이 UTF-8(BOM 없음)이면 한글 바이트를 잘못 해석해 ‘Ã¬â€¹œìš¸’처럼 깨집니다. 파일 앞에 <b>BOM(EF BB BF)</b>을 붙이면 엑셀이 UTF-8로 인식해 정상 표시됩니다.</p><p><b>Q. BOM(바이트 순서 표시)이 뭐예요?</b>파일 맨 앞에 붙는 3바이트 표식으로, ‘이 파일은 UTF-8이다’라고 알려 주는 역할을 합니다. 엑셀은 이 표식이 있어야 CSV를 UTF-8로 읽습니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="csv-fix.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span class="tool-ico violet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+            <span class="hg-head"><strong>글자수 세기 · 텍스트 정리</strong><span class="hg-tag">이미지 · 텍스트 도구</span></span>
+            <span class="faq-arrow" aria-hidden="true">+</span>
+          </summary>
+          <div class="hg-body">
+            <div class="hg-col">
+              <h4>사용 방법</h4>
+              <ol class="hg-steps"><li>정리할 글을 입력하거나 붙여 넣습니다. 글자 수(공백 포함·제외), 단어 수, 줄 수, 문장 수, UTF-8 용량이 실시간으로 계산됩니다.</li><li>필요한 정리 버튼을 누릅니다 — ‘공백 정리’, ‘빈 줄 제거’, ‘줄바꿈 → 공백’, ‘특수문자 제거’, 또는 ‘모두 적용’.</li><li>목표 글자수를 입력하면 남은 글자 수(또는 초과 글자 수)를 알려 줍니다.</li></ol>
+            </div>
+            <div class="hg-col">
+              <h4>자주 묻는 질문</h4>
+              <div class="hg-faq"><p><b>Q. 글자 수는 어떻게 세나요?</b>글자 수(공백 포함)는 공백과 줄바꿈까지 포함한 유니코드 글자 수입니다. ‘공백 제외’는 스페이스·탭·줄바꿈을 뺀 수, ‘단어 수’는 공백으로 구분한 어절 수입니다. 자기소개서 글자수 기준(공백 포함/제외)을 그대로 확인할 수 있습니다.</p><p><b>Q. ‘특수문자 제거’는 무엇을 지우나요?</b>‘기본 문장부호 유지’ 모드는 마침표·쉼표·물음표·괄호·따옴표 같은 문장부호는 남기고 이모지·★·♥·■ 같은 장식 기호를 지웁니다. ‘글자·숫자만 남기기’ 모드는 한글·영문·숫자·공백 외의 모든 문자를 지웁니다.</p></div>
+            </div>
+          </div>
+          <div class="hg-more"><a class="link-btn" href="text-clean.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
+        </details>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h2>파일, 남에게 보내지 말고 내 브라우저에서 정리하세요.</h2>
+            <p>PDF 병합부터 개인정보 가림, HWPX→Markdown 변환, CSV 한글 깨짐 복구까지 — 설치 없이 지금 바로 시작할 수 있습니다.</p>
+          </div>
+          <a class="btn big light" href="pdf-merge.html">PDF 병합 시작하기 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>안심 도구함</strong><small>Safe Tool Box</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>안심 도구함</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN 없음</span>
+    </div>
+  </footer>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF 병합 — PDF · JPG · PNG 파일 합치기 | 안심 도구함</title>
+  <meta name="description" content="여러 PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 병합합니다. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 PDF 합치기 도구.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="안심 도구함">
+  <meta property="og:title" content="PDF 병합 — PDF · JPG · PNG 파일 합치기 | 안심 도구함">
+  <meta property="og:description" content="여러 PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 병합합니다. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 PDF 합치기 도구.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF 병합 — 안심 도구함",
+      "url": "https://feelandbe-creator.github.io/safe-tool-box/pdf-merge.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "모든 최신 웹 브라우저 (Chrome · Edge · Safari · Firefox)",
+      "inLanguage": "ko-KR",
+      "description": "여러 PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 병합합니다. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 PDF 합치기 도구.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "안심 도구함"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 파일은 브라우저가 읽어 이 탭의 메모리 안에서만 합칩니다. 브라우저 개발자 도구(F12)의 네트워크 탭에서도 파일 전송 요청이 0건인 것을 직접 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한 번에 몇 개까지 합칠 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일 개수 제한은 없습니다. 다만 아주 큰 PDF를 수십 개 합치면 컴퓨터 메모리를 많이 사용하므로, 나눠서 병합하는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미지도 PDF로 합칠 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. JPG · PNG · WebP 이미지를 추가하면 긴 변 방향에 맞춰 A4 페이지(가로 사진은 가로 방향)에 비율을 유지해 배치합니다. 너무 큰 사진은 3000px로 자동 축소해 PDF 용량을 관리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암호가 걸린 PDF도 합칠 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "암호(비밀번호)로 열기가 제한된 PDF는 열 수 없습니다. 비밀번호를 먼저 해제한 뒤 추가해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "병합한 PDF의 텍스트도 살아 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. PDF 페이지는 원본 그대로 복사하므로 글자와 벡터가 유지되어 검색과 복사가 됩니다. (이미지로 추가한 JPG·PNG는 이미지 그대로 들어갑니다.)"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="안심 도구함 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>안심 도구함</strong><small>Safe Tool Box</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#tools">도구 전체</a>
+        <a href="index.html#guide">사용법·FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="tool-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="위치 경로">
+          <a href="index.html">홈</a><span class="sep">›</span>
+          <a href="index.html#tools">PDF 도구</a><span class="sep">›</span>
+          <span class="cur">PDF 병합</span>
+        </nav>
+        <div class="tool-title-row">
+          <span class="tool-title-ico red"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+          <div>
+            <h1>PDF 병합 — PDF · JPG · PNG를 순서대로 하나로</h1>
+            <p class="tool-lead">여러 PDF와 JPG·PNG·WebP 이미지를 원하는 순서로 하나의 PDF로 합칩니다. 파일은 서버로 전송되지 않고 지금 이 브라우저 안에서만 처리됩니다.</p>
+            <div class="chip-row"><span class="chip green">🔒 100% 브라우저 처리</span><span class="chip">파일 수 제한 없음</span><span class="chip">이미지 → A4 자동 배치</span><span class="chip plain">회원가입 없음</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-shell" aria-label="PDF 병합 도구">
+      <div class="wrap">
+        <div class="dropzone" id="merge-drop" tabindex="0" role="button" aria-label="PDF 또는 이미지 파일 선택">
+          <div class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          </div>
+          <p class="dz-title">PDF · JPG · PNG 파일을 여기에 끌어다 놓거나 <span class="dz-link">클릭해서 선택</span></p>
+          <p class="dz-sub">여러 파일 선택 가능 · 추가한 순서대로 병합되며, 아래 목록에서 순서를 바꿀 수 있습니다</p>
+          <span class="btn primary dz-cta">파일 선택</span>
+          <input type="file" id="merge-input" multiple accept=".pdf,application/pdf,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        </div>
+
+        <div id="merge-workspace" class="workspace" hidden>
+          <div class="card list-card">
+            <div class="list-head">
+              <h3>병합 순서 <span class="count-pill" id="merge-count">0개 파일</span></h3>
+              <span class="list-hint">항목을 끌어서 순서를 바꿀 수 있습니다 · <button type="button" class="link-btn" id="merge-clear">목록 비우기</button></span>
+            </div>
+            <ol class="file-list" id="merge-list"></ol>
+            <div class="action-row">
+              <label class="field grow" for="merge-filename">
+                <span>저장 파일 이름</span>
+                <input type="text" id="merge-filename" value="병합문서.pdf" maxlength="80" autocomplete="off" spellcheck="false">
+              </label>
+              <button type="button" class="btn primary big" id="merge-run">PDF로 병합 · 다운로드</button>
+            </div>
+          </div>
+          <div id="merge-result" class="result-card" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool-article">
+        <section aria-labelledby="sec-howto">
+          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+          <ol class="guide-steps">
+            <li><b>PDF · JPG · PNG · WebP 파일</b>을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. 여러 개를 한 번에 고를 수 있습니다.</li>
+            <li>목록에서 <b>↑ ↓ 버튼이나 드래그</b>로 병합 순서를 바꿉니다. 이미지는 긴 변 방향에 맞춰 A4 페이지에 비율을 유지해 배치됩니다.</li>
+            <li><b>저장 파일 이름</b>을 확인하고 <b>‘PDF로 병합 · 다운로드’</b>를 누릅니다.</li>
+            <li>브라우저가 새 PDF를 바로 다운로드합니다. 결과 카드의 <b>‘다시 다운로드’</b>로 다시 받을 수도 있습니다.</li>
+          </ol>
+          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+        </section>
+
+        <section aria-labelledby="sec-usecase">
+          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+          <ul class="tip-list">
+            <li><b>은행·관공서 제출 서류</b>를 한 파일로 합칠 때</li>
+            <li>여러 장으로 나뉜 <b>계약서·영수증 스캔본</b>을 하나로 정리할 때</li>
+            <li><b>JPG·PNG 사진</b>을 PDF 제출 형식으로 바꿀 때</li>
+            <li>이력서·포트폴리오 PDF와 <b>증빙 이미지</b>를 한 번에 묶을 때</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sec-faq">
+          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-list" data-faq>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>아니요. 파일은 브라우저가 읽어 이 탭의 메모리 안에서만 합칩니다. 브라우저 개발자 도구(F12)의 <b>네트워크 탭</b>에서도 파일 전송 요청이 0건인 것을 직접 확인할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>한 번에 몇 개까지 합칠 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>파일 개수 제한은 없습니다. 다만 아주 큰 PDF를 수십 개 합치면 컴퓨터 메모리를 많이 사용하므로, 나눠서 병합하는 것이 좋습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>이미지도 PDF로 합칠 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>네. JPG · PNG · WebP 이미지를 추가하면 긴 변 방향에 맞춰 A4 페이지(가로 사진은 가로 방향)에 비율을 유지해 배치합니다. 너무 큰 사진은 3000px로 자동 축소해 PDF 용량을 관리합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 PDF도 합칠 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>암호(비밀번호)로 열기가 제한된 PDF는 열 수 없습니다. 비밀번호를 먼저 해제한 뒤 추가해 주세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>병합한 PDF의 텍스트도 살아 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>네. PDF 페이지는 원본 그대로 복사하므로 글자와 벡터가 유지되어 검색과 복사가 됩니다. (이미지로 추가한 JPG·PNG는 이미지 그대로 들어갑니다.)</p></div>
+          </details>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-related">
+          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+          <div class="related-grid"><a class="related-card" href="pdf-edit.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+              <span><strong>PDF 페이지 편집</strong><small>문서 변환 · 편집</small></span>
+            </a><a class="related-card" href="pdf-mask.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
+              <span><strong>PDF 개인정보 마스킹</strong><small>PDF 도구</small></span>
+            </a><a class="related-card" href="pdf-watermark.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.2 17.6 15.8 10"/><path d="M8.2 13.4 10.8 10.8"/></svg></span>
+              <span><strong>PDF 한글 워터마크</strong><small>PDF 도구</small></span>
+            </a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>안심 도구함</strong><small>Safe Tool Box</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>안심 도구함</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN 없음</span>
+    </div>
+  </footer>
+  <div id="busy" class="busy-overlay" hidden role="alertdialog" aria-live="assertive" aria-label="처리 중">
+    <div class="busy-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="busy-title" id="busy-title">처리 중…</div>
+      <div class="busy-detail" id="busy-detail"></div>
+      <div class="progress"><div class="progress-bar" id="busy-bar"></div></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="js/pdf-merge.js"></script>
+</body>
+</html>

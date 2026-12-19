@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글자수 세기 · 공백·줄바꿈·특수문자 정리 | 안심 도구함</title>
+  <meta name="description" content="자기소개서·블로그·상품명의 글자수(공백 포함·제외)를 실시간으로 세고, 중복 공백·빈 줄·줄바꿈·특수문자를 한 번에 정리합니다. 입력한 글은 서버로 전송되지 않습니다.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="안심 도구함">
+  <meta property="og:title" content="글자수 세기 · 공백·줄바꿈·특수문자 정리 | 안심 도구함">
+  <meta property="og:description" content="자기소개서·블로그·상품명의 글자수(공백 포함·제외)를 실시간으로 세고, 중복 공백·빈 줄·줄바꿈·특수문자를 한 번에 정리합니다. 입력한 글은 서버로 전송되지 않습니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "글자수 세기 · 텍스트 정리 — 안심 도구함",
+      "url": "https://feelandbe-creator.github.io/safe-tool-box/text-clean.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "모든 최신 웹 브라우저 (Chrome · Edge · Safari · Firefox)",
+      "inLanguage": "ko-KR",
+      "description": "자기소개서·블로그·상품명의 글자수(공백 포함·제외)를 실시간으로 세고, 중복 공백·빈 줄·줄바꿈·특수문자를 한 번에 정리합니다. 입력한 글은 서버로 전송되지 않습니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "안심 도구함"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "글자 수는 어떻게 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "글자 수(공백 포함)는 공백과 줄바꿈까지 포함한 유니코드 글자 수입니다. ‘공백 제외’는 스페이스·탭·줄바꿈을 뺀 수, ‘단어 수’는 공백으로 구분한 어절 수입니다. 자기소개서 글자수 기준(공백 포함/제외)을 그대로 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘특수문자 제거’는 무엇을 지우나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘기본 문장부호 유지’ 모드는 마침표·쉼표·물음표·괄호·따옴표 같은 문장부호는 남기고 이모지·★·♥·■ 같은 장식 기호를 지웁니다. ‘글자·숫자만 남기기’ 모드는 한글·영문·숫자·공백 외의 모든 문자를 지웁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 글이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산과 정리는 이 브라우저 탭 안에서만 실행되며 어디에도 저장·전송되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "‘줄바꿈 → 공백’을 누르면 문단이 합쳐지지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 모든 줄바꿈을 공백 한 칸으로 합칩니다. 문단 구분을 유지하고 싶다면 ‘모두 적용’을 사용하세요. ‘모두 적용’은 줄바꿈은 유지하고 공백·빈 줄·특수문자만 정리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원고지 매수나 예상 읽기 시간도 알 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현재 버전에서는 글자 수, 공백 제외, 단어 수, 줄 수, 문장 수, UTF-8 용량을 보여 줍니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="안심 도구함 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>안심 도구함</strong><small>Safe Tool Box</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#tools">도구 전체</a>
+        <a href="index.html#guide">사용법·FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="tool-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="위치 경로">
+          <a href="index.html">홈</a><span class="sep">›</span>
+          <a href="index.html#tools">이미지 · 텍스트 도구</a><span class="sep">›</span>
+          <span class="cur">글자수 세기 · 텍스트 정리</span>
+        </nav>
+        <div class="tool-title-row">
+          <span class="tool-title-ico violet"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+          <div>
+            <h1>글자수 세기 · 공백 · 줄바꿈 · 특수문자 정리</h1>
+            <p class="tool-lead">자기소개서, 블로그 글, 상품명을 붙여 넣으면 글자수(공백 포함·제외)와 단어·줄 수를 바로 세어 주고, 중복 공백·빈 줄·줄바꿈·특수문자를 한 번에 정리합니다.</p>
+            <div class="chip-row"><span class="chip green">🔒 100% 브라우저 처리</span><span class="chip">실시간 글자수</span><span class="chip">공백 · 빈 줄 정리</span><span class="chip plain">특수문자 · 이모지 제거</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-shell" aria-label="글자수 세기 및 텍스트 정리 도구">
+      <div class="wrap">
+        <div class="tc-grid">
+          <div class="card tc-editor-card">
+            <label class="skip-link" for="tc-input">정리할 텍스트</label>
+            <textarea id="tc-input" class="tc-textarea" placeholder="여기에 글을 붙여 넣거나 입력하세요. 입력하는 즉시 글자 수가 계산됩니다." aria-label="정리할 텍스트" spellcheck="false"></textarea>
+            <div class="tc-actions" aria-label="텍스트 정리">
+              <button type="button" class="btn ghost" id="tc-trim">공백 정리</button>
+              <button type="button" class="btn ghost" id="tc-blank">빈 줄 제거</button>
+              <button type="button" class="btn ghost" id="tc-join">줄바꿈 → 공백</button>
+              <select id="tc-special-mode" aria-label="특수문자 제거 방식">
+                <option value="punct">기본 문장부호 유지</option>
+                <option value="alnum">글자·숫자만 남기기</option>
+              </select>
+              <button type="button" class="btn ghost" id="tc-special">특수문자 제거</button>
+              <button type="button" class="btn primary" id="tc-all">모두 적용</button>
+            </div>
+            <div class="tc-tools-row">
+              <div class="tc-actions">
+                <button type="button" class="btn ghost small" id="tc-undo" disabled>↶ 실행취소</button>
+                <button type="button" class="btn ghost small" id="tc-sample">예시 넣기</button>
+                <button type="button" class="btn ghost small" id="tc-clear">지우기</button>
+              </div>
+              <div class="tc-actions">
+                <button type="button" class="btn ghost" id="tc-copy">복사</button>
+                <button type="button" class="btn ghost" id="tc-download">TXT 저장</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="tc-side" aria-label="글자 수 통계">
+            <div class="card tc-stats-card">
+              <div class="tc-big"><strong id="tc-chars">0</strong><span>글자 수 (공백 포함)</span></div>
+              <div class="tc-stat-grid">
+                <div class="tc-stat"><span>공백 제외</span><strong id="tc-chars-nospace">0</strong></div>
+                <div class="tc-stat"><span>단어 수</span><strong id="tc-words">0</strong></div>
+                <div class="tc-stat"><span>줄 수</span><strong id="tc-lines">0</strong></div>
+                <div class="tc-stat"><span>문장 수</span><strong id="tc-sentences">0</strong></div>
+                <div class="tc-stat"><span>UTF-8 용량</span><strong id="tc-bytes">0 B</strong></div>
+              </div>
+            </div>
+            <div class="card tc-goal-card">
+              <div class="tc-goal-row">
+                <label for="tc-goal">목표 글자수</label>
+                <input type="number" id="tc-goal" min="0" max="1000000" step="1" inputmode="numeric" placeholder="예: 500">
+              </div>
+              <p class="tc-goal-status" id="tc-goal-status">목표 글자수를 입력하면 남은 글자 수를 알려드려요.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool-article">
+        <section aria-labelledby="sec-howto">
+          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+          <ol class="guide-steps">
+            <li>정리할 글을 입력하거나 붙여 넣습니다. <b>글자 수(공백 포함·제외), 단어 수, 줄 수, 문장 수, UTF-8 용량</b>이 실시간으로 계산됩니다.</li>
+            <li>필요한 정리 버튼을 누릅니다 — <b>‘공백 정리’, ‘빈 줄 제거’, ‘줄바꿈 → 공백’, ‘특수문자 제거’</b>, 또는 <b>‘모두 적용’</b>.</li>
+            <li><b>목표 글자수</b>를 입력하면 남은 글자 수(또는 초과 글자 수)를 알려 줍니다.</li>
+            <li><b>‘복사’</b>로 클립보드에 복사하거나 <b>‘TXT 저장’</b>으로 파일로 저장합니다. <b>‘↶ 실행취소’</b>로 언제든 되돌릴 수 있습니다.</li>
+          </ol>
+          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+        </section>
+
+        <section aria-labelledby="sec-usecase">
+          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+          <ul class="tip-list">
+            <li><b>자기소개서·지원서</b>를 글자수 제한(예: 500자)에 맞출 때</li>
+            <li>블로그·뉴스레터 글의 <b>불필요한 공백과 빈 줄</b>을 정리할 때</li>
+            <li>쇼핑몰 <b>상품명</b>에서 이모지·장식 특수문자를 제거할 때</li>
+            <li>복사한 글의 줄바꿈을 <b>한 줄로 합쳐</b> 메신저·양식에 붙여 넣을 때</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sec-faq">
+          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-list" data-faq>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>글자 수는 어떻게 세나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>글자 수(공백 포함)는 공백과 줄바꿈까지 포함한 유니코드 글자 수입니다. ‘공백 제외’는 스페이스·탭·줄바꿈을 뺀 수, ‘단어 수’는 공백으로 구분한 어절 수입니다. 자기소개서 글자수 기준(공백 포함/제외)을 그대로 확인할 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘특수문자 제거’는 무엇을 지우나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>‘기본 문장부호 유지’ 모드는 마침표·쉼표·물음표·괄호·따옴표 같은 문장부호는 남기고 이모지·★·♥·■ 같은 장식 기호를 지웁니다. ‘글자·숫자만 남기기’ 모드는 한글·영문·숫자·공백 외의 모든 문자를 지웁니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>입력한 글이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>아니요. 모든 계산과 정리는 이 브라우저 탭 안에서만 실행되며 어디에도 저장·전송되지 않습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘줄바꿈 → 공백’을 누르면 문단이 합쳐지지 않나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>네, 모든 줄바꿈을 공백 한 칸으로 합칩니다. 문단 구분을 유지하고 싶다면 ‘모두 적용’을 사용하세요. ‘모두 적용’은 줄바꿈은 유지하고 공백·빈 줄·특수문자만 정리합니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>원고지 매수나 예상 읽기 시간도 알 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>현재 버전에서는 글자 수, 공백 제외, 단어 수, 줄 수, 문장 수, UTF-8 용량을 보여 줍니다.</p></div>
+          </details>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-related">
+          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+          <div class="related-grid"><a class="related-card" href="csv-fix.html">
+              <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+              <span><strong>CSV 한글 깨짐 복구</strong><small>문서 변환 · 편집</small></span>
+            </a><a class="related-card" href="image-compress.html">
+              <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+              <span><strong>이미지 압축 · 크기 조절</strong><small>이미지 · 텍스트 도구</small></span>
+            </a><a class="related-card" href="pdf-mask.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
+              <span><strong>PDF 개인정보 마스킹</strong><small>PDF 도구</small></span>
+            </a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>안심 도구함</strong><small>Safe Tool Box</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>안심 도구함</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN 없음</span>
+    </div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="js/text-clean.js"></script>
+</body>
+</html>

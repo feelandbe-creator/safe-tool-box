@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사이트 소개 — 보안 원리와 오픈소스 | 안심 도구함</title>
+  <meta name="description" content="안심 도구함은 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 서버 전송 0건의 원리, 직접 확인하는 방법, 오픈소스 라이브러리를 소개합니다.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="안심 도구함">
+  <meta property="og:title" content="사이트 소개 — 보안 원리와 오픈소스 | 안심 도구함">
+  <meta property="og:description" content="안심 도구함은 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 서버 전송 0건의 원리, 직접 확인하는 방법, 오픈소스 라이브러리를 소개합니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "안심 도구함 소개",
+  "url": "https://feelandbe-creator.github.io/safe-tool-box/about.html",
+  "inLanguage": "ko-KR"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="안심 도구함 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>안심 도구함</strong><small>Safe Tool Box</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#tools">도구 전체</a>
+        <a href="index.html#guide">사용법·FAQ</a>
+        <a href="about.html" aria-current="page">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="doc-page">
+      <div class="wrap">
+        <div class="doc-hero">
+          <nav class="breadcrumb" aria-label="위치 경로"><a href="index.html">홈</a><span class="sep">›</span><span class="cur">사이트 소개</span></nav>
+          <h1>만든 사람도, 서버도 당신의 파일을 볼 수 없습니다.</h1>
+          <p>안심 도구함은 서류 제출과 개인정보 보호, 행정 업무에서 자주 막히는 순간을 브라우저 안에서만 해결하는 무료 웹 도구 모음입니다.</p>
+          <div class="chip-row">
+            <span class="chip green">🔒 100% 브라우저 내 처리</span>
+            <span class="chip">설치 · 회원가입 없음</span>
+            <span class="chip plain">운영자 박정준</span>
+          </div>
+        </div>
+
+        <div class="doc-grid">
+          <nav class="doc-toc" aria-label="문서 목차">
+            <strong>목차</strong>
+            <a href="#about">사이트 소개</a>
+            <a href="#security">보안 원리</a>
+            <a href="#verify">직접 확인하는 방법</a>
+            <a href="#oss">오픈소스 라이브러리</a>
+            <a href="#principle">운영 원칙</a>
+            <a href="#contact">문의</a>
+          </nav>
+
+          <div class="doc-body">
+            <section id="about">
+              <h2>안심 도구함은 무엇인가요?</h2>
+              <p>한국에서 서류를 내거나 업무를 볼 때 자주 겪는 불편이 있습니다. 은행에 낼 PDF를 하나로 합쳐야 하고, 주민등록번호와 계좌번호는 가려야 하고, 신분증 사진은 위치정보까지 지워서 보내야 하고, 정부·카드사에서 받은 CSV는 엑셀에서 한글이 깨집니다. 웬만하면 무료 도구가 있지만 대부분 <b>파일을 외부 서버로 업로드</b>해야 합니다.</p>
+              <p>안심 도구함은 그 파일들이 <b>내 컴퓨터를 떠나지 않게</b> 만들었습니다. PDF 병합·개인정보 영구 마스킹·한글 워터마크·페이지 편집, <b>HWPX → Markdown 변환</b>, 이미지 개인정보 가리기·용량 줄이기, 엑셀 CSV 한글 깨짐 복구, 글자수 세기·텍스트 정리까지 <b>9가지 도구</b>를 모두 <b>브라우저 안에서만</b> 처리합니다.</p>
+              <div class="about-features">
+                <div class="about-feature"><strong>설치 없음 · 회원가입 없음</strong><span>브라우저에서 페이지만 열면 바로 사용할 수 있고, 사용 횟수나 용량 제한이 없습니다.</span></div>
+                <div class="about-feature"><strong>업로드 없음 · 외부 요청 없음</strong><span>폰트·아이콘·라이브러리까지 사이트 폴더 안의 로컬 파일만 씁니다. 외부 CDN이나 분석 스크립트가 없습니다.</span></div>
+                <div class="about-feature"><strong>한국 실무에 맞춘 도구</strong><span>한글 워터마크, EUC-KR(CP949) CSV 복구, 공백 포함·제외 글자수 등 국내 환경에 맞춘 기능을 담았습니다.</span></div>
+                <div class="about-feature"><strong>무료 공개</strong><span>개인 운영자가 무료로 제공합니다. 서버 비용은 사이트에 붙는 광고로 충당할 예정이며, 광고가 도입되어도 파일 처리 방식은 달라지지 않습니다.</span></div>
+              </div>
+            </section>
+
+            <section id="security">
+              <h2>보안 원리 — 왜 ‘서버 전송 0건’인가요?</h2>
+              <p>이 사이트는 서버 프로그램이 없는 <b>정적 웹사이트</b>입니다. 호스팅 서버는 HTML·CSS·JavaScript 파일을 그대로 내려 줄 뿐이고, 사용자가 고른 파일을 받아 처리하는 기능이 아예 없습니다.</p>
+              <ol>
+                <li><b>파일 읽기(File API)</b> — 파일 선택 창에서 고른 파일을 브라우저가 내 컴퓨터에서 직접 읽습니다. 업로드가 아닙니다.</li>
+                <li><b>처리(Canvas · Web Workers · WebAssembly)</b> — PDF는 pdf-lib와 PDF.js가, 이미지는 Canvas API가, CSV는 TextDecoder가 이 탭의 메모리 안에서 처리합니다.</li>
+                <li><b>저장(Blob URL)</b> — 결과물은 브라우저가 만든 임시 주소로 다운로드 폴더에 저장됩니다. 페이지를 닫으면 메모리의 내용도 사라집니다.</li>
+                <li><b>외부 통신 없음</b> — 페이지에 외부 폰트·CDN·분석 도구·광고 스크립트를 넣지 않았습니다. 페이지를 여는 데 필요한 파일은 모두 이 사이트의 폴더에서 로컬 상대 경로로 불러옵니다.</li>
+              </ol>
+              <div class="doc-callout"><b>참고:</b> 호스팅 사업자(GitHub Pages, Cloudflare Pages 등)는 웹사이트 특성상 접속 기록(IP 주소, 브라우저 정보, 접속 시각 등)을 자동으로 남길 수 있습니다. 이는 파일 내용과 무관하며, 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</div>
+            </section>
+
+            <section id="verify">
+              <h2>직접 확인하는 방법</h2>
+              <p>말로만 안전하다고 하지 말고, 브라우저에서 바로 확인해 보세요.</p>
+              <ol>
+                <li>아무 도구 페이지(예: PDF 병합)를 엽니다.</li>
+                <li>키보드에서 <b>F12</b>(맥은 ⌥⌘I)를 눌러 <b>개발자 도구 → 네트워크 탭</b>을 엽니다.</li>
+                <li>파일을 선택하고 병합·마스킹 등을 실행합니다.</li>
+                <li>네트워크 목록에 <b>파일을 보내는 요청(POST 등)이 하나도 생기지 않는 것</b>을 확인합니다.</li>
+              </ol>
+              <p>또한 페이지에 필요한 파일을 모두 localhost·이 사이트 도메인에서만 불러오므로, <b>외부 도메인 요청이 0건</b>입니다.</p>
+            </section>
+
+            <section id="oss">
+              <h2>사용한 오픈소스 라이브러리</h2>
+              <p>모두 사이트 폴더 안에 로컬 파일로 포함되어 있으며, 외부 서버에서 불러오지 않습니다.</p>
+              <table>
+                <thead><tr><th>라이브러리</th><th>용도</th><th>라이선스</th></tr></thead>
+                <tbody>
+                  <tr><td><b>pdf-lib</b></td><td>PDF 병합·페이지 편집·워터마크 삽입·마스킹본 생성</td><td>MIT (<a href="lib/licenses/pdf-lib-LICENSE.md">라이선스</a>)</td></tr>
+                  <tr><td><b>PDF.js (pdfjs-dist)</b></td><td>PDF 페이지 렌더링(미리보기·마스킹 평탄화·썸네일)</td><td>Apache-2.0 (<a href="lib/licenses/pdfjs-dist-LICENSE.txt">라이선스</a>)</td></tr>
+                  <tr><td><b>HWPX 변환기 로직</b></td><td>한글 HWPX(ZIP+XML) → Markdown 변환 (외부 라이브러리 없음)</td><td>순수 JavaScript + 브라우저 내장 DecompressionStream</td></tr>
+                  <tr><td>Canvas · File · TextDecoder API</td><td>이미지 가리기·압축, CSV 인코딩 변환, 텍스트 정리</td><td>브라우저 내장 기능</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="principle">
+              <h2>운영 원칙</h2>
+              <ul>
+                <li><b>파일을 보지 않습니다.</b> 구조적으로 파일이 서버에 전달되지 않습니다.</li>
+                <li><b>회원가입·로그인을 받지 않습니다.</b> 개인정보를 수집하지 않습니다.</li>
+                <li><b>도구는 계속 무료로 제공합니다.</b> 운영 비용은 향후 사이트 광고로 충당할 예정이며, 광고가 도입되면 개인정보처리방침을 갱신해 안내합니다.</li>
+                <li><b>결과물의 책임은 사용자에게 있습니다.</b> 마스킹·워터마크 결과는 저장 후 한 번 더 열어 확인하시길 권장합니다.</li>
+              </ul>
+            </section>
+
+            <section id="contact">
+              <h2>문의</h2>
+              <p>기능 제안, 오류 신고, 광고·제휴 문의는 아래 이메일로 보내 주세요.</p>
+              <table>
+                <tbody>
+                  <tr><th>운영자</th><td>박정준</td></tr>
+                  <tr><th>이메일</th><td><a href="mailto:j2doc@naver.com">j2doc@naver.com</a></td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>안심 도구함</strong><small>Safe Tool Box</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>안심 도구함</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN 없음</span>
+    </div>
+  </footer>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

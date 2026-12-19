@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엑셀 한글 깨짐 CSV 복구 — UTF-8 BOM 1초 변환 | 안심 도구함</title>
+  <meta name="description" content="엑셀에서 한글이 깨진 CSV 파일의 인코딩을 자동으로 감지해, 한국어 엑셀에서 깨지지 않는 UTF-8 BOM CSV로 변환합니다. 파일은 서버로 전송되지 않습니다.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="안심 도구함">
+  <meta property="og:title" content="엑셀 한글 깨짐 CSV 복구 — UTF-8 BOM 1초 변환 | 안심 도구함">
+  <meta property="og:description" content="엑셀에서 한글이 깨진 CSV 파일의 인코딩을 자동으로 감지해, 한국어 엑셀에서 깨지지 않는 UTF-8 BOM CSV로 변환합니다. 파일은 서버로 전송되지 않습니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "엑셀 한글 깨짐 CSV 복구 — 안심 도구함",
+      "url": "https://feelandbe-creator.github.io/safe-tool-box/csv-fix.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "모든 최신 웹 브라우저 (Chrome · Edge · Safari · Firefox)",
+      "inLanguage": "ko-KR",
+      "description": "엑셀에서 한글이 깨진 CSV 파일의 인코딩을 자동으로 감지해, 한국어 엑셀에서 깨지지 않는 UTF-8 BOM CSV로 변환합니다. 파일은 서버로 전송되지 않습니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "안심 도구함"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "왜 엑셀에서 한글이 깨지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "윈도우 한국어 엑셀은 CSV를 열 때 기본적으로 CP949(EUC-KR 계열) 인코딩으로 읽습니다. 파일이 UTF-8(BOM 없음)이면 한글 바이트를 잘못 해석해 ‘Ã¬â€¹œìš¸’처럼 깨집니다. 파일 앞에 BOM(EF BB BF)을 붙이면 엑셀이 UTF-8로 인식해 정상 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BOM(바이트 순서 표시)이 뭐예요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일 맨 앞에 붙는 3바이트 표식으로, ‘이 파일은 UTF-8이다’라고 알려 주는 역할을 합니다. 엑셀은 이 표식이 있어야 CSV를 UTF-8로 읽습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미 깨진 글자가 파일에 저장된 경우도 고쳐지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일 자체는 EUC-KR(CP949)인데 UTF-8로 잘못 읽혀 깨져 보인 경우라면 이 도구가 원래 한글로 복구합니다. 다만 엑셀에서 깨진 글자를 그대로 저장해 UTF-8·EUC-KR 어느 쪽으로도 해석이 안 되는 경우에는 완전히 복구되지 않을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 업로드되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. CSV 파일은 브라우저의 TextDecoder로만 읽고 다시 UTF-8로 만들어 저장합니다. 외부 전송이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "구분자가 쉼표가 아닌 TSV(탭) 파일도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 확장자가 .tsv이면 같은 방식으로 UTF-8 BOM을 붙여 저장합니다. 미리보기는 쉼표 기준으로 표시되므로 구분자가 다르면 첫 열에 전체 내용이 보일 수 있지만, 저장 결과에는 원본 구분자가 그대로 유지됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="안심 도구함 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>안심 도구함</strong><small>Safe Tool Box</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#tools">도구 전체</a>
+        <a href="index.html#guide">사용법·FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="tool-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="위치 경로">
+          <a href="index.html">홈</a><span class="sep">›</span>
+          <a href="index.html#tools">문서 변환 · 편집</a><span class="sep">›</span>
+          <span class="cur">엑셀 한글 깨짐 CSV 복구</span>
+        </nav>
+        <div class="tool-title-row">
+          <span class="tool-title-ico teal"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+          <div>
+            <h1>엑셀 한글 깨짐 CSV 복구 — UTF-8 BOM 1초 변환</h1>
+            <p class="tool-lead">CSV 파일을 열었더니 한글이 ‘Ã¬â€¹œìš¸’처럼 깨졌나요? 인코딩을 자동으로 감지해 한국어 엑셀에서 한글이 깨지지 않는 UTF-8 BOM CSV로 바꿔 드립니다.</p>
+            <div class="chip-row"><span class="chip green">🔒 100% 브라우저 처리</span><span class="chip">인코딩 자동 감지</span><span class="chip">EUC-KR · CP949 복구</span><span class="chip plain">표 미리보기</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-shell" aria-label="CSV 한글 깨짐 복구 도구">
+      <div class="wrap">
+        <div class="dropzone" id="cs-drop" tabindex="0" role="button" aria-label="CSV 파일 선택">
+          <div class="dz-icon teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg>
+          </div>
+          <p class="dz-title">한글이 깨진 CSV 파일을 여기에 끌어다 놓거나 <span class="dz-link">클릭해서 선택</span></p>
+          <p class="dz-sub">CSV · TSV · TXT · 인코딩을 자동으로 감지해 엑셀에서 안 깨지는 UTF-8 BOM CSV로 바꿉니다</p>
+          <span class="btn primary dz-cta">CSV 선택</span>
+          <input type="file" id="cs-input" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+        </div>
+
+        <div id="cs-workspace" class="workspace" hidden>
+          <div class="file-bar card">
+            <span class="file-bar-icon teal">CSV</span>
+            <div class="file-bar-text">
+              <strong id="cs-file-name">-</strong>
+              <span id="cs-file-meta">-</span>
+            </div>
+            <button type="button" class="btn ghost small" id="cs-change">다른 CSV 선택</button>
+          </div>
+
+          <div class="cs-layout">
+            <div class="card cs-detect-card">
+              <div class="cs-detect-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M4 20v-5h5"/></svg>
+              </div>
+              <div class="cs-detect-copy">
+                <strong>감지된 인코딩: <span id="cs-detect-name">-</span></strong>
+                <span id="cs-detect-desc">-</span>
+              </div>
+              <span class="badge-state" id="cs-detect-badge">-</span>
+            </div>
+
+            <div class="card cs-bar">
+              <span class="tool-label">저장 형식</span>
+              <div class="segmented" id="cs-target" role="group" aria-label="저장 형식">
+                <button type="button" class="seg active" data-target="utf8bom" aria-pressed="true">UTF-8 BOM (엑셀 권장)</button>
+                <button type="button" class="seg" data-target="utf8" aria-pressed="false">UTF-8 (BOM 없음)</button>
+              </div>
+              <div class="tool-spacer"></div>
+              <button type="button" class="btn primary big" id="cs-run">UTF-8 BOM CSV로 저장 · 다운로드</button>
+            </div>
+
+            <div class="stat-tiles" id="cs-stats"></div>
+
+            <div class="card csv-card">
+              <div class="csv-card-head">
+                <h3>변환될 CSV 미리보기 (앞 8행 · 일부 열)</h3>
+                <span class="badge-subtle">한글이 정상으로 보이면 변환 성공입니다</span>
+              </div>
+              <div class="csv-table-wrap">
+                <table class="csv-table">
+                  <thead id="cs-table-head"></thead>
+                  <tbody id="cs-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="cs-result" class="result-card" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool-article">
+        <section aria-labelledby="sec-howto">
+          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+          <ol class="guide-steps">
+            <li>엑셀에서 한글이 깨진 <b>CSV 파일</b>을 끌어다 놓거나 클릭해서 선택합니다.</li>
+            <li>자동으로 인코딩을 감지합니다. (UTF-8 BOM / UTF-8 / EUC-KR·CP949 / UTF-16)</li>
+            <li>변환될 <b>표 미리보기</b>에서 한글이 정상인지 확인합니다. 저장 형식은 기본 ‘UTF-8 + BOM(엑셀 권장)’입니다.</li>
+            <li><b>‘UTF-8 BOM CSV로 저장 · 다운로드’</b>를 누른 뒤, 받은 파일을 엑셀에서 열면 한글이 깨지지 않습니다.</li>
+          </ol>
+          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+        </section>
+
+        <section aria-labelledby="sec-usecase">
+          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+          <ul class="tip-list">
+            <li>은행·카드사·정부 사이트에서 내려받은 <b>CSV</b>를 엑셀에서 열었더니 한글이 깨졌을 때</li>
+            <li>다른 프로그램(맥·리눅스·구글 스프레드시트)에서 저장한 CSV를 <b>한국어 엑셀</b>에서 열 때</li>
+            <li><b>EUC-KR</b>로 저장된 예전 CSV를 UTF-8 환경으로 옮길 때</li>
+            <li>엑셀에서 ‘CSV UTF-8’로 저장한 파일을 <b>일관되게 관리</b>할 때</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sec-faq">
+          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-list" data-faq>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>왜 엑셀에서 한글이 깨지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>윈도우 한국어 엑셀은 CSV를 열 때 기본적으로 <b>CP949(EUC-KR 계열)</b> 인코딩으로 읽습니다. 파일이 UTF-8(BOM 없음)이면 한글 바이트를 잘못 해석해 ‘Ã¬â€¹œìš¸’처럼 깨집니다. 파일 앞에 <b>BOM(EF BB BF)</b>을 붙이면 엑셀이 UTF-8로 인식해 정상 표시됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>BOM(바이트 순서 표시)이 뭐예요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>파일 맨 앞에 붙는 3바이트 표식으로, ‘이 파일은 UTF-8이다’라고 알려 주는 역할을 합니다. 엑셀은 이 표식이 있어야 CSV를 UTF-8로 읽습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>이미 깨진 글자가 파일에 저장된 경우도 고쳐지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>파일 자체는 EUC-KR(CP949)인데 UTF-8로 잘못 읽혀 깨져 보인 경우라면 이 도구가 <b>원래 한글로 복구</b>합니다. 다만 엑셀에서 깨진 글자를 그대로 저장해 UTF-8·EUC-KR 어느 쪽으로도 해석이 안 되는 경우에는 완전히 복구되지 않을 수 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 업로드되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>아니요. CSV 파일은 브라우저의 <b>TextDecoder</b>로만 읽고 다시 UTF-8로 만들어 저장합니다. 외부 전송이 없습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>구분자가 쉼표가 아닌 TSV(탭) 파일도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>네. 확장자가 .tsv이면 같은 방식으로 UTF-8 BOM을 붙여 저장합니다. 미리보기는 쉼표 기준으로 표시되므로 구분자가 다르면 첫 열에 전체 내용이 보일 수 있지만, 저장 결과에는 원본 구분자가 그대로 유지됩니다.</p></div>
+          </details>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-related">
+          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+          <div class="related-grid"><a class="related-card" href="text-clean.html">
+              <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+              <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
+            </a><a class="related-card" href="image-compress.html">
+              <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+              <span><strong>이미지 압축 · 크기 조절</strong><small>이미지 · 텍스트 도구</small></span>
+            </a><a class="related-card" href="pdf-merge.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+              <span><strong>PDF 병합</strong><small>PDF 도구</small></span>
+            </a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>안심 도구함</strong><small>Safe Tool Box</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>안심 도구함</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN 없음</span>
+    </div>
+  </footer>
+  <div id="busy" class="busy-overlay" hidden role="alertdialog" aria-live="assertive" aria-label="처리 중">
+    <div class="busy-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="busy-title" id="busy-title">처리 중…</div>
+      <div class="busy-detail" id="busy-detail"></div>
+      <div class="progress"><div class="progress-bar" id="busy-bar"></div></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="js/csv-fix.js"></script>
+</body>
+</html>

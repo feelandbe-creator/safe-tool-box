@@ -1,0 +1,102 @@
+# 안심 도구함 (Safe Tool Box)
+
+**파일을 서버로 보내지 않고** 브라우저 안에서만 처리하는 한국형 웹 유틸리티 모음입니다.
+정적 HTML/CSS/JS만으로 동작하므로 GitHub Pages · Cloudflare Pages에 폴더째 올리면 바로 배포됩니다.
+
+- 운영자: 박정준 · 문의: j2doc@naver.com
+- 모든 도구: **100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN/폰트/분석 스크립트 없음**
+- 상대 경로(`./assets/...`, `./lib/...`, `./js/...`)만 사용 → `https://<user>.github.io/<repo>/` 하위 경로에서도 그대로 동작
+
+## 포함된 도구 (9종)
+
+| 분류 | 페이지 | 내용 |
+|---|---|---|
+| PDF | `pdf-merge.html` | PDF · JPG · PNG · WebP 병합 (순서 변경) |
+| PDF | `pdf-mask.html` | PDF 개인정보 영구 마스킹 (검은 박스/모자이크 → 고해상도 이미지 평탄화, 텍스트 레이어 제거) |
+| PDF | `pdf-watermark.html` | PDF 제출용 한글 대각선 워터마크 (대각선 1줄 / 2×3 반복, 투명도 조절) |
+| 문서 편집 | `pdf-edit.html` | PDF 페이지 순서 변경 · 90° 회전 · 삭제 |
+| 문서 변환 | `hwpx-markdown.html` | HWPX(한글) → Markdown 변환 (제목·굵은 글씨·표·목록·각주 유지, 복사 · .md 다운로드) |
+| 문서 변환 | `csv-fix.html` | 엑셀 한글 깨짐 CSV 복구 (인코딩 자동 감지 → UTF-8 BOM CSV) |
+| 이미지 | `image-mask.html` | 신분증·계약서·사진 개인정보 가리기 (검은 박스·모자이크·블러, EXIF 자동 제거) |
+| 이미지 | `image-compress.html` | 이미지 용량 줄이기 · 크기 조절 (JPG·PNG·WebP, EXIF 제거 옵션) |
+| 텍스트 | `text-clean.html` | 글자수 세기 · 공백·줄바꿈·특수문자 정리 |
+
+그 외 페이지: `index.html`(랜딩·도구 카드·도구별 사용법/FAQ 요약), `about.html`(소개·보안 원리),
+`privacy.html`(개인정보처리방침), `robots.txt`, `sitemap.xml`.
+
+## 폴더 구조
+
+```
+safe-tool-box/
+├─ index.html / about.html / privacy.html
+├─ pdf-merge.html · pdf-mask.html · pdf-watermark.html · pdf-edit.html
+├─ hwpx-markdown.html · image-mask.html · image-compress.html · csv-fix.html · text-clean.html
+├─ robots.txt · sitemap.xml · .nojekyll
+├─ assets/        styles.css · site.js (메뉴·FAQ 아코디언) · favicon.svg
+├─ js/            core.js(공통) · pdf-*.js · image-*.js · csv-fix.js · text-clean.js
+│                 hwpx-markdown.js(진입점) · hwpx-converter.js(원본 변환 로직, 무수정)
+├─ lib/           pdf-lib.esm.min.js (MIT) · pdf.min.js / pdf.worker.min.js (PDF.js, Apache-2.0)
+│                 cmaps/ · standard_fonts/ · wasm/ · iccs/ · licenses/
+├─ samples/       sample.hwpx (HWPX 변환기 "샘플 파일로 시험하기"용)
+├─ test/          verify.py (Playwright 검증) · make_fixtures.py · samples/ · output/
+├─ preview-home.png · preview-tools.png
+└─ README.md
+```
+
+> `lib/*.mjs`는 GitHub Pages의 MIME 타입 이슈를 피하기 위해 `.js` 확장자로 두었습니다(내용 동일).
+> `.nojekyll`은 GitHub Pages의 Jekyll 처리를 건너뛰어 파일을 그대로 배포하기 위한 빈 파일입니다.
+
+## 배포 방법
+
+### GitHub Pages (프로젝트 페이지)
+
+1. 이 폴더(`projects/safe-tool-box/`)의 내용을 저장소 루트(예: `safe-tool-box` 저장소 또는 `docs/` 폴더)에 올립니다.
+2. 저장소 **Settings → Pages**에서 배포 브랜치/폴더를 선택합니다.
+3. `https://<user>.github.io/<repo>/` 로 접속해 동작을 확인합니다.
+
+### Cloudflare Pages
+
+- 빌드 명령 없음, **출력 디렉터리**를 이 폴더로 지정해 업로드하면 끝입니다.
+
+### 배포 전에 바꿀 것 (도메인 확정 시)
+
+`sitemap.xml`과 `robots.txt`의 `https://feelandbe-creator.github.io/safe-tool-box` 부분을
+실제 GitHub 사용자명 또는 연결한 개인 도메인으로 바꿔 주세요. (HTML 내부 링크는 모두 상대 경로라 수정 불필요)
+
+### 애드센스 준비 메모
+
+- `about.html`, `privacy.html`, 각 도구 페이지의 사용법·FAQ(구조화 데이터 `FAQPage` 포함)가 모두 들어 있습니다.
+- 애드센스 스크립트를 넣을 때는 `privacy.html` 4항(광고 및 제3자 쿠키 고지)이 이미 준비되어 있습니다.
+- 광고 스크립트를 넣어도 도구의 파일 처리 로직은 서버 통신을 하지 않습니다.
+
+## 검증 방법
+
+```bash
+LD_LIBRARY_PATH=/workspace/.build-tools/sysroot/usr/lib/x86_64-linux-gnu \
+PLAYWRIGHT_BROWSERS_PATH=/workspace/.build-tools/pw \
+PYTHONPATH=/workspace/.build-tools/pylib \
+python3 projects/safe-tool-box/test/verify.py
+```
+
+- `projects/` 폴더를 루트로 로컬 HTTP 서버를 띄워 **`/safe-tool-box/` 하위 경로**로 서빙합니다.
+- 12개 페이지 HTTP 200 · 콘솔 에러 0 · 외부 요청 0 · 390px 반응형 확인
+- 9개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환) 및 결과물 검사 (228개 체크)
+- `preview-home.png`, `preview-tools.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
+- 서버는 `finally`에서 종료되며 포트가 닫혔는지 확인합니다.
+
+샘플 파일은 `test/make_fixtures.py`로 다시 만들 수 있습니다.
+
+## 로컬 처리 원칙 (요약)
+
+- 파일 읽기: File API → 이 탭의 메모리
+- PDF: pdf-lib(로컬 번들) + PDF.js(로컬 worker·cmaps·wasm)
+- 이미지·CSV·텍스트: Canvas API · TextDecoder/TextEncoder · 순수 JS
+- HWPX: `hwpx-converter.js`(외부 라이브러리 0개, 브라우저 내장 `DecompressionStream`으로 ZIP 해제)
+- 결과 저장: Blob URL 다운로드 (사용자의 다운로드 폴더로만 저장)
+- 외부 통신: 없음. 폰트도 시스템 폰트만 사용합니다.
+
+## 오픈소스 라이선스
+
+- **pdf-lib** — MIT (`lib/licenses/pdf-lib-LICENSE.md`)
+- **PDF.js (pdfjs-dist)** — Apache-2.0 (`lib/licenses/pdfjs-dist-LICENSE.txt`)
+- **HWPX → Markdown 변환 로직** — `feelandbe-creator/hwpx-markdown-converter` 원본 로직을 그대로 사용
