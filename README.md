@@ -4,7 +4,8 @@
 정적 HTML/CSS/JS만으로 동작하므로 GitHub Pages · Cloudflare Pages에 폴더째 올리면 바로 배포됩니다.
 
 - 운영자: 박정준 · 문의: j2doc@naver.com
-- 모든 도구: **100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN/폰트/분석 스크립트 없음**
+- 모든 도구: **100% 브라우저 내 처리 · 서버 전송 0건** · 폰트·라이브러리는 모두 로컬 번들(외부 CDN 없음)
+- 광고: Google AdSense(게시자 ID `ca-pub-3366259214113977`) — 모든 HTML `<head>`에 `google-adsense-account` 메타태그와 `adsbygoogle.js` 스크립트, 루트에 `ads.txt`
 - 상대 경로(`./assets/...`, `./lib/...`, `./js/...`)만 사용 → `https://<user>.github.io/<repo>/` 하위 경로에서도 그대로 동작
 
 ## 포함된 도구 (13종)
@@ -26,7 +27,7 @@
 | 생성 | `qr-generator.html` | QR 코드 생성기 (URL · 텍스트 · Wi-Fi, 크기·여백·색상, PNG · SVG 다운로드, 순수 JS 인코더) |
 
 그 외 페이지: `index.html`(랜딩·도구 카드·도구별 사용법/FAQ 요약, 네이버 서치어드바이저 소유확인 메타태그 포함), `about.html`(소개·보안 원리),
-`privacy.html`(개인정보처리방침), `robots.txt`, `sitemap.xml`.
+`privacy.html`(개인정보처리방침), `robots.txt`, `sitemap.xml`, `ads.txt`(Google AdSense).
 
 ## 폴더 구조
 
@@ -36,7 +37,7 @@ safe-tool-box/
 ├─ pdf-merge.html · pdf-mask.html · pdf-watermark.html · pdf-split.html · pdf-edit.html
 ├─ hwpx-markdown.html · csv-fix.html · text-diff.html
 ├─ image-mask.html · image-compress.html · image-convert.html · text-clean.html · qr-generator.html
-├─ robots.txt · sitemap.xml · .nojekyll
+├─ robots.txt · sitemap.xml · ads.txt · .nojekyll
 ├─ assets/        styles.css · site.js (메뉴·FAQ 아코디언) · favicon.svg
 ├─ js/            core.js(공통) · pdf-*.js · image-*.js · csv-fix.js · text-clean.js
 │                 text-diff.js · qr-generator.js · qr-encoder.js(자체 QR 인코더)
@@ -69,11 +70,12 @@ safe-tool-box/
 `sitemap.xml`과 `robots.txt`의 `https://feelandbe-creator.github.io/safe-tool-box` 부분을
 실제 GitHub 사용자명 또는 연결한 개인 도메인으로 바꿔 주세요. (HTML 내부 링크는 모두 상대 경로라 수정 불필요)
 
-### 애드센스 준비 메모
+### 애드센스 메모
 
 - `about.html`, `privacy.html`, 각 도구 페이지의 사용법·활용·알아두기·FAQ(구조화 데이터 `FAQPage` 포함)가 모두 들어 있습니다.
-- 애드센스 스크립트를 넣을 때는 `privacy.html` 4항(광고 및 제3자 쿠키 고지)이 이미 준비되어 있습니다.
-- 광고 스크립트를 넣어도 도구의 파일 처리 로직은 서버 통신을 하지 않습니다.
+- Google AdSense 게시자 ID `ca-pub-3366259214113977`: 모든 HTML `<head>`에 `google-adsense-account` 메타태그 + `adsbygoogle.js` 스크립트가 있고, 루트 `ads.txt`에 `google.com, pub-3366259214113977, DIRECT, f08c47fec0942fa0`가 있습니다.
+- `privacy.html` 3~4항에 Google AdSense 쿠키 고지가 반영되어 있습니다.
+- 광고 스크립트가 있어도 도구의 파일 처리 로직은 서버 통신을 하지 않습니다.
 
 ## 검증 방법
 
@@ -85,7 +87,7 @@ python3 projects/safe-tool-box/test/verify.py
 ```
 
 - `projects/` 폴더를 루트로 로컬 HTTP 서버를 띄워 **`/safe-tool-box/` 하위 경로**로 서빙합니다.
-- 16개 페이지(홈·소개·개인정보처리방침 + 도구 13종) HTTP 200 · 콘솔 에러 0 · 외부 요청 0 · 390px 반응형 확인
+- 16개 페이지(홈·소개·개인정보처리방침 + 도구 13종) HTTP 200 · 콘솔 에러 0 · 외부 요청 0(Google AdSense 광고 스크립트 도메인 제외) · 390px 반응형 확인
 - 13개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환 · QR 생성/디코딩) 및 결과물 검사 (359개 체크)
 - `preview-home.png`, `preview-tools.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
 - 서버는 `finally`에서 종료되며 포트가 닫혔는지 확인합니다.
@@ -101,7 +103,7 @@ python3 projects/safe-tool-box/test/verify.py
 - 텍스트·JSON 비교: 자체 LCS 줄 단위 Diff · JSON.parse 검증·키 정렬 (순수 JS)
 - HWPX: `hwpx-converter.js`(외부 라이브러리 0개, 브라우저 내장 `DecompressionStream`으로 ZIP 해제)
 - 결과 저장: Blob URL 다운로드 (사용자의 다운로드 폴더로만 저장)
-- 외부 통신: 없음. 폰트도 시스템 폰트만 사용합니다.
+- 도구의 외부 통신: 없음(파일 처리 중 서버 요청 0). 폰트도 시스템 폰트만 사용합니다. 페이지에는 광고 표시를 위한 Google AdSense 스크립트만 외부에서 불러옵니다.
 
 ## 오픈소스 라이선스
 
