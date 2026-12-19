@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF 페이지 분할 · 추출 — 원하는 페이지만 새 PDF로 | 세이프 로컬 툴</title>
+  <meta name="description" content="PDF에서 원하는 페이지 번호나 범위(예: 1-3, 5)를 골라 새 PDF로 추출하거나, 범위별·페이지별로 여러 PDF로 분할합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리합니다.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="세이프 로컬 툴">
+  <meta property="og:title" content="PDF 페이지 분할 · 추출 — 원하는 페이지만 새 PDF로 | 세이프 로컬 툴">
+  <meta property="og:description" content="PDF에서 원하는 페이지 번호나 범위(예: 1-3, 5)를 골라 새 PDF로 추출하거나, 범위별·페이지별로 여러 PDF로 분할합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리합니다.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PDF 페이지 분할 · 추출 — 세이프 로컬 툴",
+      "url": "https://safelocaltool.com/pdf-split.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "모든 최신 웹 브라우저 (Chrome · Edge · Safari · Firefox)",
+      "inLanguage": "ko-KR",
+      "description": "PDF에서 원하는 페이지 번호나 범위(예: 1-3, 5)를 골라 새 PDF로 추출하거나, 범위별·페이지별로 여러 PDF로 분할합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "세이프 로컬 툴"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "페이지 번호와 범위는 어떻게 입력하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1-3, 5, 7-9 처럼 쉼표로 구분해 적습니다. 3은 3쪽 한 장, 3-5는 3~5쪽, 3-는 3쪽부터 마지막 쪽까지입니다. 범위를 적고 ‘범위 적용’을 누르면 썸네일 선택이 그 범위대로 바뀝니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여러 파일로 나누면 한 번에 다운로드되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. ‘범위마다 나누기’·‘한 장씩 나누기’에서는 파일마다 각각 다운로드가 시작됩니다. 브라우저가 첫 파일 이후의 자동 다운로드를 막는 경우에는 주소창 오른쪽의 ‘여러 파일 다운로드 허용’을 눌러 주세요. 결과 카드의 ‘모두 다시 다운로드’로 다시 받을 수도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "원본 문서의 글자와 서식이 유지되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. PDF 페이지를 원본 그대로 복사해 새 PDF로 만듭니다. 글자(텍스트)·벡터·폰트 등 페이지 내용이 그대로 유지되어 복사와 검색이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암호가 걸린 PDF도 나눌 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "비밀번호로 잠긴 PDF는 열 수 없습니다. 비밀번호를 해제한 파일을 사용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 썸네일 렌더링(PDF.js)과 새 PDF 작성(pdf-lib) 모두 사이트에 포함된 로컬 라이브러리로 이 브라우저 안에서만 실행됩니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="세이프 로컬 툴 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>세이프 로컬 툴</strong><small>Safe Local Tool</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="index.html#tools">도구 전체</a>
+        <a href="index.html#guide">사용법·FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="tool-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="위치 경로">
+          <a href="index.html">홈</a><span class="sep">›</span>
+          <a href="index.html#tools">PDF 도구</a><span class="sep">›</span>
+          <span class="cur">PDF 페이지 분할 · 추출</span>
+        </nav>
+        <div class="tool-title-row">
+          <span class="tool-title-ico red"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8 11.5h8" stroke-dasharray="1.8 1.8"/><path d="m10.5 15 2 2 2-2"/><path d="M12.5 17v2.2"/></svg></span>
+          <div>
+            <h1>PDF 페이지 분할 · 추출 — 원하는 페이지만 골라 새 PDF로</h1>
+            <p class="tool-lead">여러 쪽 PDF에서 필요한 페이지만 페이지 번호(예: 1-3, 5)를 입력하거나 썸네일을 클릭해 고르고, 하나의 새 PDF로 추출하거나 범위별·낱개로 나누어 여러 파일로 저장합니다.</p>
+            <div class="chip-row"><span class="chip green">🔒 100% 브라우저 처리</span><span class="chip">페이지 범위 입력</span><span class="chip">썸네일 클릭 선택</span><span class="chip plain">범위별 · 낱개 분할</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-shell" aria-label="PDF 페이지 분할 및 추출 도구">
+      <div class="wrap">
+        <div class="dropzone compact" id="sp-drop" tabindex="0" role="button" aria-label="분할할 PDF 선택">
+          <div class="dz-icon small" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8 11.5h8" stroke-dasharray="1.8 1.8"/><path d="m10.5 15 2 2 2-2"/><path d="M12.5 17v2.2"/></svg>
+          </div>
+          <div class="dz-copy">
+            <p class="dz-title">분할·추출할 PDF를 여기에 끌어다 놓거나 <span class="dz-link">클릭해서 선택</span></p>
+            <p class="dz-sub">PDF 1개 · 불러오면 페이지마다 썸네일이 나타나 골라서 선택할 수 있습니다</p>
+          </div>
+          <input type="file" id="sp-input" accept=".pdf,application/pdf" hidden>
+        </div>
+
+        <div id="sp-workspace" class="workspace" hidden>
+          <div class="file-bar card">
+            <span class="file-bar-icon">PDF</span>
+            <div class="file-bar-text">
+              <strong id="sp-file-name">-</strong>
+              <span id="sp-file-meta">-</span>
+            </div>
+            <button type="button" class="btn ghost small" id="sp-change">다른 PDF 선택</button>
+          </div>
+
+          <div class="toolbar card" id="sp-toolbar">
+            <div class="tool-group">
+              <span class="total-pill" id="sp-count">0페이지</span>
+              <span class="total-pill" id="sp-selected">선택 0페이지</span>
+            </div>
+            <div class="tool-group">
+              <button type="button" class="btn ghost small" id="sp-select-all">전체 선택</button>
+              <button type="button" class="btn ghost small" id="sp-select-none">선택 해제</button>
+            </div>
+            <div class="tool-spacer"></div>
+            <div class="tool-group edit-save-group" id="sp-filename-wrap">
+              <input type="text" id="sp-filename" value="추출본.pdf" maxlength="80" autocomplete="off" spellcheck="false" aria-label="저장 파일 이름" title="저장 파일 이름 (한 파일로 추출할 때)">
+              <button type="button" class="btn primary" id="sp-run">PDF 추출 · 다운로드</button>
+            </div>
+          </div>
+
+          <div class="card sp-controls">
+            <div class="sp-controls-row">
+              <label class="field grow" for="sp-range">
+                <span>페이지 범위로 선택 (예: 1-3, 5, 7-9 · 3- 는 3쪽부터 끝까지)</span>
+                <input type="text" id="sp-range" placeholder="예: 1-3, 5" autocomplete="off" spellcheck="false" aria-label="페이지 범위 입력">
+              </label>
+              <button type="button" class="btn ghost" id="sp-apply">범위 적용</button>
+              <div class="field-block">
+                <span class="field-label">분할 방식</span>
+                <div class="segmented" id="sp-mode" role="group" aria-label="분할 방식">
+                  <button type="button" class="seg active" data-mode="extract" aria-pressed="true">한 파일로 추출</button>
+                  <button type="button" class="seg" data-mode="byrange" aria-pressed="false">범위마다 나누기</button>
+                  <button type="button" class="seg" data-mode="each" aria-pressed="false">한 장씩 나누기</button>
+                </div>
+              </div>
+            </div>
+            <p class="sp-mode-note" id="sp-mode-note">선택한 페이지를 순서대로 하나의 새 PDF로 만듭니다. 위의 ‘저장 파일 이름’으로 저장됩니다.</p>
+          </div>
+
+          <div class="hint-bar">
+            <span class="hint-icon" aria-hidden="true">✂️</span>
+            <span>페이지 카드를 <b>클릭</b>하면 선택/해제됩니다. <b>‘범위 적용’</b>을 누르면 입력한 범위대로 선택이 바뀝니다. <b>‘한 장씩 나누기’</b>는 선택한 페이지를 각각 1장짜리 PDF로 저장합니다.</span>
+          </div>
+
+          <div id="sp-pages" class="sp-grid"></div>
+          <div id="sp-result" class="result-card" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool-article">
+        <section aria-labelledby="sec-howto">
+          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+          <ol class="guide-steps">
+            <li>분할할 <b>PDF</b>를 선택하면 페이지마다 썸네일 카드가 나타납니다. (처음에는 모든 페이지가 선택되어 있습니다)</li>
+            <li>페이지 카드를 <b>클릭</b>하거나, <b>페이지 범위 입력칸</b>에 <b>1-3, 5</b> 같은 범위를 적고 <b>‘범위 적용’</b>을 눌러 원하는 페이지만 고릅니다. <b>3-</b> 처럼 적으면 3쪽부터 끝까지 선택됩니다.</li>
+            <li><b>분할 방식</b>을 고릅니다 — <b>‘한 파일로 추출’</b>(선택한 페이지를 하나의 새 PDF로), <b>‘범위마다 나누기’</b>(입력한 범위마다 각각 별도 PDF로), <b>‘한 장씩 나누기’</b>(선택한 페이지를 각각 1장짜리 PDF로).</li>
+            <li><b>‘PDF 추출 · 다운로드’</b> 또는 <b>‘PDF 분할 · 다운로드’</b>를 누르면 새 PDF가 다운로드됩니다. 결과 카드의 <b>‘다시 다운로드’</b>로 다시 받을 수 있습니다.</li>
+          </ol>
+          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+        </section>
+
+        <section aria-labelledby="sec-usecase">
+          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+          <ul class="tip-list">
+            <li>20쪽짜리 계약서에서 <b>필요한 조항 페이지만</b> 떼어 낼 때</li>
+            <li>관공서 제출용으로 <b>첨부 서류의 특정 페이지</b>만 추출할 때</li>
+            <li>스캔한 문서를 <b>장마다 낱개 PDF</b>로 나눠 보관할 때</li>
+            <li>한 PDF를 <b>1~5쪽, 6~10쪽</b>처럼 구간별로 나눠 보낼 때</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sec-care">
+          <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
+          <ul class="tip-list caution">
+            <li>비밀번호로 잠긴 PDF는 열 수 없습니다. 암호를 해제한 파일을 사용해 주세요.</li>
+            <li><b>‘범위마다 나누기’·‘한 장씩 나누기’</b>처럼 파일이 여러 개면 다운로드도 파일마다 각각 시작됩니다. 브라우저가 첫 파일 이후를 막으면 주소창의 <b>‘여러 파일 다운로드 허용’</b>을 눌러 주세요.</li>
+            <li>페이지는 원본 그대로 복사되므로 글자·벡터·서식이 유지됩니다.</li>
+            <li>범위 입력은 1~현재 페이지 수 안에서만 적용되며, 잘못 적으면 안내 메시지가 표시됩니다.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sec-faq">
+          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+<div class="faq-list" data-faq>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>페이지 번호와 범위는 어떻게 입력하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p><b>1-3, 5, 7-9</b> 처럼 쉼표로 구분해 적습니다. <b>3</b>은 3쪽 한 장, <b>3-5</b>는 3~5쪽, <b>3-</b>는 3쪽부터 마지막 쪽까지입니다. 범위를 적고 <b>‘범위 적용’</b>을 누르면 썸네일 선택이 그 범위대로 바뀝니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>여러 파일로 나누면 한 번에 다운로드되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>네. ‘범위마다 나누기’·‘한 장씩 나누기’에서는 파일마다 각각 다운로드가 시작됩니다. 브라우저가 첫 파일 이후의 자동 다운로드를 막는 경우에는 주소창 오른쪽의 <b>‘여러 파일 다운로드 허용’</b>을 눌러 주세요. 결과 카드의 <b>‘모두 다시 다운로드’</b>로 다시 받을 수도 있습니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>원본 문서의 글자와 서식이 유지되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>네. PDF 페이지를 원본 그대로 복사해 새 PDF로 만듭니다. 글자(텍스트)·벡터·폰트 등 페이지 내용이 그대로 유지되어 복사와 검색이 됩니다.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 PDF도 나눌 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>비밀번호로 잠긴 PDF는 열 수 없습니다. 비밀번호를 해제한 파일을 사용해 주세요.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>아니요. 썸네일 렌더링(PDF.js)과 새 PDF 작성(pdf-lib) 모두 사이트에 포함된 로컬 라이브러리로 이 브라우저 안에서만 실행됩니다.</p></div>
+          </details>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-related">
+          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+          <div class="related-grid"><a class="related-card" href="pdf-edit.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+              <span><strong>PDF 페이지 편집</strong><small>문서 변환 · 편집</small></span>
+            </a><a class="related-card" href="pdf-merge.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+              <span><strong>PDF 병합</strong><small>PDF 도구</small></span>
+            </a><a class="related-card" href="pdf-mask.html">
+              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
+              <span><strong>PDF 개인정보 영구 마스킹</strong><small>PDF 도구</small></span>
+            </a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>세이프 로컬 툴</strong><small>Safe Local Tool</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li><li><a href="pdf-split.html">PDF 페이지 분할 · 추출</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li><li><a href="text-diff.html">텍스트 · JSON 비교 · 정리</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="image-convert.html">이미지 포맷 변환</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li><li><a href="qr-generator.html">QR 코드 생성기</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>세이프 로컬 툴</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 서버 전송 0건 · 외부 CDN 없음</span>
+    </div>
+  </footer>
+  <div id="busy" class="busy-overlay" hidden role="alertdialog" aria-live="assertive" aria-label="처리 중">
+    <div class="busy-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="busy-title" id="busy-title">처리 중…</div>
+      <div class="busy-detail" id="busy-detail"></div>
+      <div class="progress"><div class="progress-bar" id="busy-bar"></div></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="js/pdf-split.js"></script>
+</body>
+</html>

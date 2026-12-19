@@ -71,7 +71,7 @@
             <section id="about">
               <h2>세이프 로컬 툴은 무엇인가요?</h2>
               <p>한국에서 서류를 내거나 업무를 볼 때 자주 겪는 불편이 있습니다. 은행에 낼 PDF를 하나로 합쳐야 하고, 주민등록번호와 계좌번호는 가려야 하고, 신분증 사진은 위치정보까지 지워서 보내야 하고, 정부·카드사에서 받은 CSV는 엑셀에서 한글이 깨집니다. 웬만하면 무료 도구가 있지만 대부분 <b>파일을 외부 서버로 업로드</b>해야 합니다.</p>
-              <p>세이프 로컬 툴은 그 파일들이 <b>내 컴퓨터를 떠나지 않게</b> 만들었습니다. PDF 병합·개인정보 영구 마스킹·한글 워터마크·페이지 편집, <b>HWPX → Markdown 변환</b>, 이미지 개인정보 가리기·용량 줄이기, 엑셀 CSV 한글 깨짐 복구, 글자수 세기·텍스트 정리까지 <b>9가지 도구</b>를 모두 <b>브라우저 안에서만</b> 처리합니다.</p>
+              <p>세이프 로컬 툴은 그 파일들이 <b>내 컴퓨터를 떠나지 않게</b> 만들었습니다. PDF 병합·페이지 분할·개인정보 영구 마스킹·한글 워터마크·페이지 편집, <b>HWPX → Markdown 변환</b>, 이미지 개인정보 가리기·용량 줄이기·포맷 변환(WebP·PNG·JPG), QR 코드 생성, 텍스트·JSON 비교·정리, 엑셀 CSV 한글 깨짐 복구, 글자수 세기·텍스트 정리까지 <b>13가지 도구</b>를 모두 <b>브라우저 안에서만</b> 처리합니다.</p>
               <div class="about-features">
                 <div class="about-feature"><strong>설치 없음 · 회원가입 없음</strong><span>브라우저에서 페이지만 열면 바로 사용할 수 있고, 사용 횟수나 용량 제한이 없습니다.</span></div>
                 <div class="about-feature"><strong>업로드 없음 · 외부 요청 없음</strong><span>폰트·아이콘·라이브러리까지 사이트 폴더 안의 로컬 파일만 씁니다. 외부 CDN이나 분석 스크립트가 없습니다.</span></div>
@@ -110,10 +110,11 @@
               <table>
                 <thead><tr><th>라이브러리</th><th>용도</th><th>라이선스</th></tr></thead>
                 <tbody>
-                  <tr><td><b>pdf-lib</b></td><td>PDF 병합·페이지 편집·워터마크 삽입·마스킹본 생성</td><td>MIT (<a href="lib/licenses/pdf-lib-LICENSE.md">라이선스</a>)</td></tr>
+                  <tr><td><b>pdf-lib</b></td><td>PDF 병합·페이지 분할·추출·페이지 편집·워터마크 삽입·마스킹본 생성</td><td>MIT (<a href="lib/licenses/pdf-lib-LICENSE.md">라이선스</a>)</td></tr>
                   <tr><td><b>PDF.js (pdfjs-dist)</b></td><td>PDF 페이지 렌더링(미리보기·마스킹 평탄화·썸네일)</td><td>Apache-2.0 (<a href="lib/licenses/pdfjs-dist-LICENSE.txt">라이선스</a>)</td></tr>
                   <tr><td><b>HWPX 변환기 로직</b></td><td>한글 HWPX(ZIP+XML) → Markdown 변환 (외부 라이브러리 없음)</td><td>순수 JavaScript + 브라우저 내장 DecompressionStream</td></tr>
-                  <tr><td>Canvas · File · TextDecoder API</td><td>이미지 가리기·압축, CSV 인코딩 변환, 텍스트 정리</td><td>브라우저 내장 기능</td></tr>
+                  <tr><td>Canvas · File · TextDecoder API</td><td>이미지 가리기·압축·포맷 변환(WebP·PNG·JPG), CSV 인코딩 변환, 텍스트 정리</td><td>브라우저 내장 기능</td></tr>
+                  <tr><td><b>QR 코드 인코더 · Diff 엔진</b></td><td>QR 코드 생성(ISO/IEC 18004 자체 구현), 텍스트·JSON 줄 단위 비교 및 JSON 정리</td><td>순수 JavaScript (외부 라이브러리 없음)</td></tr>
                 </tbody>
               </table>
             </section>
@@ -149,9 +150,9 @@
         <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>세이프 로컬 툴</strong><small>Safe Local Tool</small></div></div>
         <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
       </div>
-      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li></ul></div>
-      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li></ul></div>
-      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li></ul></div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li><li><a href="pdf-split.html">PDF 페이지 분할 · 추출</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li><li><a href="text-diff.html">텍스트 · JSON 비교 · 정리</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="image-convert.html">이미지 포맷 변환</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li><li><a href="qr-generator.html">QR 코드 생성기</a></li></ul></div>
       <div><h4>사이트 안내</h4><ul>
         <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
         <li><a href="about.html">사이트 소개</a></li>
