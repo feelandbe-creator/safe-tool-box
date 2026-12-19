@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://feelandbe-creator.github.io/safe-tool-box/sitemap.xml
+Sitemap: https://safelocaltool.com/sitemap.xml
