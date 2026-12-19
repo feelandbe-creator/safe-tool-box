@@ -1,4 +1,4 @@
-# 안심 도구함 (Safe Tool Box)
+# 세이프 로컬 툴 (Safe Local Tool)
 
 **파일을 서버로 보내지 않고** 브라우저 안에서만 처리하는 한국형 웹 유틸리티 모음입니다.
 정적 HTML/CSS/JS만으로 동작하므로 GitHub Pages · Cloudflare Pages에 폴더째 올리면 바로 배포됩니다.

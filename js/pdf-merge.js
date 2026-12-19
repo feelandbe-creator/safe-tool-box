@@ -366,7 +366,7 @@ async function runMerge() {
     if (!/\.pdf$/i.test(filename)) filename += '.pdf';
 
     out.setTitle(baseName(filename));
-    out.setCreator('안심 도구함 — 100% 브라우저 로컬 처리');
+    out.setCreator('세이프 로컬 툴 — 100% 브라우저 로컬 처리');
     out.setProducer('pdf-lib (100% browser-local)');
     out.setCreationDate(new Date());
     out.setModificationDate(new Date());
@@ -409,7 +409,7 @@ function boot() {
   blockWindowFileDrop();
   initMerge();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[안심 도구함] PDF 병합 준비 완료 · 100% 로컬 모드');
+  console.log('[세이프 로컬 툴] PDF 병합 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
