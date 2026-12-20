@@ -44,7 +44,7 @@ export function initImageMask() {
     result: document.getElementById('im-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => loadImage(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadImage(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
 
   els.style.addEventListener('click', (e) => {
@@ -505,7 +505,7 @@ async function exportImage() {
     renderResult(els.result, {
       ok: true,
       title: `가림 완료 · ${width}×${height}px ${ext.toUpperCase()}`,
-      meta: `${filename} · ${formatBytes(blob.size)} · 가림 ${masks.length}곳 · EXIF·GPS 등 메타데이터 제거됨`,
+      meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${masks.length}곳 · EXIF·GPS 등 메타데이터 제거됨`,
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

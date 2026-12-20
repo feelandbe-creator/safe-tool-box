@@ -35,7 +35,7 @@ export function initCsvFix() {
     result: document.getElementById('cs-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.run.addEventListener('click', downloadResult);
 
@@ -319,7 +319,7 @@ async function downloadResult() {
     renderResult(els.result, {
       ok: true,
       title: state.target === 'utf8bom' ? '엑셀용 UTF-8 BOM CSV가 준비되었습니다' : 'UTF-8 CSV가 준비되었습니다',
-      meta: `${filename} · ${formatBytes(blob.size)} · 원본 ${state.encoding} → ${state.target === 'utf8bom' ? 'UTF-8 + BOM' : 'UTF-8'}`,
+      meta: `${filename} · ${formatBytes(state.size)} → ${formatBytes(blob.size)} · ${state.encoding} → ${state.target === 'utf8bom' ? 'UTF-8 + BOM' : 'UTF-8'}`,
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

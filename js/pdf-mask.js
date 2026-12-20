@@ -38,7 +38,7 @@ export function initMask() {
     result: document.getElementById('mask-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
 
   els.style.addEventListener('click', (e) => {
@@ -569,7 +569,7 @@ async function exportMasked() {
     renderResult(els.result, {
       ok: true,
       title: `영구 마스킹 완료 · ${total}페이지`,
-      meta: `${filename} · ${formatBytes(blob.size)} · 가림 ${maskTotal}곳 · 모든 페이지 이미지 평탄화(텍스트 레이어 제거됨)`,
+      meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${maskTotal}곳 · 모든 페이지 이미지 평탄화(텍스트 레이어 제거됨)`,
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

@@ -46,7 +46,7 @@ function initPdfSplit() {
     result: document.getElementById('sp-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.selectAll.addEventListener('click', () => setAllSelected(true));
   els.selectNone.addEventListener('click', () => setAllSelected(false));
@@ -444,7 +444,7 @@ async function runExport() {
       renderResult(els.result, {
         ok: true,
         title: `PDF 추출 완료 · ${jobs[0].indices.length}페이지`,
-        meta: `${filename} · ${formatBytes(blob.size)} · ${jobs[0].label}쪽`,
+        meta: `${filename} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → ${jobs[0].indices.length}페이지 ${formatBytes(blob.size)} · ${jobs[0].label}쪽`,
         actions: [{ label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) }],
       });
       downloadBlob(blob, filename);
@@ -471,7 +471,7 @@ async function runExport() {
     renderResult(els.result, {
       ok: true,
       title: `PDF 분할 완료 · ${results.length}개 파일`,
-      meta: `${results.map((r) => r.filename).join(', ')} · 총 ${formatBytes(totalBytes)}`,
+      meta: `${results.map((r) => r.filename).join(', ')} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → 총 ${formatBytes(totalBytes)}`,
       actions: [{ label: '모두 다시 다운로드', onClick: () => redownloadAll(results) }],
     });
     showToast(`PDF 분할 완료 — ${results.length}개 파일 다운로드를 시작했습니다.`);

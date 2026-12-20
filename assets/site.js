@@ -91,6 +91,181 @@
     });
   });
 
+  // ---- 최근 사용한 도구 (localStorage 기록 · 최대 4개) ----
+  var RECENT_KEY = 'wod:recent-tools';
+  var TOOL_META = {
+    'pdf-merge': { name: 'PDF 병합', color: 'red' },
+    'pdf-mask': { name: 'PDF 개인정보 마스킹', color: 'red' },
+    'pdf-watermark': { name: 'PDF 한글 워터마크', color: 'red' },
+    'pdf-split': { name: 'PDF 페이지 분할', color: 'red' },
+    'pdf-edit': { name: 'PDF 페이지 편집', color: 'red' },
+    'hwpx-markdown': { name: 'HWPX → Markdown', color: 'teal' },
+    'csv-fix': { name: 'CSV 한글 깨짐 복구', color: 'teal' },
+    'text-diff': { name: '텍스트 · JSON 비교', color: 'teal' },
+    'image-mask': { name: '이미지 개인정보 가리기', color: 'green' },
+    'image-compress': { name: '이미지 압축 · 크기 조절', color: 'green' },
+    'image-convert': { name: '이미지 포맷 변환', color: 'green' },
+    'text-clean': { name: '글자수 세기 · 정리', color: 'violet' },
+    'qr-generator': { name: 'QR 코드 생성기', color: 'violet' }
+  };
+
+  function isToolSlug(slug) {
+    return typeof slug === 'string' && Object.prototype.hasOwnProperty.call(TOOL_META, slug);
+  }
+
+  function readRecent() {
+    try {
+      var raw = window.localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(isToolSlug);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRecent(list) {
+    try {
+      window.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+    } catch (e) {
+      /* 저장소를 쓸 수 없는 환경(사생활 보호 모드 등)에서는 기록을 생략합니다. */
+    }
+  }
+
+  // 도구 페이지를 열면 맨 앞에 기록 (중복 제거 · 최대 4개)
+  var currentTool = document.body && document.body.getAttribute('data-tool');
+  if (isToolSlug(currentTool)) {
+    var recentNow = readRecent().filter(function (slug) { return slug !== currentTool; });
+    recentNow.unshift(currentTool);
+    saveRecent(recentNow.slice(0, 4));
+  }
+
+  // 홈: 최근 사용한 도구 칩 렌더링 (기록이 없으면 숨김)
+  var recentBox = document.getElementById('recent-tools');
+  var recentList = document.getElementById('recent-tools-list');
+
+  function renderRecent() {
+    if (!recentBox || !recentList) return;
+    recentList.innerHTML = '';
+    var items = readRecent().slice(0, 4);
+    if (!items.length) {
+      recentBox.hidden = true;
+      return;
+    }
+    items.forEach(function (slug) {
+      var meta = TOOL_META[slug];
+      var a = document.createElement('a');
+      a.className = 'recent-chip';
+      a.href = slug + '.html';
+      a.setAttribute('data-slug', slug);
+      var dot = document.createElement('span');
+      dot.className = 'recent-dot ' + meta.color;
+      dot.setAttribute('aria-hidden', 'true');
+      var label = document.createElement('span');
+      label.textContent = meta.name;
+      var go = document.createElement('span');
+      go.className = 'recent-go';
+      go.textContent = '→';
+      go.setAttribute('aria-hidden', 'true');
+      a.appendChild(dot);
+      a.appendChild(label);
+      a.appendChild(go);
+      recentList.appendChild(a);
+    });
+    recentBox.hidden = false;
+  }
+
+  if (recentBox) {
+    renderRecent();
+    var recentClear = document.getElementById('recent-clear');
+    if (recentClear) {
+      recentClear.addEventListener('click', function () {
+        try { window.localStorage.removeItem(RECENT_KEY); } catch (e) { /* ignore */ }
+        renderRecent();
+      });
+    }
+    // 브라우저 뒤로 가기(bfcache)로 돌아왔을 때도 최신 기록을 반영합니다.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) renderRecent(); });
+  }
+
+  // ---- 홈: 도구 빠른 검색 (실시간 카드 필터링) ----
+  var searchInput = document.getElementById('tool-search-input');
+  var searchBlocks = document.querySelectorAll('.tool-group-block');
+  if (searchInput && searchBlocks.length) {
+    var searchCards = Array.prototype.slice.call(document.querySelectorAll('#tools .tool-card'));
+    var searchHay = searchCards.map(function (card) {
+      return ((card.textContent || '') + ' ' + (card.getAttribute('data-keywords') || ''))
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    });
+    var searchClear = document.getElementById('tool-search-clear');
+    var searchStatus = document.getElementById('tool-search-status');
+    var searchEmpty = document.getElementById('tool-search-empty');
+    var searchTerm = document.getElementById('tool-search-term');
+    var searchReset = document.getElementById('tool-search-reset');
+    var searchChips = Array.prototype.slice.call(document.querySelectorAll('[data-search-chip]'));
+
+    var runSearch = function (raw) {
+      var query = String(raw == null ? searchInput.value : raw).trim();
+      var tokens = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
+      var active = tokens.length > 0;
+      var shown = 0;
+      searchCards.forEach(function (card, i) {
+        var hit = !active || tokens.every(function (t) { return searchHay[i].indexOf(t) !== -1; });
+        card.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      Array.prototype.forEach.call(searchBlocks, function (block) {
+        var any = Array.prototype.some.call(block.querySelectorAll('.tool-card'), function (c) { return !c.hidden; });
+        block.hidden = !any;
+      });
+      if (searchClear) searchClear.hidden = !query;
+      if (searchStatus) searchStatus.textContent = active ? ('‘' + query + '’ 검색 결과 ' + shown + '개') : '';
+      if (searchEmpty) {
+        searchEmpty.hidden = !(active && shown === 0);
+        if (searchTerm) searchTerm.textContent = query;
+      }
+      searchChips.forEach(function (chip) {
+        var on = chip.getAttribute('data-search-chip').toLowerCase() === query.toLowerCase();
+        chip.classList.toggle('active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+
+    var clearSearch = function () {
+      searchInput.value = '';
+      runSearch('');
+      searchInput.focus();
+    };
+
+    searchInput.addEventListener('input', function () { runSearch(); });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (searchInput.value) {
+          e.preventDefault();
+          clearSearch();
+        }
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var first = searchCards.filter(function (c) { return !c.hidden; })[0];
+        if (first) first.focus();
+      }
+    });
+    if (searchClear) searchClear.addEventListener('click', clearSearch);
+    if (searchReset) searchReset.addEventListener('click', clearSearch);
+    searchChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var q = chip.getAttribute('data-search-chip') || '';
+        searchInput.value = searchInput.value.trim().toLowerCase() === q.toLowerCase() ? '' : q;
+        runSearch();
+        searchInput.focus();
+      });
+    });
+    runSearch('');
+  }
+
   // ---- 연도 ----
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());

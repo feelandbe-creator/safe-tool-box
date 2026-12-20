@@ -376,10 +376,11 @@ async function runMerge() {
     const pages = out.getPageCount();
 
     lastResult = { blob, filename, pages, size: blob.size };
+    const inputBytes = items.reduce((sum, it) => sum + (it.size || 0), 0);
     renderResult(els.result, {
       ok: true,
       title: `병합 완료 · ${pages}페이지`,
-      meta: `${filename} · ${formatBytes(blob.size)} · 브라우저 안에서 생성됨`,
+      meta: `${items.length}개 파일 ${formatBytes(inputBytes)} → ${formatBytes(blob.size)} · ${filename} · 브라우저 안에서 생성됨`,
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(lastResult.blob, lastResult.filename) },
       ],

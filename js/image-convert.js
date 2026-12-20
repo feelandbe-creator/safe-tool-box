@@ -380,7 +380,7 @@ async function runConvert() {
     showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드를 시작합니다.`);
   } catch (err) {
     console.error(err);
-    renderResult(els.result, { ok: false, title: '이미지를 변환하지 못했습니다', meta: String(err?.message || err) });
+    renderResult(els.result, { ok: false, title: '이미지를 변환하지 못했습니다', meta: humanError(err) });
     showToast('변환 중 오류가 발생했습니다.');
   } finally {
     state.running = false;
@@ -390,6 +390,13 @@ async function runConvert() {
 }
 
 // ----------------------------- 페이지 진입점 -----------------------------
+function humanError(err) {
+  const msg = String(err?.message || err || '알 수 없는 오류');
+  if (/image|이미지|decode/i.test(msg)) return '이미지를 불러오지 못했습니다. JPG · PNG · WebP · GIF · BMP 파일인지 확인해 주세요.';
+  if (/memory|메모리/i.test(msg)) return '이미지가 너무 커서 처리하지 못했습니다. 더 작은 이미지로 나눠 변환해 주세요.';
+  return msg || '알 수 없는 오류가 발생했습니다.';
+}
+
 function boot() {
   blockWindowFileDrop();
   initImageConvert();

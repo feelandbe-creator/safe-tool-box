@@ -45,7 +45,7 @@ export function initPageEdit() {
     result: document.getElementById('edit-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.reset.addEventListener('click', resetAll);
   els.run.addEventListener('click', runExport);
@@ -509,7 +509,7 @@ async function runExport() {
     renderResult(els.result, {
       ok: true,
       title: `페이지 편집 완료 · ${order.length}페이지`,
-      meta: `${filename} · ${formatBytes(blob.size)} · ${describeChanges()}`,
+      meta: `${filename} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → ${order.length}페이지 ${formatBytes(blob.size)} · ${describeChanges()}`,
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

@@ -70,7 +70,7 @@ export function initWatermark() {
     if (i === 0) els.text.value = p;
   });
 
-  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.run.addEventListener('click', applyWatermark);
 
@@ -403,7 +403,7 @@ async function applyWatermark() {
     renderResult(els.result, {
       ok: true,
       title: `워터마크 적용 완료 · ${pages.length}페이지 전체`,
-      meta: `"${spec.text}" · ${Math.round(spec.opacity * 100)}% · ${layoutLabel} · ${filename} · ${formatBytes(blob.size)}`,
+      meta: `"${spec.text}" · ${Math.round(spec.opacity * 100)}% · ${layoutLabel} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · ${filename}`,
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

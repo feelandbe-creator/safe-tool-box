@@ -15,6 +15,7 @@ import {
 
 let els = null;
 let currentName = 'document';
+let currentSize = 0;
 let lastMarkdown = '';
 let copyResetTimer = null;
 
@@ -34,7 +35,7 @@ export function initHwpxMarkdown() {
     result: document.getElementById('hw-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => handleFile(files[0]));
+  bindDropzone(els.drop, els.input, (files) => handleFile(files[0]), { single: true });
 
   els.sample.addEventListener('click', async () => {
     els.status.textContent = '샘플 불러오는 중…';
@@ -75,6 +76,7 @@ async function handleFile(file) {
   }
 
   currentName = file.name.replace(/\.(hwpx|hwp)$/i, '') || 'document';
+  currentSize = file.size || 0;
   setStatus('읽는 중…');
 
   try {
@@ -146,7 +148,7 @@ function downloadMarkdown() {
   renderResult(els.result, {
     ok: true,
     title: `Markdown 파일 저장 준비 완료 · ${filename}`,
-    meta: `${formatBytes(blob.size)} · ${Array.from(text).length.toLocaleString()}자 · UTF-8 Markdown · 서버 전송 없음`,
+    meta: `원본 ${formatBytes(currentSize)} → ${formatBytes(blob.size)} · ${Array.from(text).length.toLocaleString()}자 · UTF-8 Markdown · 서버 전송 없음`,
     actions: [
       { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
     ],

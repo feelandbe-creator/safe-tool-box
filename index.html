@@ -113,30 +113,58 @@
           <p>서류 제출·개인정보 보호·문서 변환·행정 업무에서 자주 막히는 순간을 브라우저 안에서 바로 해결합니다. 모든 도구는 각각 별도 페이지로 열리고, 결과물은 내 컴퓨터로만 저장됩니다.</p>
         </div>
 
+        <div class="home-tools-bar">
+          <div class="recent-tools" id="recent-tools" hidden aria-labelledby="recent-tools-title">
+            <div class="recent-head">
+              <span class="recent-title" id="recent-tools-title">최근 사용한 도구</span>
+              <button type="button" class="recent-clear" id="recent-clear" aria-label="최근 사용 기록 지우기">기록 지우기</button>
+            </div>
+            <div class="recent-chips" id="recent-tools-list"></div>
+          </div>
+          <div class="tool-search" role="search" aria-label="도구 검색">
+            <label class="tool-search-box" for="tool-search-input">
+              <span class="search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+              <input type="search" id="tool-search-input" placeholder="도구 빠른 검색 — 예: PDF, 한글, 마스킹, 용량" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="tool-search-status">
+              <button type="button" class="tool-search-clear" id="tool-search-clear" hidden aria-label="검색어 지우기">✕</button>
+            </label>
+            <div class="tool-search-chips" aria-label="인기 검색어">
+              <span>인기 검색어</span>
+              <button type="button" class="search-chip" data-search-chip="PDF">PDF</button>
+              <button type="button" class="search-chip" data-search-chip="한글">한글</button>
+              <button type="button" class="search-chip" data-search-chip="마스킹">마스킹</button>
+              <button type="button" class="search-chip" data-search-chip="용량">용량</button>
+              <button type="button" class="search-chip" data-search-chip="변환">변환</button>
+              <button type="button" class="search-chip" data-search-chip="QR">QR</button>
+            </div>
+            <p class="tool-search-status" id="tool-search-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="tool-group-block" data-group="pdf">
         <h3 class="group-title"><span class="dot red"></span>PDF 도구 <small>서류 제출 전에 한 번에 정리</small></h3>
         <div class="tool-grid">
-        <a class="tool-card" href="pdf-merge.html" aria-label="PDF 병합 사용하기">
+        <a class="tool-card" href="pdf-merge.html" data-slug="pdf-merge" data-keywords="pdf 병합 합치기 합본 묶기 merge 사진 pdf 변환 jpg pdf png pdf" aria-label="PDF 병합 사용하기">
           <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
           <h3>PDF 병합</h3>
           <p>PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 합칩니다.</p>
           <div class="tool-tags"><span>PDF</span><span>JPG</span><span>PNG</span><span>순서 변경</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="pdf-mask.html" aria-label="PDF 개인정보 영구 마스킹 사용하기">
+        <a class="tool-card" href="pdf-mask.html" data-slug="pdf-mask" data-keywords="pdf 마스킹 가리기 가림 개인정보 주민번호 주민등록번호 계좌번호 모자이크 검은박스 평탄화 redact mask" aria-label="PDF 개인정보 영구 마스킹 사용하기">
           <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
           <h3>PDF 개인정보 영구 마스킹</h3>
           <p>주민번호·계좌번호를 드래그해 가리고, 고해상도 이미지로 평탄화해 원본 글자를 제거합니다.</p>
           <div class="tool-tags"><span>PDF</span><span>개인정보</span><span>모자이크</span><span>평탄화</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="pdf-watermark.html" aria-label="PDF 제출용 한글 워터마크 사용하기">
+        <a class="tool-card" href="pdf-watermark.html" data-slug="pdf-watermark" data-keywords="pdf 워터마크 한글 제출용 문구 도장 반투명 대각선 watermark 내부용" aria-label="PDF 제출용 한글 워터마크 사용하기">
           <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.2 17.6 15.8 10"/><path d="M8.2 13.4 10.8 10.8"/></svg></span>
           <h3>PDF 제출용 한글 워터마크</h3>
           <p>제출용 문구를 대각선 반투명 워터마크로 모든 페이지에 넣습니다. 한글도 깨지지 않습니다.</p>
           <div class="tool-tags"><span>PDF</span><span>워터마크</span><span>한글</span><span>제출용</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="pdf-split.html" aria-label="PDF 페이지 분할·추출 사용하기">
+        <a class="tool-card" href="pdf-split.html" data-slug="pdf-split" data-keywords="pdf 분할 나누기 추출 페이지 범위 쪼개기 split extract 낱개" aria-label="PDF 페이지 분할·추출 사용하기">
           <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8 11.5h8" stroke-dasharray="1.8 1.8"/><path d="m10.5 15 2 2 2-2"/><path d="M12.5 17v2.2"/></svg></span>
           <h3>PDF 페이지 분할 · 추출</h3>
           <p>페이지 번호·범위를 입력하거나 썸네일을 눌러 원하는 페이지만 새 PDF로 추출하고, 범위별·낱개로 분할합니다.</p>
@@ -144,31 +172,33 @@
           <span class="tool-open">바로 사용하기 →</span>
         </a>
         </div>
+        </div>
 
+        <div class="tool-group-block" data-group="teal">
         <h3 class="group-title"><span class="dot teal"></span>문서 변환 · 편집 <small>한글 · CSV · PDF 문서를 원하는 형식으로</small></h3>
         <div class="tool-grid">
-        <a class="tool-card" href="pdf-edit.html" aria-label="PDF 페이지 편집 사용하기">
+        <a class="tool-card" href="pdf-edit.html" data-slug="pdf-edit" data-keywords="pdf 편집 순서 변경 회전 삭제 페이지 정리 rotate delete" aria-label="PDF 페이지 편집 사용하기">
           <span class="tool-ico red"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
           <h3>PDF 페이지 편집</h3>
           <p>페이지 썸네일을 보며 순서를 바꾸고, 90° 회전하거나 필요 없는 페이지를 삭제합니다.</p>
           <div class="tool-tags"><span>PDF</span><span>페이지 순서</span><span>회전</span><span>삭제</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="hwpx-markdown.html" aria-label="HWPX → Markdown 변환기 사용하기">
+        <a class="tool-card" href="hwpx-markdown.html" data-slug="hwpx-markdown" data-keywords="hwpx 한글 마크다운 markdown 변환 hwp ai gpt 챗지피티 텍스트 추출 문서" aria-label="HWPX → Markdown 변환기 사용하기">
           <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/><path d="m11.5 18.6 3.2-2.2 3.2 2.2"/></svg></span>
           <h3>HWPX → Markdown 변환기</h3>
           <p>한글 HWPX 문서를 제목·표·목록 구조를 유지한 Markdown으로 바꿔 AI에 붙여넣기 좋게 만듭니다.</p>
           <div class="tool-tags"><span>HWPX</span><span>한글</span><span>Markdown</span><span>AI</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="csv-fix.html" aria-label="엑셀 한글 깨짐 CSV 복구 사용하기">
+        <a class="tool-card" href="csv-fix.html" data-slug="csv-fix" data-keywords="csv 엑셀 한글 깨짐 복구 인코딩 utf-8 bom cp949 euc-kr" aria-label="엑셀 한글 깨짐 CSV 복구 사용하기">
           <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
           <h3>엑셀 한글 깨짐 CSV 복구</h3>
           <p>깨진 CSV의 인코딩을 자동 감지해 엑셀에서 한글이 깨지지 않는 UTF-8 BOM CSV로 바꿉니다.</p>
           <div class="tool-tags"><span>CSV</span><span>엑셀</span><span>UTF-8 BOM</span><span>CP949</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="text-diff.html" aria-label="텍스트·JSON 비교·정리 사용하기">
+        <a class="tool-card" href="text-diff.html" data-slug="text-diff" data-keywords="텍스트 비교 diff json 키 정렬 검증 줄 비교 변경" aria-label="텍스트·JSON 비교·정리 사용하기">
           <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 9h7M4 13h5M4 17h5"/><path d="M17.5 5v6M14.5 8h6"/><path d="M14.5 17h6"/></svg></span>
           <h3>텍스트 · JSON 비교(Diff) &amp; 정리</h3>
           <p>두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 줄을 색으로 보여 주고, JSON은 검증·키 정렬로 정리합니다.</p>
@@ -176,44 +206,54 @@
           <span class="tool-open">바로 사용하기 →</span>
         </a>
         </div>
+        </div>
 
+        <div class="tool-group-block" data-group="green">
         <h3 class="group-title"><span class="dot green"></span>이미지 · 텍스트 도구 <small>사진과 글을 안전하게 다듬기</small></h3>
         <div class="tool-grid">
-        <a class="tool-card" href="image-mask.html" aria-label="이미지 개인정보 가리기 사용하기">
+        <a class="tool-card" href="image-mask.html" data-slug="image-mask" data-keywords="이미지 사진 신분증 가리기 가림 마스킹 개인정보 모자이크 블러 exif 제거 redact" aria-label="이미지 개인정보 가리기 사용하기">
           <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.3" cy="9.4" r="1.5"/><path d="m4 17 4.8-4.2 3.6 3.1 2.4-2 4.2 3.3"/><rect x="12.6" y="13.4" width="6.4" height="4.2" rx="0.7" fill="currentColor" stroke="none"/></svg></span>
           <h3>이미지 개인정보 가리기</h3>
           <p>신분증·계약서·사진의 개인정보를 드래그해 가리고 EXIF를 자동 제거해 저장합니다.</p>
           <div class="tool-tags"><span>이미지</span><span>신분증</span><span>모자이크</span><span>EXIF 제거</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="image-compress.html" aria-label="이미지 용량 줄이기 · 크기 조절 사용하기">
+        <a class="tool-card" href="image-compress.html" data-slug="image-compress" data-keywords="이미지 사진 용량 줄이기 압축 크기 조절 리사이즈 resize webp jpg png exif" aria-label="이미지 용량 줄이기 · 크기 조절 사용하기">
           <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
           <h3>이미지 용량 줄이기 · 크기 조절</h3>
           <p>품질·크기를 조절해 이미지 용량을 줄이고 JPG·PNG·WebP로 변환합니다. EXIF도 제거합니다.</p>
           <div class="tool-tags"><span>이미지</span><span>압축</span><span>크기 조절</span><span>WebP</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="image-convert.html" aria-label="이미지 포맷 변환기 사용하기">
+        <a class="tool-card" href="image-convert.html" data-slug="image-convert" data-keywords="이미지 사진 포맷 변환 webp png jpg gif bmp 일괄 변환" aria-label="이미지 포맷 변환기 사용하기">
           <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.2" cy="9.2" r="1.4"/><path d="m4.5 17 4.2-3.6 2.7 2.3"/><path d="M13 9.3h4.6M17.6 9.3l-1.7-1.7M17.6 9.3l-1.7 1.7"/><path d="M19 15.2h-4.6M14.4 15.2l1.7-1.7M14.4 15.2l1.7 1.7"/></svg></span>
           <h3>이미지 포맷 변환</h3>
           <p>JPG·PNG·WebP·GIF·BMP 이미지를 WebP ↔ PNG ↔ JPG로 한 번에 변환합니다. 품질·배경색을 고르고 일괄 다운로드합니다.</p>
           <div class="tool-tags"><span>WebP</span><span>PNG</span><span>JPG</span><span>일괄 변환</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="text-clean.html" aria-label="글자수 세기 · 텍스트 정리 사용하기">
+        <a class="tool-card" href="text-clean.html" data-slug="text-clean" data-keywords="글자수 세기 공백 줄바꿈 특수문자 정리 텍스트 자기소개서 자소서" aria-label="글자수 세기 · 텍스트 정리 사용하기">
           <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
           <h3>글자수 세기 · 텍스트 정리</h3>
           <p>글자수(공백 포함·제외)를 실시간으로 세고 공백·줄바꿈·특수문자를 한 번에 정리합니다.</p>
           <div class="tool-tags"><span>글자수</span><span>자기소개서</span><span>공백 정리</span><span>특수문자</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
-        <a class="tool-card" href="qr-generator.html" aria-label="QR 코드 생성기 사용하기">
+        <a class="tool-card" href="qr-generator.html" data-slug="qr-generator" data-keywords="qr 코드 생성기 qrcode url wifi 와이파이 명함" aria-label="QR 코드 생성기 사용하기">
           <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="6.3" y="6.3" width="1.4" height="1.4" fill="currentColor" stroke="none"/><rect x="16.3" y="6.3" width="1.4" height="1.4" fill="currentColor" stroke="none"/><rect x="6.3" y="16.3" width="1.4" height="1.4" fill="currentColor" stroke="none"/><path d="M14 14h2.6v2.6H14zM17.4 17.4H20V20h-2.6zM17.4 14H20M14 17.4v2.6"/></svg></span>
           <h3>QR 코드 생성기</h3>
           <p>URL·텍스트·Wi-Fi 접속 정보를 입력해 QR 코드를 만들고, 크기·여백·색상을 정해 PNG·SVG로 저장합니다.</p>
           <div class="tool-tags"><span>QR</span><span>URL</span><span>Wi-Fi</span><span>PNG · SVG</span></div>
           <span class="tool-open">바로 사용하기 →</span>
         </a>
+        </div>
+        </div>
+
+        <div class="tool-search-empty" id="tool-search-empty" hidden>
+          <div class="empty-ico" aria-hidden="true">🔍</div>
+          <strong>‘<span id="tool-search-term"></span>’에 맞는 도구를 찾지 못했습니다.</strong>
+          <p>다른 키워드로 찾아보거나, 아래 버튼으로 전체 도구 13종을 다시 볼 수 있습니다.</p>
+          <button type="button" class="btn ghost small" id="tool-search-reset">검색어 지우고 전체 보기</button>
         </div>
       </div>
     </section>

@@ -27,7 +27,7 @@
 | 텍스트 | `text-clean.html` | 글자수 세기 · 공백·줄바꿈·특수문자 정리 |
 | 생성 | `qr-generator.html` | QR 코드 생성기 (URL · 텍스트 · Wi-Fi, 크기·여백·색상, PNG · SVG 다운로드, 순수 JS 인코더) |
 
-그 외 페이지: `index.html`(랜딩·도구 카드·도구별 사용법/FAQ 요약), `about.html`(소개·보안 원리), `contact.html`(문의),
+그 외 페이지: `index.html`(랜딩·도구 카드·도구 빠른 검색·최근 사용한 도구·도구별 사용법/FAQ 요약), `about.html`(소개·보안 원리), `contact.html`(문의),
 `privacy.html`(개인정보처리방침), `robots.txt`, `sitemap.xml`, `ads.txt`(Google AdSense), `CNAME`(`workondevice.com`).
 
 ## 폴더 구조
@@ -39,7 +39,7 @@ safe-tool-box/
 ├─ hwpx-markdown.html · csv-fix.html · text-diff.html
 ├─ image-mask.html · image-compress.html · image-convert.html · text-clean.html · qr-generator.html
 ├─ robots.txt · sitemap.xml · ads.txt · CNAME · .nojekyll
-├─ assets/        styles.css · site.js (메뉴·FAQ 아코디언) · favicon.svg
+├─ assets/        styles.css · site.js (메뉴·FAQ 아코디언·홈 도구 검색·최근 사용한 도구 localStorage 기록) · favicon.svg
 ├─ js/            core.js(공통) · pdf-*.js · image-*.js · csv-fix.js · text-clean.js
 │                 text-diff.js · qr-generator.js · qr-encoder.js(자체 QR 인코더)
 │                 hwpx-markdown.js(진입점) · hwpx-converter.js(원본 변환 로직, 무수정)
@@ -47,7 +47,7 @@ safe-tool-box/
 │                 cmaps/ · standard_fonts/ · wasm/ · iccs/ · licenses/
 ├─ samples/       sample.hwpx (HWPX 변환기 "샘플 파일로 시험하기"용)
 ├─ test/          verify.py (Playwright 검증) · make_fixtures.py · samples/ · output/
-├─ preview-home.png · preview-tools.png
+├─ preview-home.png · preview-home-tools.png · preview-home-search.png · preview-tool-pdf-merge.png · preview-tools.png
 └─ README.md
 ```
 
@@ -89,8 +89,9 @@ python3 projects/safe-tool-box/test/verify.py
 
 - `projects/` 폴더를 루트로 로컬 HTTP 서버를 띄워 **`/safe-tool-box/` 하위 경로**로 서빙합니다.
 - 17개 페이지(홈·소개·문의·개인정보처리방침 + 도구 13종) HTTP 200 · 콘솔 에러 0 · 외부 요청 0(Google AdSense 광고 스크립트 도메인 제외) · 390px 반응형 확인
-- 13개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환 · QR 생성/디코딩) 및 결과물 검사 (359개 체크)
-- `preview-home.png`, `preview-workondevice-home.png`, `preview-tools.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
+- 13개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환 · QR 생성/디코딩) 및 결과물 검사
+- 홈 도구 빠른 검색(키워드 필터링·빈 결과·인기 검색어 칩·Esc) · 최근 사용한 도구(localStorage · 최대 4개 · 기록 지우기) · 13종 FAQ 3개 이상 · 관련 도구 링크 · 17개 페이지 390px 반응형 (513개 체크)
+- `preview-home.png`, `preview-workondevice-home.png`, `preview-home-tools.png`, `preview-home-search.png`, `preview-tool-pdf-merge.png`, `preview-tools.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
 - 서버는 `finally`에서 종료되며 포트가 닫혔는지 확인합니다.
 
 샘플 파일은 `test/make_fixtures.py`로 다시 만들 수 있습니다.

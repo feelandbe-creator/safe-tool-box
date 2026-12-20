@@ -47,7 +47,7 @@ export function initImageCompress() {
     result: document.getElementById('ic-result'),
   };
 
-  bindDropzone(els.drop, els.input, (files) => loadImage(files[0]));
+  bindDropzone(els.drop, els.input, (files) => loadImage(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.run.addEventListener('click', downloadResult);
 

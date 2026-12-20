@@ -208,8 +208,19 @@ export function hideResult(host) {
   host.innerHTML = '';
 }
 
-/** 클릭 · 키보드 · 드래그 앤 드롭을 모두 처리하는 드롭존 바인딩 */
-export function bindDropzone(zone, input, onFiles) {
+/** 클릭 · 키보드 · 드래그 앤 드롭을 모두 처리하는 드롭존 바인딩
+ *  options.single = true 이면 한 번에 여러 파일을 골랐을 때 첫 번째 파일만 쓰도록 안내합니다. */
+export function bindDropzone(zone, input, onFiles, options = {}) {
+  const deliver = (files) => {
+    const list = Array.from(files || []);
+    if (!list.length) return;
+    if (options.single && list.length > 1) {
+      showToast(`한 번에 한 파일씩 처리합니다. 첫 번째 파일(${list[0].name})만 불러옵니다.`);
+      onFiles(list.slice(0, 1));
+      return;
+    }
+    onFiles(list);
+  };
   zone.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
     input.click();
@@ -237,13 +248,12 @@ export function bindDropzone(zone, input, onFiles) {
     e.preventDefault();
     e.stopPropagation();
     zone.classList.remove('dragover');
-    const files = Array.from(e.dataTransfer?.files || []);
-    if (files.length) onFiles(files);
+    deliver(e.dataTransfer?.files);
   });
   input.addEventListener('change', () => {
     const files = Array.from(input.files || []);
     input.value = '';
-    if (files.length) onFiles(files);
+    deliver(files);
   });
 }
 
