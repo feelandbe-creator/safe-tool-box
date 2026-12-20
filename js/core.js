@@ -266,3 +266,78 @@ export function blockWindowFileDrop() {
     });
   });
 }
+
+/**
+ * 손가락(터치)·펜 포인터로 목록·카드 순서 바꾸기.
+ * HTML5 drag & drop(dragstart/dragover/drop)은 터치에서 동작하지 않으므로,
+ * 손잡이(.drag-handle)를 Pointer Events로 잡아 끌면 항목이 실시간으로 재배치됩니다.
+ * 마우스(pointerType === 'mouse')는 기존 HTML5 드래그를 그대로 사용합니다.
+ */
+export function bindPointerReorder(container, { itemSelector, handleSelector, getId, onDrop, canStart, layout = 'list' }) {
+  let drag = null;
+
+  const orderIds = () => Array.from(container.querySelectorAll(itemSelector)).map(getId);
+
+  const finish = (e, cancelled) => {
+    if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+    const d = drag;
+    drag = null;
+    document.body.classList.remove('wod-reordering');
+    d.el.classList.remove('dragging');
+    try { d.handle.releasePointerCapture(d.pointerId); } catch (_) { /* ignore */ }
+    if (cancelled) {
+      // 원래 순서로 되돌립니다.
+      const byId = new Map(Array.from(container.querySelectorAll(itemSelector)).map((el) => [getId(el), el]));
+      d.startOrder.forEach((id) => { const el = byId.get(id); if (el) container.appendChild(el); });
+    }
+    const order = orderIds();
+    const changed = !cancelled
+      && order.length === d.startOrder.length
+      && order.some((id, i) => id !== d.startOrder[i]);
+    if (onDrop) onDrop(order, changed, d.id);
+  };
+
+  container.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return; // 데스크톱은 기존 HTML5 드래그 사용
+    if (e.button !== undefined && e.button !== 0) return;
+    if (drag) return;
+    const handle = e.target && e.target.closest ? e.target.closest(handleSelector) : null;
+    if (!handle || !container.contains(handle)) return;
+    const item = handle.closest(itemSelector);
+    if (!item || !container.contains(item)) return;
+    if (canStart && !canStart(item)) return;
+    e.preventDefault();
+    drag = { pointerId: e.pointerId, handle, el: item, id: getId(item), startOrder: orderIds() };
+    item.classList.add('dragging');
+    document.body.classList.add('wod-reordering');
+    try { handle.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    e.preventDefault();
+    // 화면 가장자리에서 자동 스크롤
+    const edge = 64;
+    if (e.clientY < edge) window.scrollBy(0, -14);
+    else if (e.clientY > window.innerHeight - edge) window.scrollBy(0, 14);
+
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const target = under && under.closest ? under.closest(itemSelector) : null;
+    if (!target || target === drag.el || !container.contains(target)) return;
+    const r = target.getBoundingClientRect();
+    const midY = r.top + r.height / 2;
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - midY;
+    const before = layout === 'grid'
+      ? (Math.abs(dy) >= Math.abs(dx) ? dy < 0 : dx < 0)
+      : dy < 0;
+    if (before) {
+      if (drag.el.nextElementSibling !== target) container.insertBefore(drag.el, target);
+    } else if (target.nextElementSibling !== drag.el) {
+      container.insertBefore(drag.el, target.nextElementSibling);
+    }
+  });
+
+  container.addEventListener('pointerup', (e) => finish(e, false));
+  container.addEventListener('pointercancel', (e) => finish(e, true));
+}

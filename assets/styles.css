@@ -2803,3 +2803,90 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   .theme-switch-thumb { top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); }
   .theme-switch-btn { padding: 0 7px; font-size: 11px; }
 }
+
+/* =========================================================================
+   PWA — '홈 화면에 앱처럼 설치' 안내 카드 · 터치 드래그 보강
+   ========================================================================= */
+
+.install-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #c7d9fb;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #f4f8ff);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+}
+.install-ico {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+.install-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.install-copy strong { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+.install-copy small { font-size: 12px; font-weight: 600; color: #475569; line-height: 1.5; }
+.install-card .btn { flex: none; white-space: nowrap; }
+.install-close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.install-close:hover, .install-close:focus-visible { background: var(--brand-soft); color: var(--brand-dark); }
+:root[data-theme="dark"] .install-card {
+  background: linear-gradient(180deg, #18273f, #152238);
+  border-color: #3a557f;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+:root[data-theme="dark"] .install-ico { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+:root[data-theme="dark"] .install-copy strong { color: #f1f5f9; }
+:root[data-theme="dark"] .install-copy small { color: #94a3b8; }
+:root[data-theme="dark"] .install-close { color: #94a3b8; }
+:root[data-theme="dark"] .install-close:hover,
+:root[data-theme="dark"] .install-close:focus-visible { background: rgba(96, 165, 250, 0.15); color: #bfdbfe; }
+
+@media (max-width: 560px) {
+  .install-card { flex-wrap: wrap; gap: 10px; padding: 12px; }
+  .install-ico { width: 34px; height: 34px; border-radius: 10px; }
+  .install-copy { flex: 1 1 calc(100% - 92px); }
+  .install-close { order: 3; }
+  .install-card .btn { order: 5; flex: 1 1 100%; height: 38px; font-size: 13px; }
+}
+
+/* ---- 터치(손가락) 드래그 보강: 스크롤과 겹치지 않도록 ---- */
+.drag-handle {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.canvas-wrap { -webkit-touch-callout: none; }
+.file-item.dragging, .edit-card.dragging {
+  opacity: 0.55;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+  background: #f3f8ff;
+}
+:root[data-theme="dark"] .file-item.dragging, :root[data-theme="dark"] .edit-card.dragging {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+body.wod-reordering, body.wod-reordering * {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grabbing !important;
+}

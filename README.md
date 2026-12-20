@@ -8,10 +8,13 @@
 - 모든 도구: **100% 브라우저 내 처리 · 서버 전송 0건** · 폰트·라이브러리는 모두 로컬 번들(외부 CDN 없음)
 - 광고: Google AdSense(게시자 ID `ca-pub-3366259214113977`) — 모든 HTML `<head>`에 `google-adsense-account` 메타태그와 `adsbygoogle.js` 스크립트, 루트에 `ads.txt`
 - 상대 경로(`./assets/...`, `./lib/...`, `./js/...`)만 사용 → `https://<user>.github.io/<repo>/` 하위 경로에서도 그대로 동작
-- 정적 자산 캐시 버스팅: 17개 HTML의 `assets/styles.css?v=…` · `assets/site.js?v=…` · `assets/favicon.svg?v=…` · 도구 모듈 `js/*.js?v=…`와 모듈 내부 `./core.js?v=…`에 버전 쿼리(`20261220e`)를 붙입니다. CSS·JS를 고칠 때는 17개 HTML과 `js/*.js`의 `?v=` 값을 함께 올리세요.
+- 정적 자산 캐시 버스팅: 17개 HTML의 `assets/styles.css?v=…` · `assets/site.js?v=…` · `assets/favicon.svg?v=…` · 도구 모듈 `js/*.js?v=…`와 모듈 내부 `./core.js?v=…`에 버전 쿼리(`20261220f`)를 붙입니다. CSS·JS를 고칠 때는 17개 HTML과 `js/*.js`의 `?v=` 값을 함께 올리세요.
+- **PWA (모바일 앱처럼 설치 · 오프라인 실행)**: 루트 `manifest.webmanifest`(`name`/`short_name` WorkOnDevice · `start_url: "/"` · `display: standalone` · `background_color #0f172a` · `theme_color #2563eb` · `assets/favicon.svg` + `assets/icon-192.png` · `assets/icon-512.png`(maskable 포함)) · `assets/apple-touch-icon.png`(180×180) · 루트 `sw.js`(버전 `20261220f`, HTML 17종·CSS·JS·로컬 `lib/`(pdf-lib·PDF.js·cmaps·standard_fonts·wasm·iccs)·아이콘 243개 파일 설치 시 미리 캐시 · HTML은 network-first, 정적 자산은 cache-first+SWR · **교차 출처 애드센스 요청은 캐시하지 않음**) · 17개 HTML `<head>`에 `manifest`·`apple-mobile-web-app-capable`·`apple-touch-icon` · `assets/site.js`에서 Service Worker 등록(실패 시 조용히 무시) 및 홈 `#install-card` 설치 안내(`beforeinstallprompt` 원클릭 버튼 / iOS Safari 공유→홈 화면에 추가 1줄 팁 · `wod:install-dismissed` 기억)
 - 크롬 확장프로그램 연결: 홈 `#extensions` 섹션에 **로컬 PDF 안심 편집기**·**FocusNote** 설치 카드 2종, PDF 도구 5종 페이지(`pdf-merge` · `pdf-mask` · `pdf-watermark` · `pdf-split` · `pdf-edit`) FAQ 아래·연관 도구 위에 **로컬 PDF 안심 편집기** 설치 배너(`#sec-ext`)가 있습니다. 스토어 링크는 새 창(`target="_blank" rel="noopener noreferrer"`).
   - 로컬 PDF 안심 편집기: `https://chromewebstore.google.com/detail/kaikoiladanepcandklcjhcnljcekdnf`
   - FocusNote (포커스 노트): `https://chromewebstore.google.com/detail/flehcglpifemjioldhfknmldadenkigb`
+
+- **손가락 터치 최적화**: PDF 마스킹·이미지 가리기 캔버스는 Pointer Events + `touch-action: none`으로 손가락 드래그 영역 지정(스크롤과 겹치지 않음). PDF 병합·PDF 페이지 편집의 순서 변경은 데스크톱 HTML5 드래그 외에 손잡이(`⋮⋮`) Pointer Events 드래그(`core.js` `bindPointerReorder`)를 추가해 390px 모바일에서도 손가락으로 순서를 바꿀 수 있습니다.
 
 ## 포함된 도구 (13종)
 
@@ -97,9 +100,11 @@ python3 projects/safe-tool-box/test/verify.py
 - 13개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환 · QR 생성/디코딩) 및 결과물 검사
 - 홈 도구 빠른 검색(키워드 필터링·빈 결과·인기 검색어 칩·Esc) · 최근 사용한 도구(localStorage · 최대 4개 · 기록 지우기) · 13종 FAQ 3개 이상 · 관련 도구 링크 · 17개 페이지 390px 반응형
 - 화면 테마(3단 슬라이드 세그먼트): 17개 페이지 헤더 오른쪽 끝에 이모지 없는 `시스템 | 라이트 | 다크` 알약 트랙 + 컬러 슬라이더(`.theme-switch-thumb`, `transition: transform`) · `role="radiogroup"`/`role="radio"`/`aria-checked` · 키보드 좌우 화살표·Home/End · `localStorage['wod:theme']`(`system`/`light`/`dark`, 기본 `system`) 유지 · `시스템`은 OS `prefers-color-scheme` 실시간 추적, 라이트/다크는 고정 · 17개 페이지 `:root[data-theme="dark"]` 토큰(배경 `#0f172a` · 카드 `#1e293b`) · 선택/비선택 글자 대비(WCAG 4.5 이상) · 본문·카드·FAQ·입력창·드롭존 대비 검사 · 390px 모바일 한 줄 헤더(스위치·메뉴 버튼 겹침 없음)·가로 스크롤 0 · 콘솔 에러 0
-- 캐시 버스팅: 17개 페이지 `styles.css`·`site.js`·파비콘·도구 모듈·`core.js` 임포트의 `?v=20261220e` · 인라인 테마 초기화 스크립트(`data-theme`·`data-theme-choice`)·`#theme-switch` 포함 재확인
+- 캐시 버스팅: 17개 페이지 `styles.css`·`site.js`·파비콘·도구 모듈·`core.js` 임포트의 `?v=20261220f` · 인라인 테마 초기화 스크립트(`data-theme`·`data-theme-choice`)·`#theme-switch` 포함 재확인
+- PWA: `manifest.webmanifest`(name·short_name·start_url·display·색상·아이콘) HTTP 200 · 아이콘 192/512/180 PNG 크기 · 17개 HTML `<head>`의 manifest·apple-mobile-web-app-capable·apple-touch-icon · `sw.js` VERSION/미리 캐시 243종/누락 0/외부 URL 0 · Service Worker 등록·제어(controller)·캐시 `workondevice-static-20261220f`·외부(애드센스) 캐시 0 · 설치 안내 카드(beforeinstallprompt 원클릭 버튼·닫기 저장·iOS Safari 공유 팁) · **오프라인 모드에서 13종 도구 페이지 열림 + 13종 기능 실행**(PDF 병합 다운로드·마스킹/워터마크/분할/편집 렌더·HWPX·이미지·CSV·텍스트·Diff·QR)
+- 모바일 390px 손가락 터치 드래그(CDP `dispatchTouchEvent`, pointerType=touch): PDF 마스킹·이미지 가리기 영역 그리기(위치 오차 ≤ 6px·스크롤 0), PDF 병합·PDF 편집 손잡이 드래그 순서 변경(스크롤 0) · `touch-action: none`
 - 크롬 확장프로그램: 홈 `#extensions` 카드 2종(제목·설명·스토어 URL 2개·새 창 링크), PDF 도구 5종 페이지 배너(`#sec-ext`, 문구·스토어 URL·FAQ 아래·연관 도구 위 위치, 비PDF 도구에는 미배치), 라이트/다크 카드·배너 대비(WCAG), 390px 카드 1열·배너 버튼 전체 폭·가로 스크롤 0
-- `preview-home.png`, `preview-workondevice-home.png`, `preview-home-tools.png`, `preview-home-search.png`, `preview-home-extensions.png`, `preview-tool-pdf-merge.png`, `preview-tools.png`, `preview-home-dark.png`, `preview-home-extensions-dark.png`, `preview-tool-dark.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
+- `preview-home.png`, `preview-workondevice-home.png`, `preview-home-tools.png`, `preview-home-search.png`, `preview-home-extensions.png`, `preview-tool-pdf-merge.png`, `preview-tools.png`, `preview-home-dark.png`, `preview-home-extensions-dark.png`, `preview-tool-dark.png`, `preview-mobile-pwa-install.png`, `preview-mobile-pwa-install-ios.png`, `preview-mobile-touch-pdf-mask.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
 - 서버는 `finally`에서 종료되며 포트가 닫혔는지 확인합니다.
 
 샘플 파일은 `test/make_fixtures.py`로 다시 만들 수 있습니다.

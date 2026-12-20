@@ -10,7 +10,8 @@ import { PDFDocument, degrees } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261220e';
+  bindPointerReorder,
+} from './core.js?v=20261220f';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
@@ -113,6 +114,38 @@ export function initPageEdit() {
     syncOrderDom();
     markChanged();
     showToast(`원본 ${state.byUid.get(fromUid).origIndex + 1}쪽을 ${to + 1}번째 자리로 옮겼습니다.`);
+  });
+
+  // 터치(손가락)로 카드 손잡이(⋮⋮)를 끌어 순서 바꾸기 — Pointer Events
+  bindPointerReorder(els.pages, {
+    itemSelector: '.edit-card',
+    handleSelector: '.drag-handle',
+    getId: (el) => el.dataset.uid,
+    layout: 'grid',
+    canStart: () => !!state && !state.exporting,
+    onDrop: (orderUids, changed, dragUid) => {
+      if (!state) return;
+      if (!changed) {
+        syncOrderDom();
+        return;
+      }
+      const prev = state.order.slice();
+      const next = orderUids.map(Number).filter((uid) => state.byUid.has(uid));
+      if (next.length !== state.order.length) {
+        syncOrderDom();
+        return;
+      }
+      state.order = next;
+      syncOrderDom();
+      markChanged();
+      const uid = Number(dragUid);
+      const from = prev.indexOf(uid);
+      const to = next.indexOf(uid);
+      if (from >= 0 && to >= 0 && from !== to) {
+        const pg = state.byUid.get(uid);
+        showToast(`원본 ${pg.origIndex + 1}쪽을 ${to + 1}번째 자리로 옮겼습니다.`);
+      }
+    },
   });
 
   updateUi();

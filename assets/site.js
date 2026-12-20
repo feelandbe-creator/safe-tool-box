@@ -350,6 +350,87 @@
     runSearch('');
   }
 
+  // ---- PWA: Service Worker 등록 (오프라인 실행) ----
+  // 배포 루트(workondevice.com)에서는 /sw.js 로 등록됩니다. (하위 경로 서빙에서도 같은 파일을 찾도록 site.js 위치 기준)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      try {
+        var siteScript = document.querySelector('script[src*="assets/site.js"]');
+        var swUrl = siteScript && siteScript.src ? new URL('../sw.js', siteScript.src).href : '/sw.js';
+        navigator.serviceWorker.register(swUrl).catch(function () { /* 등록 실패는 조용히 무시합니다. */ });
+      } catch (e) { /* ignore */ }
+    });
+  }
+
+  // ---- PWA: '홈 화면에 앱처럼 설치' 안내 (홈) ----
+  // · beforeinstallprompt 지원 브라우저: 원클릭 설치 버튼
+  // · iOS Safari 등: 공유 → 홈 화면에 추가 1줄 팁
+  var installCard = document.getElementById('install-card');
+  var installBtn = document.getElementById('install-btn');
+  var installDesc = document.getElementById('install-desc');
+  var installClose = document.getElementById('install-close');
+  var deferredInstall = null;
+
+  function isStandaloneApp() {
+    var mq = window.matchMedia;
+    return (mq && (mq('(display-mode: standalone)').matches || mq('(display-mode: fullscreen)').matches || mq('(display-mode: minimal-ui)').matches))
+      || window.navigator.standalone === true;
+  }
+
+  function installDismissed() {
+    try { return window.localStorage.getItem('wod:install-dismissed') === '1'; } catch (e) { return false; }
+  }
+
+  function showInstallCard(descText, withButton) {
+    if (!installCard || isStandaloneApp() || installDismissed()) return;
+    if (descText && installDesc) installDesc.textContent = descText;
+    if (installBtn) installBtn.hidden = !withButton;
+    installCard.hidden = false;
+  }
+
+  if (installCard) {
+    if (installClose) {
+      installClose.addEventListener('click', function () {
+        installCard.hidden = true;
+        try { window.localStorage.setItem('wod:install-dismissed', '1'); } catch (e) { /* ignore */ }
+      });
+    }
+    if (installBtn) {
+      installBtn.addEventListener('click', function () {
+        if (!deferredInstall) return;
+        var promptEvent = deferredInstall;
+        deferredInstall = null;
+        try {
+          promptEvent.prompt();
+          if (promptEvent.userChoice && promptEvent.userChoice.then) {
+            promptEvent.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') installCard.hidden = true;
+            }).catch(function () { /* ignore */ });
+          }
+        } catch (e) { /* ignore */ }
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      showInstallCard('버튼 한 번으로 홈 화면에 앱처럼 설치합니다. 설치 후에는 인터넷 없이도 열립니다.', true);
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      installCard.hidden = true;
+    });
+
+    var ua = window.navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua)
+      || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      // iOS는 beforeinstallprompt가 없으므로 공유 메뉴 안내 한 줄을 보여 줍니다.
+      showInstallCard('Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 앱처럼 설치됩니다.', false);
+    }
+  }
+
   // ---- 연도 ----
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());

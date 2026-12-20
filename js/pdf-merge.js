@@ -8,7 +8,8 @@ import {
   openPdf, formatBytes, baseName, extOf, sanitizeFilename, todayStamp,
   readFileAsBytes, downloadBlob, canvasToBlob, showToast,
   showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261220e';
+  bindPointerReorder,
+} from './core.js?v=20261220f';
 
 const A4_W = 595.28;
 const A4_H = 841.89;
@@ -103,6 +104,25 @@ export function initMerge() {
     items.splice(to, 0, moved);
     markStale();
     renderList();
+  });
+
+  // 터치(손가락)로 손잡이(⋮⋮)를 끌어 순서 바꾸기 — Pointer Events
+  bindPointerReorder(els.list, {
+    itemSelector: '.file-item',
+    handleSelector: '.drag-handle',
+    getId: (el) => el.dataset.id,
+    layout: 'list',
+    onDrop: (orderIds, changed) => {
+      if (changed) {
+        const byId = new Map(items.map((it) => [String(it.id), it]));
+        const next = orderIds.map((id) => byId.get(id)).filter(Boolean);
+        if (next.length === items.length) {
+          items = next;
+          markStale();
+        }
+      }
+      renderList();
+    },
   });
 }
 
