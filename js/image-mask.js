@@ -533,7 +533,7 @@ function boot() {
   blockWindowFileDrop();
   initImageMask();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] 이미지 개인정보 가리기 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] 이미지 개인정보 가리기 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

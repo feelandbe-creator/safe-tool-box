@@ -442,7 +442,7 @@ function boot() {
   blockWindowFileDrop();
   initWatermark();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] PDF 제출용 워터마크 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] PDF 제출용 워터마크 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

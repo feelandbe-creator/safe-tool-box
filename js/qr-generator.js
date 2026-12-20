@@ -17,9 +17,9 @@ let current = null;   // { payload, kind, qr, px, margin, fg, bg, svg }
 let kind = 'url';
 
 const SAMPLES = {
-  url: { url: 'https://safelocaltool.com' },
-  text: { text: '세이프 로컬 툴 — 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 도구 모음' },
-  wifi: { ssid: 'SafeLocalTool_WiFi', password: 'safelocaltool2026' },
+  url: { url: 'https://workondevice.com' },
+  text: { text: 'WorkOnDevice — 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 도구 모음' },
+  wifi: { ssid: 'WorkOnDevice_WiFi', password: 'workondevice2026' },
 };
 
 function initQr() {
@@ -275,7 +275,7 @@ function downloadSvg() {
 function boot() {
   initQr();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] QR 코드 생성기 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] QR 코드 생성기 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

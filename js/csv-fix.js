@@ -338,7 +338,7 @@ function boot() {
   blockWindowFileDrop();
   initCsvFix();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] CSV 한글 깨짐 복구 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] CSV 한글 깨짐 복구 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

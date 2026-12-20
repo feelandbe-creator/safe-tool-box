@@ -557,7 +557,7 @@ async function exportMasked() {
 
     out.setTitle(`${baseName(state.name)} (마스킹본)`);
     out.setSubject('개인정보 가림 처리 후 이미지로 평탄화된 문서');
-    out.setCreator('세이프 로컬 툴 — 100% 브라우저 로컬 처리');
+    out.setCreator('WorkOnDevice — 100% 브라우저 로컬 처리');
     out.setProducer('pdf-lib · browser-local rasterization');
     out.setCreationDate(new Date());
     out.setModificationDate(new Date());
@@ -599,7 +599,7 @@ function boot() {
   blockWindowFileDrop();
   initMask();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] PDF 개인정보 마스킹 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] PDF 개인정보 마스킹 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

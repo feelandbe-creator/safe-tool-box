@@ -394,7 +394,7 @@ function boot() {
   blockWindowFileDrop();
   initImageConvert();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] 이미지 포맷 변환기 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] 이미지 포맷 변환기 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

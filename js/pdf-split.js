@@ -371,7 +371,7 @@ async function buildPdf(src, indices, title, subject) {
   copied.forEach((p) => out.addPage(p));
   out.setTitle(title);
   out.setSubject(subject);
-  out.setCreator('세이프 로컬 툴 — 100% 브라우저 로컬 처리');
+  out.setCreator('WorkOnDevice — 100% 브라우저 로컬 처리');
   out.setProducer('pdf-lib (100% browser-local)');
   out.setCreationDate(new Date());
   out.setModificationDate(new Date());
@@ -495,7 +495,7 @@ function boot() {
   blockWindowFileDrop();
   initPdfSplit();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] PDF 페이지 분할 · 추출 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] PDF 페이지 분할 · 추출 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

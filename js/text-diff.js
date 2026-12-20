@@ -12,25 +12,25 @@ const MAX_RENDER_ROWS = 2500;
 
 const SAMPLE_TEXT = {
   a: [
-    '세이프 로컬 툴 사용 안내',
+    'WorkOnDevice 사용 안내',
     '1. 파일을 선택합니다.',
     '2. 서버로 전송되지 않습니다.',
     '3. 결과를 저장합니다.',
     '문의: j2doc@naver.com',
   ].join('\n'),
   b: [
-    '세이프 로컬 툴 사용 안내',
+    'WorkOnDevice 사용 안내',
     '1. 파일을 선택합니다.',
     '2. 브라우저 안에서만 처리됩니다.',
     '3. 결과를 저장합니다.',
     '4. 광고는 파일 처리와 무관합니다.',
-    '문의: help@safelocaltool.com',
+    '문의: workondevice.com/contact.html',
   ].join('\n'),
 };
 
 const SAMPLE_JSON = {
-  a: '{"name":"세이프 로컬 툴","tools":["pdf-merge","text-clean"],"version":"1.0","count":9}',
-  b: '{"count":13,"version":"1.1","tools":["pdf-merge","text-clean","qr-generator"],"name":"세이프 로컬 툴"}',
+  a: '{"name":"WorkOnDevice","tools":["pdf-merge","text-clean"],"version":"1.0","count":9}',
+  b: '{"count":13,"version":"1.1","tools":["pdf-merge","text-clean","qr-generator"],"name":"WorkOnDevice"}',
 };
 
 let els = null;
@@ -160,7 +160,7 @@ function setMode(next) {
   els.bFormat.hidden = !json;
   els.aStatus.hidden = !json;
   els.bStatus.hidden = !json;
-  els.a.placeholder = json ? 'JSON을 붙여 넣으세요. 예: {"name":"세이프 로컬 툴","count":13}' : '비교할 원본 텍스트를 붙여 넣으세요.';
+  els.a.placeholder = json ? 'JSON을 붙여 넣으세요. 예: {"name":"WorkOnDevice","count":13}' : '비교할 원본 텍스트를 붙여 넣으세요.';
   els.b.placeholder = json ? '비교할 다른 JSON을 붙여 넣으세요.' : '비교할 변경 후 텍스트를 붙여 넣으세요.';
   if (json) { updateJsonStatus('a'); updateJsonStatus('b'); }
   hideError();
@@ -403,7 +403,7 @@ function runCompare() {
 function boot() {
   initTextDiff();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] 텍스트 · JSON 비교 · 정리 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] 텍스트 · JSON 비교 · 정리 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

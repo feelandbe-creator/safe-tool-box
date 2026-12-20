@@ -1,5 +1,5 @@
 // =========================================================================
-// HWPX → Markdown 변환기 (세이프 로컬 툴 통합본)
+// HWPX → Markdown 변환기 (WorkOnDevice 통합본)
 //  - 원본: feelandbe-creator/hwpx-markdown-converter 의 app.js 흐름을 유지하되
 //    사이트 공통 UI(드롭존 · 토스트 · 결과 카드)에 맞게 맞춘 진입점입니다.
 //  - 변환 핵심 로직은 ./hwpx-converter.js 를 그대로 사용합니다. (100% 로컬 처리)
@@ -190,7 +190,7 @@ function boot() {
   blockWindowFileDrop();
   initHwpxMarkdown();
   document.documentElement.dataset.appReady = 'true';
-  console.log('[세이프 로컬 툴] HWPX → Markdown 변환기 준비 완료 · 100% 로컬 모드');
+  console.log('[WorkOnDevice] HWPX → Markdown 변환기 준비 완료 · 100% 로컬 모드');
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
