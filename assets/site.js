@@ -1,20 +1,23 @@
 // =========================================================================
-// WorkOnDevice — 공통 UI 스크립트 (다크 모드 토글 · 모바일 메뉴 · FAQ 아코디언 · 문의 이메일 복사 · 연도 표시)
+// WorkOnDevice — 공통 UI 스크립트 (화면 테마 3단 전환 · 모바일 메뉴 · FAQ 아코디언 · 문의 이메일 복사 · 연도 표시)
 // 외부 요청 없음 · 의존성 없음
 // =========================================================================
 (function () {
   'use strict';
 
-  // ---- 다크 모드 (OS 설정 자동 연동 · 상단 토글 버튼 · localStorage['wod:theme'] 유지) ----
+  // ---- 화면 테마 (시스템 · 라이트 · 다크 3단 슬라이드 세그먼트 · localStorage['wod:theme'] 유지) ----
+  // 저장값: 'system'(기본) | 'light' | 'dark'. 'system'은 OS prefers-color-scheme을 실시간으로 따릅니다.
   var THEME_KEY = 'wod:theme';
-  var themeToggle = document.getElementById('theme-toggle');
+  var THEME_CHOICES = ['system', 'light', 'dark'];
+  var themeSwitch = document.getElementById('theme-switch');
+  var themeButtons = themeSwitch ? Array.prototype.slice.call(themeSwitch.querySelectorAll('.theme-switch-btn')) : [];
   var themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function readStoredTheme() {
     try {
       var v = window.localStorage.getItem(THEME_KEY);
-      return (v === 'dark' || v === 'light') ? v : null;
+      return (v === 'light' || v === 'dark' || v === 'system') ? v : null;
     } catch (e) {
       return null;
     }
@@ -24,37 +27,57 @@
     return (themeMedia && themeMedia.matches) ? 'dark' : 'light';
   }
 
-  function applyTheme(theme) {
-    var dark = theme === 'dark';
+  var themeChoice = readStoredTheme() || 'system';
+
+  function applyTheme(choice) {
+    if (THEME_CHOICES.indexOf(choice) === -1) choice = 'system';
+    themeChoice = choice;
+    var effective = choice === 'system' ? systemTheme() : choice;
+    var dark = effective === 'dark';
     var root = document.documentElement;
+    root.dataset.themeChoice = choice;
     root.dataset.theme = dark ? 'dark' : 'light';
     if (themeMeta) themeMeta.setAttribute('content', dark ? '#0f172a' : '#2563eb');
-    if (!themeToggle) return;
-    var ico = themeToggle.querySelector('.theme-toggle-ico');
-    var txt = themeToggle.querySelector('.theme-toggle-text');
-    var label = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
-    if (ico) ico.textContent = dark ? '☀️' : '🌙';
-    if (txt) txt.textContent = dark ? '라이트' : '다크';
-    themeToggle.setAttribute('aria-label', label);
-    themeToggle.setAttribute('title', label);
-    themeToggle.setAttribute('data-theme-state', dark ? 'dark' : 'light');
-  }
-
-  // <head> 인라인 스크립트가 이미 dataset.theme 을 정해 두었습니다. 여기서는 버튼 표시를 맞추고 이벤트를 붙입니다.
-  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : (document.documentElement.dataset.theme === 'light' ? 'light' : (readStoredTheme() || systemTheme())));
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try { window.localStorage.setItem(THEME_KEY, next); } catch (e) { /* 저장소를 쓸 수 없는 환경에서도 이번 화면에는 적용합니다. */ }
+    themeButtons.forEach(function (btn) {
+      var on = btn.getAttribute('data-theme-value') === choice;
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.setAttribute('tabindex', on ? '0' : '-1');
     });
   }
 
+  function chooseTheme(choice, save) {
+    applyTheme(choice);
+    if (save) {
+      try { window.localStorage.setItem(THEME_KEY, choice); } catch (e) { /* 저장소를 쓸 수 없는 환경에서도 이번 화면에는 적용합니다. */ }
+    }
+  }
+
+  // <head> 인라인 스크립트가 이미 dataset.theme · dataset.themeChoice 를 정해 두었습니다. 여기서는 상태와 이벤트를 맞춥니다.
+  applyTheme(document.documentElement.dataset.themeChoice || themeChoice);
+
+  themeButtons.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () {
+      chooseTheme(btn.getAttribute('data-theme-value'), true);
+    });
+    btn.addEventListener('keydown', function (e) {
+      var next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % themeButtons.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + themeButtons.length) % themeButtons.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = themeButtons.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      var target = themeButtons[next];
+      chooseTheme(target.getAttribute('data-theme-value'), true);
+      target.focus();
+    });
+  });
+
   function followSystemTheme() {
-    // 사용자가 직접 고른 테마(localStorage)가 있으면 OS 설정 변경으로 덮어쓰지 않습니다.
-    if (readStoredTheme()) return;
-    applyTheme(systemTheme());
+    // '시스템'을 고른 경우(또는 저장값이 없는 경우)에만 OS 설정 변경을 실시간 반영합니다.
+    // 사용자가 '라이트'/'다크'를 직접 고르면 OS 설정 변경으로 덮어쓰지 않습니다.
+    if (themeChoice !== 'system') return;
+    applyTheme('system');
   }
   if (themeMedia) {
     if (themeMedia.addEventListener) themeMedia.addEventListener('change', followSystemTheme);
@@ -63,7 +86,7 @@
 
   // 다른 탭에서 테마를 바꾼 경우 이 탭도 맞춥니다.
   window.addEventListener('storage', function (e) {
-    if (e.key === THEME_KEY) applyTheme(readStoredTheme() || systemTheme());
+    if (e.key === THEME_KEY) applyTheme(readStoredTheme() || 'system');
   });
 
   // ---- 모바일 메뉴 토글 ----

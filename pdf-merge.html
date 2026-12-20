@@ -12,9 +12,9 @@
   <meta property="og:description" content="여러 PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 병합합니다. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 PDF 합치기 도구.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261220d">
-  <script>(function(){var t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261220d">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261220e">
+  <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261220e">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +105,12 @@
         <a href="contact.html">문의</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환" title="다크 모드로 전환"><span class="theme-toggle-ico" aria-hidden="true">🌙</span><span class="theme-toggle-text">다크</span></button>
+      <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="화면 테마">
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+        <button type="button" class="theme-switch-btn" role="radio" data-theme-value="system" aria-checked="true" tabindex="0">시스템</button>
+        <button type="button" class="theme-switch-btn" role="radio" data-theme-value="light" aria-checked="false" tabindex="-1">라이트</button>
+        <button type="button" class="theme-switch-btn" role="radio" data-theme-value="dark" aria-checked="false" tabindex="-1">다크</button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -274,7 +279,7 @@
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261220d" defer></script>
-  <script type="module" src="js/pdf-merge.js?v=20261220d"></script>
+  <script src="assets/site.js?v=20261220e" defer></script>
+  <script type="module" src="js/pdf-merge.js?v=20261220e"></script>
 </body>
 </html>

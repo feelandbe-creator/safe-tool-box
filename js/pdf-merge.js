@@ -8,7 +8,7 @@ import {
   openPdf, formatBytes, baseName, extOf, sanitizeFilename, todayStamp,
   readFileAsBytes, downloadBlob, canvasToBlob, showToast,
   showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261220d';
+} from './core.js?v=20261220e';
 
 const A4_W = 595.28;
 const A4_H = 841.89;

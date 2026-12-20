@@ -10,7 +10,7 @@ import {
   formatBytes, baseName, extOf, sanitizeFilename, downloadBlob, canvasToBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, raf,
-} from './core.js?v=20261220d';
+} from './core.js?v=20261220e';
 
 const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', label: 'WebP' },

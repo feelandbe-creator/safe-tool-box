@@ -8,7 +8,7 @@
 - 모든 도구: **100% 브라우저 내 처리 · 서버 전송 0건** · 폰트·라이브러리는 모두 로컬 번들(외부 CDN 없음)
 - 광고: Google AdSense(게시자 ID `ca-pub-3366259214113977`) — 모든 HTML `<head>`에 `google-adsense-account` 메타태그와 `adsbygoogle.js` 스크립트, 루트에 `ads.txt`
 - 상대 경로(`./assets/...`, `./lib/...`, `./js/...`)만 사용 → `https://<user>.github.io/<repo>/` 하위 경로에서도 그대로 동작
-- 정적 자산 캐시 버스팅: 17개 HTML의 `assets/styles.css?v=…` · `assets/site.js?v=…` · `assets/favicon.svg?v=…` · 도구 모듈 `js/*.js?v=…`와 모듈 내부 `./core.js?v=…`에 버전 쿼리(`20261220d`)를 붙입니다. CSS·JS를 고칠 때는 17개 HTML과 `js/*.js`의 `?v=` 값을 함께 올리세요.
+- 정적 자산 캐시 버스팅: 17개 HTML의 `assets/styles.css?v=…` · `assets/site.js?v=…` · `assets/favicon.svg?v=…` · 도구 모듈 `js/*.js?v=…`와 모듈 내부 `./core.js?v=…`에 버전 쿼리(`20261220e`)를 붙입니다. CSS·JS를 고칠 때는 17개 HTML과 `js/*.js`의 `?v=` 값을 함께 올리세요.
 - 크롬 확장프로그램 연결: 홈 `#extensions` 섹션에 **로컬 PDF 안심 편집기**·**FocusNote** 설치 카드 2종, PDF 도구 5종 페이지(`pdf-merge` · `pdf-mask` · `pdf-watermark` · `pdf-split` · `pdf-edit`) FAQ 아래·연관 도구 위에 **로컬 PDF 안심 편집기** 설치 배너(`#sec-ext`)가 있습니다. 스토어 링크는 새 창(`target="_blank" rel="noopener noreferrer"`).
   - 로컬 PDF 안심 편집기: `https://chromewebstore.google.com/detail/kaikoiladanepcandklcjhcnljcekdnf`
   - FocusNote (포커스 노트): `https://chromewebstore.google.com/detail/flehcglpifemjioldhfknmldadenkigb`
@@ -43,7 +43,7 @@ safe-tool-box/
 ├─ hwpx-markdown.html · csv-fix.html · text-diff.html
 ├─ image-mask.html · image-compress.html · image-convert.html · text-clean.html · qr-generator.html
 ├─ robots.txt · sitemap.xml · ads.txt · CNAME · .nojekyll
-├─ assets/        styles.css · site.js (다크 모드 토글·메뉴·FAQ 아코디언·홈 도구 검색·최근 사용한 도구 localStorage 기록) · favicon.svg
+├─ assets/        styles.css · site.js (화면 테마 3단 전환·메뉴·FAQ 아코디언·홈 도구 검색·최근 사용한 도구 localStorage 기록) · favicon.svg
 ├─ js/            core.js(공통) · pdf-*.js · image-*.js · csv-fix.js · text-clean.js
 │                 text-diff.js · qr-generator.js · qr-encoder.js(자체 QR 인코더)
 │                 hwpx-markdown.js(진입점) · hwpx-converter.js(원본 변환 로직, 무수정)
@@ -96,8 +96,8 @@ python3 projects/safe-tool-box/test/verify.py
 - 17개 페이지(홈·소개·문의·개인정보처리방침 + 도구 13종) HTTP 200 · 콘솔 에러 0 · 외부 요청 0(Google AdSense 광고 스크립트 도메인 제외) · 390px 반응형 확인
 - 13개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환 · QR 생성/디코딩) 및 결과물 검사
 - 홈 도구 빠른 검색(키워드 필터링·빈 결과·인기 검색어 칩·Esc) · 최근 사용한 도구(localStorage · 최대 4개 · 기록 지우기) · 13종 FAQ 3개 이상 · 관련 도구 링크 · 17개 페이지 390px 반응형
-- 다크 모드: 17개 페이지 전체 `:root[data-theme="dark"]` 토큰(배경 `#0f172a` · 카드 `#1e293b`) · 상단 토글 버튼(🌙 다크 ↔ ☀️ 라이트) · `localStorage['wod:theme']` 유지 · 저장값 없을 때 OS 테마 자동 연동(실시간 변경 반영) · 본문·카드·FAQ·입력창·드롭존 대비 검사 · 390px 모바일 한 줄 헤더·가로 스크롤 0 · 콘솔 에러 0
-- 캐시 버스팅: 17개 페이지 `styles.css`·`site.js`·파비콘·도구 모듈·`core.js` 임포트의 `?v=20261220d` · 인라인 다크모드 초기화 스크립트·`#theme-toggle` 포함 재확인
+- 화면 테마(3단 슬라이드 세그먼트): 17개 페이지 헤더 오른쪽 끝에 이모지 없는 `시스템 | 라이트 | 다크` 알약 트랙 + 컬러 슬라이더(`.theme-switch-thumb`, `transition: transform`) · `role="radiogroup"`/`role="radio"`/`aria-checked` · 키보드 좌우 화살표·Home/End · `localStorage['wod:theme']`(`system`/`light`/`dark`, 기본 `system`) 유지 · `시스템`은 OS `prefers-color-scheme` 실시간 추적, 라이트/다크는 고정 · 17개 페이지 `:root[data-theme="dark"]` 토큰(배경 `#0f172a` · 카드 `#1e293b`) · 선택/비선택 글자 대비(WCAG 4.5 이상) · 본문·카드·FAQ·입력창·드롭존 대비 검사 · 390px 모바일 한 줄 헤더(스위치·메뉴 버튼 겹침 없음)·가로 스크롤 0 · 콘솔 에러 0
+- 캐시 버스팅: 17개 페이지 `styles.css`·`site.js`·파비콘·도구 모듈·`core.js` 임포트의 `?v=20261220e` · 인라인 테마 초기화 스크립트(`data-theme`·`data-theme-choice`)·`#theme-switch` 포함 재확인
 - 크롬 확장프로그램: 홈 `#extensions` 카드 2종(제목·설명·스토어 URL 2개·새 창 링크), PDF 도구 5종 페이지 배너(`#sec-ext`, 문구·스토어 URL·FAQ 아래·연관 도구 위 위치, 비PDF 도구에는 미배치), 라이트/다크 카드·배너 대비(WCAG), 390px 카드 1열·배너 버튼 전체 폭·가로 스크롤 0
 - `preview-home.png`, `preview-workondevice-home.png`, `preview-home-tools.png`, `preview-home-search.png`, `preview-home-extensions.png`, `preview-tool-pdf-merge.png`, `preview-tools.png`, `preview-home-dark.png`, `preview-home-extensions-dark.png`, `preview-tool-dark.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
 - 서버는 `finally`에서 종료되며 포트가 닫혔는지 확인합니다.

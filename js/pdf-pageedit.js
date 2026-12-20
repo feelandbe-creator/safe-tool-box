@@ -10,7 +10,7 @@ import { PDFDocument, degrees } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261220d';
+} from './core.js?v=20261220e';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
