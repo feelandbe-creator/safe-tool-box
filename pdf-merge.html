@@ -12,9 +12,9 @@
   <meta property="og:description" content="여러 PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 병합합니다. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 PDF 합치기 도구.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261220d">
   <script>(function(){var t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261220d">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -218,6 +218,15 @@
           </div>
         </section>
 
+        <aside class="ext-banner" id="sec-ext" aria-labelledby="sec-ext-title">
+          <span class="ext-banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M13 11 9.5 15h2.4L10.8 18 14.5 14h-2.4l.9-3Z"/></svg></span>
+          <div class="ext-banner-body">
+            <h2 id="sec-ext-title"><span class="h-ico" aria-hidden="true">🧩</span>자주 쓰신다면 크롬 확장프로그램으로도 1초 만에 열 수 있어요</h2>
+            <p><b>로컬 PDF 안심 편집기</b> — 브라우저 우측 상단에서 클릭 한 번으로 PDF 병합·영구 마스킹·워터마크·페이지 편집을 바로 실행합니다. 파일은 지금처럼 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+          </div>
+          <a class="ext-store-btn" href="https://chromewebstore.google.com/detail/kaikoiladanepcandklcjhcnljcekdnf" target="_blank" rel="noopener noreferrer" aria-label="로컬 PDF 안심 편집기 — Chrome 웹스토어에서 설치 → (새 창에서 열림)">Chrome 웹스토어에서 설치 →</a>
+        </aside>
+
         <section aria-labelledby="sec-related">
           <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
           <div class="related-grid"><a class="related-card" href="pdf-edit.html">
@@ -265,7 +274,7 @@
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js" defer></script>
-  <script type="module" src="js/pdf-merge.js"></script>
+  <script src="assets/site.js?v=20261220d" defer></script>
+  <script type="module" src="js/pdf-merge.js?v=20261220d"></script>
 </body>
 </html>

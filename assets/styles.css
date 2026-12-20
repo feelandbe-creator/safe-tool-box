@@ -768,6 +768,137 @@ a { color: inherit; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
 
 /* =========================================================================
+   크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
+   ========================================================================= */
+
+/* ---- 홈: Chrome 확장프로그램으로도 바로 쓰세요 ---- */
+
+.ext-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ext-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e4eaf3;
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  position: relative;
+  min-width: 0;
+}
+.ext-card:hover,
+.ext-card:focus-within {
+  transform: translateY(-3px);
+  border-color: #a9c4f8;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.14);
+}
+.ext-card-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ext-card-head .tool-ico { width: 48px; height: 48px; border-radius: 14px; }
+.ext-card-title { min-width: 0; }
+.ext-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0b1a3a;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.ext-card h3 .ext-card-ko { font-weight: 700; }
+.ext-card-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+.ext-card p {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.62;
+  font-weight: 500;
+  flex: 1;
+}
+.ext-card .tool-tags { margin-top: 2px; }
+.ext-card .ext-store-btn { margin-top: 4px; width: 100%; }
+.ext-note {
+  margin-top: 14px;
+  font-size: 12.8px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.ext-store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.24);
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.06s;
+}
+.ext-store-btn:hover { background: #1e40af; border-color: #1e40af; box-shadow: 0 10px 22px rgba(29, 78, 216, 0.3); }
+.ext-store-btn:active { transform: translateY(1px); }
+.ext-store-btn:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.45); outline-offset: 2px; }
+
+/* ---- PDF 도구 페이지: 확장프로그램 배너 ---- */
+
+.tool-article .ext-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  border: 1px solid #c7d9fb;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #eef5ff 0%, #e8f1ff 55%, #e7f8f2 100%);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08);
+}
+.ext-banner-ico {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #1d4ed8;
+  box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.12);
+}
+.ext-banner-body { flex: 1 1 280px; min-width: 0; }
+.tool-article .ext-banner h2 {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: #0b1a3a;
+}
+.tool-article .ext-banner h2 .h-ico { margin-right: 5px; font-size: 16px; }
+.tool-article .ext-banner p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.tool-article .ext-banner p b { color: #0b1a3a; font-weight: 800; }
+.ext-banner .ext-store-btn { flex: none; }
+
+/* =========================================================================
    공통 UI 컴포넌트 (도구 공통)
    ========================================================================= */
 
@@ -1849,6 +1980,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   .site-nav.open { display: flex; }
   .site-nav a { height: 44px; justify-content: flex-start; padding: 0 14px; }
   .related-grid { grid-template-columns: 1fr; }
+  .ext-grid { grid-template-columns: 1fr; }
   .tip-list { grid-template-columns: 1fr; }
 }
 
@@ -1898,6 +2030,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   .tool-search-box input { height: 46px; font-size: 14px; }
   .tool-search-chips > span { width: 100%; }
   .recent-chip { font-size: 12.5px; padding: 0 11px; }
+  .ext-card { padding: 18px 16px 16px; border-radius: 18px; }
+  .tool-article .ext-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .ext-banner-body { flex: none; width: 100%; }
+  .ext-banner .ext-store-btn { width: 100%; }
 }
 
 @media (max-width: 390px) {
@@ -2561,6 +2703,37 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .td-row.del .td-sign { color: #f87171; }
 :root[data-theme="dark"] .td-row.del .td-text { color: #fecaca; }
 :root[data-theme="dark"] .td-more { background: var(--surface-2); color: var(--muted); }
+
+/* ---- 크롬 확장프로그램 (홈 설치 카드 · PDF 도구 페이지 배너) ---- */
+
+:root[data-theme="dark"] .ext-card { background: var(--surface); border-color: var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+:root[data-theme="dark"] .ext-card:hover,
+:root[data-theme="dark"] .ext-card:focus-within { border-color: #5b87d6; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); }
+:root[data-theme="dark"] .ext-card h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .ext-card-sub { color: var(--muted); }
+:root[data-theme="dark"] .ext-card p { color: #a3b3c9; }
+:root[data-theme="dark"] .ext-note { color: var(--muted); }
+:root[data-theme="dark"] .ext-store-btn {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="dark"] .ext-store-btn:hover { background: #1d4ed8; border-color: #93c5fd; }
+:root[data-theme="dark"] .ext-store-btn:focus-visible { outline-color: rgba(147, 197, 253, 0.55); }
+:root[data-theme="dark"] .tool-article .ext-banner {
+  background: linear-gradient(135deg, #16284a 0%, #1a2f55 55%, #12303a 100%);
+  border-color: #2d4c80;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="dark"] .ext-banner-ico {
+  background: #24497f;
+  color: #bfdbfe;
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.18);
+}
+:root[data-theme="dark"] .tool-article .ext-banner h2 { color: var(--ink-strong); }
+:root[data-theme="dark"] .tool-article .ext-banner p { color: #cbd5e1; }
+:root[data-theme="dark"] .tool-article .ext-banner p b { color: var(--ink-strong); }
 
 /* ---- 푸터 ---- */
 

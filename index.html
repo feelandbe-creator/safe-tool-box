@@ -12,9 +12,9 @@
   <meta property="og:description" content="PDF 병합·페이지 분할·개인정보 마스킹·한글 워터마크·페이지 편집, HWPX→Markdown 변환, 이미지 개인정보 가리기·압축·포맷 변환, QR 코드 생성, 텍스트·JSON 비교, 엑셀 CSV 한글 깨짐 복구, 글자수 세기까지. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 안심 도구 모음.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261220d">
   <script>(function(){var t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=20261220d">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -257,6 +257,43 @@
           <p>다른 키워드로 찾아보거나, 아래 버튼으로 전체 도구 13종을 다시 볼 수 있습니다.</p>
           <button type="button" class="btn ghost small" id="tool-search-reset">검색어 지우고 전체 보기</button>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="extensions">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">Extensions · 크롬 확장프로그램</span>
+          <h2>Chrome 확장프로그램으로도 바로 쓰세요</h2>
+          <p>브라우저 우측 상단에 아이콘을 한 번 고정해 두면, 주소를 입력하지 않고도 클릭 한 번으로 PDF 편집과 집중 모드를 바로 열 수 있습니다. 확장프로그램도 파일을 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+        </div>
+        <div class="ext-grid">
+          <article class="ext-card" data-ext="local-pdf-shield">
+            <div class="ext-card-head">
+              <span class="tool-ico red" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
+              <div class="ext-card-title">
+                <h3>로컬 PDF 안심 편집기</h3>
+                <span class="ext-card-sub">Local PDF Shield · Chrome 확장프로그램</span>
+              </div>
+            </div>
+            <p>웹사이트를 열지 않고도 브라우저 우측 상단에서 PDF 병합·영구 마스킹·워터마크·페이지 편집을 바로 실행</p>
+            <div class="tool-tags"><span>PDF 병합</span><span>영구 마스킹</span><span>워터마크</span><span>페이지 편집</span></div>
+            <a class="ext-store-btn" href="https://chromewebstore.google.com/detail/kaikoiladanepcandklcjhcnljcekdnf" target="_blank" rel="noopener noreferrer" aria-label="로컬 PDF 안심 편집기 — Chrome 웹스토어에서 설치 → (새 창에서 열림)">Chrome 웹스토어에서 설치 →</a>
+          </article>
+          <article class="ext-card" data-ext="focus-note">
+            <div class="ext-card-head">
+              <span class="tool-ico violet" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v10l-5 5H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M15 20v-4a1 1 0 0 1 1-1h4"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+              <div class="ext-card-title">
+                <h3>FocusNote <span class="ext-card-ko">(포커스 노트)</span></h3>
+                <span class="ext-card-sub">집중 모드 · 웹페이지 메모 · Chrome 확장프로그램</span>
+              </div>
+            </div>
+            <p>유튜브 쇼츠·뉴스 댓글 1클릭 집중 모드 + 보고 있는 웹페이지 위에 바로 붙이는 포스트잇 메모</p>
+            <div class="tool-tags"><span>유튜브 집중 모드</span><span>뉴스 댓글 숨김</span><span>포스트잇 메모</span><span>로컬 저장</span></div>
+            <a class="ext-store-btn" href="https://chromewebstore.google.com/detail/flehcglpifemjioldhfknmldadenkigb" target="_blank" rel="noopener noreferrer" aria-label="FocusNote (포커스 노트) — Chrome 웹스토어에서 설치 → (새 창에서 열림)">Chrome 웹스토어에서 설치 →</a>
+          </article>
+        </div>
+        <p class="ext-note">설치 후 주소창 오른쪽 퍼즐 조각(🧩) 아이콘을 눌러 두 확장프로그램을 고정하면, 어느 페이지에서든 아이콘 클릭 한 번으로 바로 열립니다.</p>
       </div>
     </section>
 
@@ -568,6 +605,6 @@
       <span>100% 브라우저 내 처리 · 파일 서버 전송 0건 · 라이브러리 로컬 내장</span>
     </div>
   </footer>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js?v=20261220d" defer></script>
 </body>
 </html>
