@@ -2310,17 +2310,22 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-link:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.4); outline-offset: 1px; }
 .side-link[aria-current="page"] { background: var(--brand-soft); color: var(--brand-dark); font-weight: 800; }
 
-.side-home {
+/* 상단 주요 메뉴: 홈 · 전체 도구 → 사이트 소개 */
+.side-home,
+.side-about {
   min-height: 42px;
   padding: 8px 12px;
-  margin-bottom: 8px;
   font-size: 14px;
   font-weight: 800;
   color: #0f172a;
   gap: 9px;
 }
-.side-home svg { flex: none; color: var(--brand-dark); }
-.side-home:hover, .side-home[aria-current="page"] { color: var(--brand-dark); }
+.side-home { margin-bottom: 0; }
+.side-about { margin-bottom: 8px; }
+.side-home svg,
+.side-about svg { flex: none; color: var(--brand-dark); }
+.side-home:hover, .side-home[aria-current="page"],
+.side-about:hover, .side-about[aria-current="page"] { color: var(--brand-dark); }
 
 .side-group {
   padding: 10px 0 4px;
@@ -2585,10 +2590,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .side-link { color: #cbd5e1; }
 :root[data-theme="dark"] .side-link:hover { background: #1b2e50; color: #93c5fd; }
 :root[data-theme="dark"] .side-link[aria-current="page"] { background: var(--brand-soft); color: #93c5fd; }
-:root[data-theme="dark"] .side-home { color: #f1f5f9; }
-:root[data-theme="dark"] .side-home svg { color: #93c5fd; }
+:root[data-theme="dark"] .side-home,
+:root[data-theme="dark"] .side-about { color: #f1f5f9; }
+:root[data-theme="dark"] .side-home svg,
+:root[data-theme="dark"] .side-about svg { color: #93c5fd; }
 :root[data-theme="dark"] .side-home:hover,
-:root[data-theme="dark"] .side-home[aria-current="page"] { color: #93c5fd; }
+:root[data-theme="dark"] .side-home[aria-current="page"],
+:root[data-theme="dark"] .side-about:hover,
+:root[data-theme="dark"] .side-about[aria-current="page"] { color: #93c5fd; }
 :root[data-theme="dark"] .side-group { border-top-color: #243149; }
 :root[data-theme="dark"] .side-group-title { color: #94a3b8; }
 :root[data-theme="dark"] .side-dot.red { background: #fb7185; }
