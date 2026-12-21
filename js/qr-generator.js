@@ -5,8 +5,8 @@
 //  100% 로컬 처리 · 외부 요청 없음 · 외부 라이브러리 없음
 // =========================================================================
 
-import { encodeQR, EC_LEVELS, maxBytes } from './qr-encoder.js?v=20261221e';
-import { downloadBlob, showToast } from './core.js?v=20261221e';
+import { encodeQR, EC_LEVELS, maxBytes } from './qr-encoder.js?v=20261222a';
+import { downloadBlob, showToast } from './core.js?v=20261222a';
 
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const EC_KEYS = ['L', 'M', 'Q', 'H'];

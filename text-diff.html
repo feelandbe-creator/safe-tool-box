@@ -6,21 +6,21 @@
   <title>텍스트 · JSON 비교 (Diff) &amp; 정리 — 줄 단위 비교 | WorkOnDevice</title>
   <meta name="description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261221e">
+  <link rel="manifest" href="manifest.webmanifest?v=20261222a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221e">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="텍스트 · JSON 비교 (Diff) &amp; 정리 — 줄 단위 비교 | WorkOnDevice">
   <meta property="og:description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221e">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261221e">
+  <link rel="stylesheet" href="assets/styles.css?v=20261222a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -104,13 +104,6 @@
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-sidebar" aria-label="메뉴 열기"><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
-        <a href="index.html#tools">도구 전체</a>
-        <a href="index.html#guide">사용법·FAQ</a>
-        <a href="about.html">소개</a>
-        <a href="contact.html">문의</a>
-        <a href="privacy.html">개인정보처리방침</a>
-      </nav>
       <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="화면 테마">
         <span class="theme-switch-thumb" aria-hidden="true"></span>
         <button type="button" class="theme-switch-btn" role="radio" data-theme-value="system" aria-checked="true" tabindex="0">시스템</button>
@@ -139,7 +132,7 @@
         <span>사이트 소개</span>
       </a>
       <div class="side-group">
-        <div class="side-group-title red">PDF 도구</div>
+        <div class="side-group-title">PDF 도구</div>
         <a class="side-link" href="pdf-merge.html">PDF 병합</a>
         <a class="side-link" href="pdf-mask.html">PDF 개인정보 마스킹</a>
         <a class="side-link" href="pdf-watermark.html">PDF 한글 워터마크</a>
@@ -147,20 +140,20 @@
         <a class="side-link" href="pdf-edit.html">PDF 페이지 편집</a>
       </div>
       <div class="side-group">
-        <div class="side-group-title green">이미지</div>
+        <div class="side-group-title">이미지</div>
         <a class="side-link" href="image-mask.html">이미지 개인정보 가리기</a>
         <a class="side-link" href="image-compress.html">이미지 용량 줄이기·크기 조절</a>
         <a class="side-link" href="image-convert.html">이미지 포맷 변환</a>
       </div>
       <div class="side-group">
-        <div class="side-group-title teal">문서·텍스트</div>
+        <div class="side-group-title">문서·텍스트</div>
         <a class="side-link" href="hwpx-markdown.html">HWPX → Markdown 변환</a>
         <a class="side-link" href="csv-fix.html">엑셀 한글 깨짐 CSV 복구</a>
         <a class="side-link" href="text-diff.html" aria-current="page">텍스트·JSON 비교·정리</a>
         <a class="side-link" href="text-clean.html">글자수 세기·텍스트 정리</a>
       </div>
       <div class="side-group">
-        <div class="side-group-title violet">보안·기타</div>
+        <div class="side-group-title">보안·기타</div>
         <a class="side-link" href="qr-generator.html">QR 코드 생성기</a>
       </div>
     </nav>
@@ -184,7 +177,7 @@
           <div>
             <h1>텍스트 · JSON 비교(Diff) & 정리 — 줄 단위 차이와 JSON 검증</h1>
             <p class="tool-lead">두 텍스트를 줄 단위로 비교해 추가·삭제된 줄을 한눈에 보여 줍니다. JSON 모드에서는 문법을 검사하고 키를 알파벳순으로 정렬·정리한 뒤 비교합니다.</p>
-            <div class="chip-row"><span class="chip green">🔒 100% 브라우저 처리</span><span class="chip">줄 단위 Diff</span><span class="chip">JSON 검증 · 정렬</span><span class="chip plain">추가 · 삭제 하이라이트</span></div>
+            <p class="tool-meta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>100% 로컬 처리 · 서버 전송 0건</p>
           </div>
         </div>
       </div>
@@ -362,7 +355,7 @@
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261221e" defer></script>
-  <script type="module" src="js/text-diff.js?v=20261221e"></script>
+  <script src="assets/site.js?v=20261222a" defer></script>
+  <script type="module" src="js/text-diff.js?v=20261222a"></script>
 </body>
 </html>
