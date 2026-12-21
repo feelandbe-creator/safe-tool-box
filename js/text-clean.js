@@ -6,7 +6,7 @@
 
 import {
   downloadBlob, clamp, showToast, blockWindowFileDrop,
-} from './core.js?v=20261221b';
+} from './core.js?v=20261221c';
 
 const MAX_HISTORY = 30;
 

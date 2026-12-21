@@ -6,21 +6,21 @@
   <title>PDF 페이지 편집 — 순서 변경 · 90° 회전 · 삭제 | WorkOnDevice</title>
   <meta name="description" content="PDF 페이지 썸네일을 보며 순서를 바꾸고 90도씩 회전하거나 필요 없는 페이지를 삭제한 뒤 새 PDF로 저장합니다. 서버 전송 없이 브라우저에서만 처리합니다.">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261221b">
+  <link rel="manifest" href="manifest.webmanifest?v=20261221c">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221b">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="PDF 페이지 편집 — 순서 변경 · 90° 회전 · 삭제 | WorkOnDevice">
   <meta property="og:description" content="PDF 페이지 썸네일을 보며 순서를 바꾸고 90도씩 회전하거나 필요 없는 페이지를 삭제한 뒤 새 PDF로 저장합니다. 서버 전송 없이 브라우저에서만 처리합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221b">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221c">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261221b">
+  <link rel="stylesheet" href="assets/styles.css?v=20261221c">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -202,14 +202,13 @@
 
     <section class="tool-shell" id="panel-run" role="tabpanel" aria-labelledby="tab-run" aria-label="PDF 페이지 편집 도구">
       <div class="wrap">
-        <div class="dropzone compact" id="edit-drop" tabindex="0" role="button" aria-label="편집할 PDF 선택">
-          <div class="dz-icon small" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8"/><path d="M8 13h5"/><path d="M15 16h1"/></svg>
+        <div class="dropzone" id="edit-drop" tabindex="0" role="button" aria-label="편집할 PDF 선택">
+          <div class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8"/><path d="M8 13h5"/><path d="M15 16h1"/></svg>
           </div>
-          <div class="dz-copy">
-            <p class="dz-title">편집할 PDF를 여기에 끌어다 놓거나 <span class="dz-link">클릭해서 선택</span></p>
-            <p class="dz-sub">PDF 1개 · 불러오면 페이지마다 썸네일과 편집 버튼이 나타납니다</p>
-          </div>
+          <p class="dz-title">편집할 PDF를 여기에 끌어다 놓거나 <span class="dz-link">클릭해서 선택</span></p>
+          <p class="dz-sub">PDF 1개 · 불러오면 페이지마다 썸네일과 편집 버튼이 나타납니다</p>
+          <span class="btn primary dz-cta">PDF 선택</span>
           <input type="file" id="edit-input" accept=".pdf,application/pdf" hidden>
         </div>
 
@@ -368,7 +367,7 @@
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261221b" defer></script>
-  <script type="module" src="js/pdf-pageedit.js?v=20261221b"></script>
+  <script src="assets/site.js?v=20261221c" defer></script>
+  <script type="module" src="js/pdf-pageedit.js?v=20261221c"></script>
 </body>
 </html>
