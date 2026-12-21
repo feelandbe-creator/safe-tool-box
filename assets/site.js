@@ -138,6 +138,102 @@
     }
   }
 
+  // ---- 도구 페이지 상단 탭 (도구 실행 · 사용 방법 · FAQ · 관련 도구) ----
+  // 탭 바는 각 도구 페이지의 <section class="tool-tabs-bar"> 안에 있고, 패널은
+  // #panel-run(도구 작업 영역) · #panel-guide · #panel-faq · #panel-related 입니다.
+  // 클릭 · 키보드(← → Home End) · URL 해시(#tab=faq)로 전환하며, 숨은 패널 안의
+  // 기존 앵커(#sec-ext 등)로 들어오면 해당 탭을 먼저 엽니다.
+  var toolTablist = document.querySelector('.tool-tabs[role="tablist"]');
+  if (toolTablist) {
+    var toolTabs = Array.prototype.slice.call(toolTablist.querySelectorAll('[role="tab"]'));
+    var TOOL_TAB_KEYS = ['run', 'guide', 'faq', 'related'];
+    var toolTabPanels = toolTabs.map(function (tab) {
+      return document.getElementById(tab.getAttribute('aria-controls'));
+    });
+    var toolTabActive = null;
+
+    var setToolTab = function (key, opts) {
+      if (TOOL_TAB_KEYS.indexOf(key) === -1) return;
+      toolTabActive = key;
+      toolTabs.forEach(function (tab, i) {
+        var on = tab.getAttribute('data-tab') === key;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute('tabindex', on ? '0' : '-1');
+        if (toolTabPanels[i]) toolTabPanels[i].hidden = !on;
+      });
+      document.documentElement.dataset.toolTab = key;
+      if (opts && opts.updateHash) {
+        try {
+          var base = window.location.pathname + window.location.search;
+          window.history.replaceState(null, '', key === 'run' ? base : (base + '#tab=' + key));
+        } catch (e) { /* 기록을 바꿀 수 없는 환경에서도 탭 전환은 그대로 동작합니다. */ }
+      }
+    };
+
+    var tabKeyFromHash = function () {
+      var h = window.location.hash || '';
+      if (h.indexOf('#tab=') !== 0) return null;
+      var k = '';
+      try { k = decodeURIComponent(h.slice(5)).toLowerCase(); } catch (e) { k = h.slice(5).toLowerCase(); }
+      return TOOL_TAB_KEYS.indexOf(k) !== -1 ? k : null;
+    };
+
+    var tabKeyForElement = function (el) {
+      for (var i = 0; i < toolTabPanels.length; i++) {
+        var p = toolTabPanels[i];
+        if (p && (p === el || p.contains(el))) return toolTabs[i].getAttribute('data-tab');
+      }
+      return null;
+    };
+
+    var applyToolTabHash = function (initial) {
+      var h = window.location.hash || '';
+      if (!h || h === '#') return false;
+      var key = tabKeyFromHash();
+      if (key) {
+        if (key !== toolTabActive) setToolTab(key, { updateHash: false });
+        if (!initial) {
+          var bar = document.querySelector('.tool-tabs-bar');
+          if (bar && bar.scrollIntoView) bar.scrollIntoView({ block: 'start' });
+        }
+        return true;
+      }
+      // 기존 앵커(#sec-faq · #sec-ext 등)가 숨은 패널 안에 있으면 그 탭을 먼저 엽니다.
+      var id = '';
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = id ? document.getElementById(id) : null;
+      if (!el) return false;
+      var elKey = tabKeyForElement(el);
+      if (elKey) {
+        setToolTab(elKey, { updateHash: false });
+        if (initial && el.scrollIntoView) el.scrollIntoView();
+      }
+      return false;
+    };
+
+    toolTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        setToolTab(tab.getAttribute('data-tab'), { updateHash: true });
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % toolTabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + toolTabs.length) % toolTabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = toolTabs.length - 1;
+        if (next === -1) return;
+        e.preventDefault();
+        var target = toolTabs[next];
+        setToolTab(target.getAttribute('data-tab'), { updateHash: true });
+        target.focus();
+      });
+    });
+
+    window.addEventListener('hashchange', function () { applyToolTabHash(false); });
+    setToolTab('run', { updateHash: false });
+    applyToolTabHash(true);
+  }
+
   // ---- FAQ 아코디언: 한 번에 하나만 열리도록 ----
   var lists = document.querySelectorAll('[data-faq]');
   lists.forEach(function (list) {

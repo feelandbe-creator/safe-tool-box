@@ -6,21 +6,21 @@
   <title>이미지 포맷 변환기 — WebP · PNG · JPG 일괄 변환 | WorkOnDevice</title>
   <meta name="description" content="JPG·PNG·WebP 이미지를 브라우저에서 바로 WebP·PNG·JPG로 변환합니다. 품질·배경색을 고르고 여러 장을 한 번에 변환·다운로드하며, 파일은 서버로 전송되지 않습니다.">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261221a">
+  <link rel="manifest" href="manifest.webmanifest?v=20261221b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221a">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이미지 포맷 변환기 — WebP · PNG · JPG 일괄 변환 | WorkOnDevice">
   <meta property="og:description" content="JPG·PNG·WebP 이미지를 브라우저에서 바로 WebP·PNG·JPG로 변환합니다. 품질·배경색을 고르고 여러 장을 한 번에 변환·다운로드하며, 파일은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221b">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261221a">
+  <link rel="stylesheet" href="assets/styles.css?v=20261221b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -187,7 +187,20 @@
       </div>
     </section>
 
-    <section class="tool-shell" aria-label="이미지 포맷 변환 도구">
+    <!-- TOOL-TABS:START -->
+    <section class="tool-tabs-bar" aria-label="도구 페이지 탭">
+      <div class="wrap">
+        <div class="tool-tabs" role="tablist" aria-label="도구 페이지 구역">
+          <button type="button" class="tool-tab" id="tab-run" role="tab" aria-selected="true" aria-controls="panel-run" data-tab="run">도구 실행</button>
+          <button type="button" class="tool-tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">사용 방법</button>
+          <button type="button" class="tool-tab" id="tab-faq" role="tab" aria-selected="false" aria-controls="panel-faq" data-tab="faq" tabindex="-1">FAQ</button>
+          <button type="button" class="tool-tab" id="tab-related" role="tab" aria-selected="false" aria-controls="panel-related" data-tab="related" tabindex="-1">관련 도구</button>
+        </div>
+      </div>
+    </section>
+    <!-- TOOL-TABS:END -->
+
+    <section class="tool-shell" id="panel-run" role="tabpanel" aria-labelledby="tab-run" aria-label="이미지 포맷 변환 도구">
       <div class="wrap">
         <div class="dropzone" id="imc-drop" tabindex="0" role="button" aria-label="변환할 이미지 선택">
           <div class="dz-icon green" aria-hidden="true">
@@ -251,75 +264,80 @@
 
     <div class="wrap">
       <div class="tool-article">
-        <section aria-labelledby="sec-howto">
-          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
-          <ol class="guide-steps">
-            <li>변환할 <b>이미지(JPG · PNG · WebP · GIF · BMP)</b>를 드롭존에 끌어다 놓거나 클릭해서 선택합니다. 여러 장을 한 번에 고를 수 있습니다.</li>
-            <li><b>출력 형식</b>에서 WebP · PNG · JPG 중 하나를 고르고, 필요하면 <b>품질</b> 슬라이더(10~100%)와 <b>JPG 배경색</b>을 정합니다.</li>
-            <li><b>‘일괄 변환 · 다운로드’</b>를 누르면 모든 이미지가 한 번에 변환되어 각각 다운로드됩니다. 목록에서 항목마다 <b>‘받기’</b>로 다시 받을 수 있습니다.</li>
-          </ol>
-          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
-        </section>
 
-        <section aria-labelledby="sec-usecase">
-          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-          <ul class="tip-list">
-            <li>쇼핑몰·블로그에 <b>WebP</b>로 올려 이미지 용량을 줄일 때</li>
-            <li>열리지 않는 <b>WebP를 JPG · PNG로</b> 바꿀 때</li>
-            <li>투명 배경 PNG를 <b>JPG로</b> 바꾸며 흰색·특정 색 배경을 채울 때</li>
-            <li>카메라 원본(JPG)을 <b>PNG(무손실)</b>로 보관할 때</li>
-          </ul>
-        </section>
+        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+          <section aria-labelledby="sec-howto">
+            <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+            <ol class="guide-steps">
+              <li>변환할 <b>이미지(JPG · PNG · WebP · GIF · BMP)</b>를 드롭존에 끌어다 놓거나 클릭해서 선택합니다. 여러 장을 한 번에 고를 수 있습니다.</li>
+              <li><b>출력 형식</b>에서 WebP · PNG · JPG 중 하나를 고르고, 필요하면 <b>품질</b> 슬라이더(10~100%)와 <b>JPG 배경색</b>을 정합니다.</li>
+              <li><b>‘일괄 변환 · 다운로드’</b>를 누르면 모든 이미지가 한 번에 변환되어 각각 다운로드됩니다. 목록에서 항목마다 <b>‘받기’</b>로 다시 받을 수 있습니다.</li>
+            </ol>
+            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+          </section>
+          <section aria-labelledby="sec-usecase">
+            <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+            <ul class="tip-list">
+              <li>쇼핑몰·블로그에 <b>WebP</b>로 올려 이미지 용량을 줄일 때</li>
+              <li>열리지 않는 <b>WebP를 JPG · PNG로</b> 바꿀 때</li>
+              <li>투명 배경 PNG를 <b>JPG로</b> 바꾸며 흰색·특정 색 배경을 채울 때</li>
+              <li>카메라 원본(JPG)을 <b>PNG(무손실)</b>로 보관할 때</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sec-care">
+            <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
+            <ul class="tip-list caution">
+              <li>JPG는 투명을 지원하지 않아 투명 영역이 <b>배경색</b>으로 채워집니다. (기본 흰색)</li>
+              <li>원본과 같은 형식을 고르면 이름 뒤에 <b>_변환</b>이 붙어 원본을 덮어쓰지 않습니다.</li>
+              <li>Canvas에 다시 그려 저장하므로 EXIF·GPS 메타데이터가 결과에 남지 않습니다.</li>
+              <li>품질은 JPG·WebP에만 적용되고 PNG는 무손실입니다.</li>
+            </ul>
+          </section>
+        </div>
 
-        <section aria-labelledby="sec-care">
-          <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
-          <ul class="tip-list caution">
-            <li>JPG는 투명을 지원하지 않아 투명 영역이 <b>배경색</b>으로 채워집니다. (기본 흰색)</li>
-            <li>원본과 같은 형식을 고르면 이름 뒤에 <b>_변환</b>이 붙어 원본을 덮어쓰지 않습니다.</li>
-            <li>Canvas에 다시 그려 저장하므로 EXIF·GPS 메타데이터가 결과에 남지 않습니다.</li>
-            <li>품질은 JPG·WebP에만 적용되고 PNG는 무손실입니다.</li>
-          </ul>
-        </section>
+        <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+          <section aria-labelledby="sec-faq">
+            <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+  <div class="faq-list" data-faq>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 형식으로 바꿀 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>JPG · PNG · WebP · GIF(첫 프레임) · BMP 이미지를 불러와 <b>WebP · PNG · JPG</b> 중 원하는 형식으로 저장합니다. 원본과 같은 형식을 고르면 이름 뒤에 <b>_변환</b>이 붙은 새 파일로 저장해 원본을 덮어쓰지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>JPG로 바꾸면 투명 배경이 어떻게 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>JPG는 투명을 지원하지 않으므로 설정한 <b>배경색</b>으로 투명 영역을 채웁니다. 기본값은 흰색이며 색상 상자에서 다른 색을 고를 수 있습니다. PNG와 WebP는 투명 영역을 그대로 유지합니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>품질은 얼마나 설정해야 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>JPG · WebP는 품질 슬라이더로 조절합니다(10~100%). 80~85%면 눈으로 구분하기 어려우면서 용량을 크게 줄일 수 있습니다. 글자 위주의 이미지는 90% 이상을 권장하고, PNG는 무손실이라 품질 설정을 사용하지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>EXIF·위치정보는 어떻게 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>모든 변환은 Canvas에 다시 그려 새로 저장하므로 촬영 시각·GPS 위치·기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아니요. 모든 변환은 브라우저의 <b>Canvas API</b>로 이 탭 안에서만 처리됩니다.</p></div>
+            </details>
+            </div>
+          </section>
+        </div>
 
-        <section aria-labelledby="sec-faq">
-          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
-<div class="faq-list" data-faq>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 형식으로 바꿀 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>JPG · PNG · WebP · GIF(첫 프레임) · BMP 이미지를 불러와 <b>WebP · PNG · JPG</b> 중 원하는 형식으로 저장합니다. 원본과 같은 형식을 고르면 이름 뒤에 <b>_변환</b>이 붙은 새 파일로 저장해 원본을 덮어쓰지 않습니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>JPG로 바꾸면 투명 배경이 어떻게 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>JPG는 투명을 지원하지 않으므로 설정한 <b>배경색</b>으로 투명 영역을 채웁니다. 기본값은 흰색이며 색상 상자에서 다른 색을 고를 수 있습니다. PNG와 WebP는 투명 영역을 그대로 유지합니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>품질은 얼마나 설정해야 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>JPG · WebP는 품질 슬라이더로 조절합니다(10~100%). 80~85%면 눈으로 구분하기 어려우면서 용량을 크게 줄일 수 있습니다. 글자 위주의 이미지는 90% 이상을 권장하고, PNG는 무손실이라 품질 설정을 사용하지 않습니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>EXIF·위치정보는 어떻게 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>모든 변환은 Canvas에 다시 그려 새로 저장하므로 촬영 시각·GPS 위치·기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>아니요. 모든 변환은 브라우저의 <b>Canvas API</b>로 이 탭 안에서만 처리됩니다.</p></div>
-          </details>
-          </div>
-        </section>
-
-        <section aria-labelledby="sec-related">
-          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
-          <div class="related-grid"><a class="related-card" href="image-compress.html">
-              <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
-              <span><strong>이미지 용량 줄이기 · 크기 조절</strong><small>이미지 · 텍스트 도구</small></span>
-            </a><a class="related-card" href="image-mask.html">
-              <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.3" cy="9.4" r="1.5"/><path d="m4 17 4.8-4.2 3.6 3.1 2.4-2 4.2 3.3"/><rect x="12.6" y="13.4" width="6.4" height="4.2" rx="0.7" fill="currentColor" stroke="none"/></svg></span>
-              <span><strong>이미지 개인정보 가리기</strong><small>이미지 · 텍스트 도구</small></span>
-            </a><a class="related-card" href="text-clean.html">
-              <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
-              <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
-            </a></div>
-        </section>
+        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+          <section aria-labelledby="sec-related">
+            <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+            <div class="related-grid"><a class="related-card" href="image-compress.html">
+                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+                <span><strong>이미지 용량 줄이기 · 크기 조절</strong><small>이미지 · 텍스트 도구</small></span>
+              </a><a class="related-card" href="image-mask.html">
+                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.3" cy="9.4" r="1.5"/><path d="m4 17 4.8-4.2 3.6 3.1 2.4-2 4.2 3.3"/><rect x="12.6" y="13.4" width="6.4" height="4.2" rx="0.7" fill="currentColor" stroke="none"/></svg></span>
+                <span><strong>이미지 개인정보 가리기</strong><small>이미지 · 텍스트 도구</small></span>
+              </a><a class="related-card" href="text-clean.html">
+                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
+              </a></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
@@ -354,7 +372,7 @@
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261221a" defer></script>
-  <script type="module" src="js/image-convert.js?v=20261221a"></script>
+  <script src="assets/site.js?v=20261221b" defer></script>
+  <script type="module" src="js/image-convert.js?v=20261221b"></script>
 </body>
 </html>

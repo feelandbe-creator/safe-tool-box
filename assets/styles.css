@@ -668,11 +668,63 @@ a { color: inherit; }
 .chip.green { color: var(--green-ink); background: var(--green-soft); border-color: #a7f3d0; }
 .chip.plain { color: #475569; background: #f1f5f9; border-color: #e2e8f0; }
 
+/* ---- 상단 탭: 도구 실행 · 사용 방법 · FAQ · 관련 도구 ---- */
+
+.tool-tabs-bar { padding: 14px 0 0; }
+.tool-tabs-bar .wrap { max-width: 1080px; }
+.tool-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e4eaf3;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tool-tabs::-webkit-scrollbar { display: none; }
+.tool-tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tool-tab:hover { background: #eef4ff; color: #1d4ed8; }
+.tool-tab:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.42); outline-offset: 2px; }
+.tool-tab[aria-selected="true"],
+.tool-tab[aria-selected="true"]:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
+}
+
 .tool-shell { padding: 18px 0 10px; }
 .tool-shell .wrap { max-width: 1080px; }
 
-.tool-article { max-width: 940px; margin: 26px auto 0; }
-.tool-article > section {
+.tool-article { max-width: 940px; margin: 0 auto; }
+.tool-panel { padding-top: 18px; }
+.tool-article > section,
+.tool-panel > section {
   background: #fff;
   border: 1px solid #e4eaf3;
   border-radius: 20px;
@@ -2000,7 +2052,12 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   .tool-title-row { gap: 12px; }
   .tool-title-ico { width: 46px; height: 46px; border-radius: 14px; }
   .tool-title-ico svg { width: 24px; height: 24px; }
-  .tool-article > section { padding: 20px 16px; border-radius: 16px; }
+  .tool-article > section,
+  .tool-panel > section { padding: 20px 16px; border-radius: 16px; }
+  .tool-tabs-bar { padding-top: 12px; }
+  .tool-tabs { border-radius: 14px; padding: 5px; gap: 4px; }
+  .tool-tab { min-height: 42px; padding: 9px 13px; font-size: 13.5px; }
+  .tool-panel { padding-top: 14px; }
   .toolbar { position: static; }
   .field-grid { grid-template-columns: 1fr; }
   .file-item { flex-wrap: wrap; }
@@ -2650,7 +2707,19 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 /* ---- 도구 안내 글 ---- */
 
-:root[data-theme="dark"] .tool-article > section { background: var(--surface); border-color: var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+:root[data-theme="dark"] .tool-article > section,
+:root[data-theme="dark"] .tool-panel > section { background: var(--surface); border-color: var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+:root[data-theme="dark"] .tool-tabs { background: #16233a; border-color: #243149; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+:root[data-theme="dark"] .tool-tab { color: #cbd5e1; }
+:root[data-theme="dark"] .tool-tab:hover { background: #1b2e50; color: #93c5fd; }
+:root[data-theme="dark"] .tool-tab:focus-visible { outline-color: rgba(147, 197, 253, 0.55); }
+:root[data-theme="dark"] .tool-tab[aria-selected="true"],
+:root[data-theme="dark"] .tool-tab[aria-selected="true"]:hover {
+  background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%);
+  border-color: #60a5fa;
+  color: #0b1a3a;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
 :root[data-theme="dark"] .tool-article h2 { color: var(--ink-strong); }
 :root[data-theme="dark"] .tool-article p { color: var(--ink-2); }
 :root[data-theme="dark"] .guide-steps li { color: var(--ink-2); }

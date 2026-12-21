@@ -6,21 +6,21 @@
   <title>HWPX → Markdown 변환기 — 한글 문서를 AI용 Markdown으로 | WorkOnDevice</title>
   <meta name="description" content="한글 HWPX 문서를 제목·굵은 글씨·표·목록 구조를 유지한 Markdown으로 변환합니다. ChatGPT·Claude에 붙여넣기 좋은 형태로, 서버 업로드 없이 브라우저 안에서만 처리합니다.">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261221a">
+  <link rel="manifest" href="manifest.webmanifest?v=20261221b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221a">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="HWPX → Markdown 변환기 — 한글 문서를 AI용 Markdown으로 | WorkOnDevice">
   <meta property="og:description" content="한글 HWPX 문서를 제목·굵은 글씨·표·목록 구조를 유지한 Markdown으로 변환합니다. ChatGPT·Claude에 붙여넣기 좋은 형태로, 서버 업로드 없이 브라우저 안에서만 처리합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221b">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261221a">
+  <link rel="stylesheet" href="assets/styles.css?v=20261221b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -195,7 +195,20 @@
       </div>
     </section>
 
-    <section class="tool-shell" aria-label="HWPX → Markdown 변환 도구">
+    <!-- TOOL-TABS:START -->
+    <section class="tool-tabs-bar" aria-label="도구 페이지 탭">
+      <div class="wrap">
+        <div class="tool-tabs" role="tablist" aria-label="도구 페이지 구역">
+          <button type="button" class="tool-tab" id="tab-run" role="tab" aria-selected="true" aria-controls="panel-run" data-tab="run">도구 실행</button>
+          <button type="button" class="tool-tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">사용 방법</button>
+          <button type="button" class="tool-tab" id="tab-faq" role="tab" aria-selected="false" aria-controls="panel-faq" data-tab="faq" tabindex="-1">FAQ</button>
+          <button type="button" class="tool-tab" id="tab-related" role="tab" aria-selected="false" aria-controls="panel-related" data-tab="related" tabindex="-1">관련 도구</button>
+        </div>
+      </div>
+    </section>
+    <!-- TOOL-TABS:END -->
+
+    <section class="tool-shell" id="panel-run" role="tabpanel" aria-labelledby="tab-run" aria-label="HWPX → Markdown 변환 도구">
       <div class="wrap">
         <div class="dropzone" id="hw-drop" tabindex="0" role="button" aria-label="HWPX 파일 선택">
           <div class="dz-icon teal" aria-hidden="true">
@@ -254,80 +267,85 @@
 
     <div class="wrap">
       <div class="tool-article">
-        <section aria-labelledby="sec-howto">
-          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
-          <ol class="guide-steps">
-            <li>변환할 <b>.hwpx 파일</b>을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. (구형 .hwp 파일은 한글에서 ‘다른 이름으로 저장 → HWPX’로 저장한 뒤 사용하세요)</li>
-            <li>제목 스타일·굵은 글씨·표·목록·각주 구조를 유지한 <b>Markdown</b>으로 자동 변환됩니다. 결과는 왼쪽 Markdown 영역에 표시됩니다.</li>
-            <li>Markdown을 <b>직접 수정</b>하면 오른쪽 <b>미리보기</b>가 바로 반영됩니다.</li>
-            <li><b>‘복사’</b>로 클립보드에 복사해 ChatGPT·Claude 등 AI에 붙여넣거나, <b>‘.md 다운로드’</b>로 노션·옵시디언·깃허브용 파일로 저장합니다.</li>
-          </ol>
-          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
-        </section>
 
-        <section aria-labelledby="sec-usecase">
-          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-          <ul class="tip-list">
-            <li>한글 <b>공고문·보고서</b>를 ChatGPT·Claude에 붙여넣어 요약·질의응답을 맡길 때</li>
-            <li>회의자료·강의자료를 <b>Markdown 노트</b>(노션·옵시디언)로 옮길 때</li>
-            <li>한글 문서의 <b>표 데이터</b>를 Markdown 표로 변환할 때</li>
-            <li>AI에게 <b>교정·번역</b>을 맡기기 전에 텍스트 형태로 정리할 때</li>
-          </ul>
-        </section>
+        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+          <section aria-labelledby="sec-howto">
+            <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+            <ol class="guide-steps">
+              <li>변환할 <b>.hwpx 파일</b>을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. (구형 .hwp 파일은 한글에서 ‘다른 이름으로 저장 → HWPX’로 저장한 뒤 사용하세요)</li>
+              <li>제목 스타일·굵은 글씨·표·목록·각주 구조를 유지한 <b>Markdown</b>으로 자동 변환됩니다. 결과는 왼쪽 Markdown 영역에 표시됩니다.</li>
+              <li>Markdown을 <b>직접 수정</b>하면 오른쪽 <b>미리보기</b>가 바로 반영됩니다.</li>
+              <li><b>‘복사’</b>로 클립보드에 복사해 ChatGPT·Claude 등 AI에 붙여넣거나, <b>‘.md 다운로드’</b>로 노션·옵시디언·깃허브용 파일로 저장합니다.</li>
+            </ol>
+            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+          </section>
+          <section aria-labelledby="sec-usecase">
+            <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+            <ul class="tip-list">
+              <li>한글 <b>공고문·보고서</b>를 ChatGPT·Claude에 붙여넣어 요약·질의응답을 맡길 때</li>
+              <li>회의자료·강의자료를 <b>Markdown 노트</b>(노션·옵시디언)로 옮길 때</li>
+              <li>한글 문서의 <b>표 데이터</b>를 Markdown 표로 변환할 때</li>
+              <li>AI에게 <b>교정·번역</b>을 맡기기 전에 텍스트 형태로 정리할 때</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sec-care">
+            <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
+            <ul class="tip-list caution">
+              <li>구형 <b>.hwp</b> 파일은 직접 변환할 수 없습니다. 한글에서 <b>파일 → 다른 이름으로 저장 → HWPX</b>로 저장해 주세요.</li>
+              <li>제목·굵은 글씨·표·목록·각주 구조를 Markdown으로 옮기며, 글상자·도형 안의 글자나 복잡한 레이아웃은 결과가 달라질 수 있습니다.</li>
+              <li>이미지는 <b>![이미지](파일명)</b> 형태로 표시되며, 이미지 파일이 따로 추출되지는 않습니다.</li>
+              <li>변환 결과는 Markdown 편집 영역에서 직접 고친 뒤 .md로 저장하거나 복사할 수 있습니다.</li>
+            </ul>
+          </section>
+        </div>
 
-        <section aria-labelledby="sec-care">
-          <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
-          <ul class="tip-list caution">
-            <li>구형 <b>.hwp</b> 파일은 직접 변환할 수 없습니다. 한글에서 <b>파일 → 다른 이름으로 저장 → HWPX</b>로 저장해 주세요.</li>
-            <li>제목·굵은 글씨·표·목록·각주 구조를 Markdown으로 옮기며, 글상자·도형 안의 글자나 복잡한 레이아웃은 결과가 달라질 수 있습니다.</li>
-            <li>이미지는 <b>![이미지](파일명)</b> 형태로 표시되며, 이미지 파일이 따로 추출되지는 않습니다.</li>
-            <li>변환 결과는 Markdown 편집 영역에서 직접 고친 뒤 .md로 저장하거나 복사할 수 있습니다.</li>
-          </ul>
-        </section>
+        <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+          <section aria-labelledby="sec-faq">
+            <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+            <div class="faq-list" data-faq>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 올라가나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아니요. 변환은 전부 이 브라우저 안에서 일어납니다. ZIP 해제에는 브라우저 내장 기능(DecompressionStream)을, XML 분석과 Markdown 변환에는 순수 JavaScript만 사용하므로 인터넷 연결을 끊고도 동작합니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>.hwp 파일도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>구형 .hwp는 바이너리 형식이라 아직 직접 변환할 수 없습니다. 한글에서 파일을 열고 <b>파일 → 다른 이름으로 저장 → 파일 형식: HWPX</b>로 저장한 뒤, 그 .hwpx 파일을 넣어 주세요. .hwp 파일을 넣으면 이 안내가 표시됩니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>표와 제목이 유지되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>제목 스타일, 굵은 글씨, 표, 목록, 각주를 Markdown 구조로 옮깁니다. 표는 Markdown 표(| … |)로, 제목은 # ~ ###### 로 바뀝니다. 복잡한 레이아웃·도형·글상자는 단순화될 수 있고, HWPX에 연결된 이미지는 ![이미지](경로) 형태로 표시됩니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 문서를 변환하면 좋나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>공고문, 보고서, 회의자료, 강의자료처럼 AI에게 요약·질의응답을 맡길 한글 문서에 적합합니다. 변환한 Markdown을 복사해 ChatGPT·Claude 등에 붙여넣어 보세요.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>설치나 회원가입이 필요한가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아니요. 웹페이지에서 바로 사용합니다. 파일은 브라우저 안에서만 처리되고 수집·저장되지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>변환 결과가 이상하거나 필요한 기능이 있으면요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>원본 문서는 보내지 마시고, 어떤 구조가 깨졌는지만 <a class="link-btn" href="mailto:j2doc@naver.com">j2doc@naver.com</a>으로 알려 주세요. 개선에 참고하겠습니다.</p></div>
+            </details>
+            </div>
+          </section>
+        </div>
 
-        <section aria-labelledby="sec-faq">
-          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
-          <div class="faq-list" data-faq>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 올라가나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>아니요. 변환은 전부 이 브라우저 안에서 일어납니다. ZIP 해제에는 브라우저 내장 기능(DecompressionStream)을, XML 분석과 Markdown 변환에는 순수 JavaScript만 사용하므로 인터넷 연결을 끊고도 동작합니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>.hwp 파일도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>구형 .hwp는 바이너리 형식이라 아직 직접 변환할 수 없습니다. 한글에서 파일을 열고 <b>파일 → 다른 이름으로 저장 → 파일 형식: HWPX</b>로 저장한 뒤, 그 .hwpx 파일을 넣어 주세요. .hwp 파일을 넣으면 이 안내가 표시됩니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>표와 제목이 유지되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>제목 스타일, 굵은 글씨, 표, 목록, 각주를 Markdown 구조로 옮깁니다. 표는 Markdown 표(| … |)로, 제목은 # ~ ###### 로 바뀝니다. 복잡한 레이아웃·도형·글상자는 단순화될 수 있고, HWPX에 연결된 이미지는 ![이미지](경로) 형태로 표시됩니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 문서를 변환하면 좋나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>공고문, 보고서, 회의자료, 강의자료처럼 AI에게 요약·질의응답을 맡길 한글 문서에 적합합니다. 변환한 Markdown을 복사해 ChatGPT·Claude 등에 붙여넣어 보세요.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>설치나 회원가입이 필요한가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>아니요. 웹페이지에서 바로 사용합니다. 파일은 브라우저 안에서만 처리되고 수집·저장되지 않습니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>변환 결과가 이상하거나 필요한 기능이 있으면요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>원본 문서는 보내지 마시고, 어떤 구조가 깨졌는지만 <a class="link-btn" href="mailto:j2doc@naver.com">j2doc@naver.com</a>으로 알려 주세요. 개선에 참고하겠습니다.</p></div>
-          </details>
-          </div>
-        </section>
-
-        <section aria-labelledby="sec-related">
-          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
-          <div class="related-grid"><a class="related-card" href="csv-fix.html">
-              <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
-              <span><strong>CSV 한글 깨짐 복구</strong><small>문서 변환 · 편집</small></span>
-            </a><a class="related-card" href="pdf-edit.html">
-              <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
-              <span><strong>PDF 페이지 편집</strong><small>문서 변환 · 편집</small></span>
-            </a><a class="related-card" href="text-clean.html">
-              <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
-              <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
-            </a></div>
-        </section>
+        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+          <section aria-labelledby="sec-related">
+            <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+            <div class="related-grid"><a class="related-card" href="csv-fix.html">
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+                <span><strong>CSV 한글 깨짐 복구</strong><small>문서 변환 · 편집</small></span>
+              </a><a class="related-card" href="pdf-edit.html">
+                <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
+                <span><strong>PDF 페이지 편집</strong><small>문서 변환 · 편집</small></span>
+              </a><a class="related-card" href="text-clean.html">
+                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
+              </a></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
@@ -362,7 +380,7 @@
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261221a" defer></script>
-  <script type="module" src="js/hwpx-markdown.js?v=20261221a"></script>
+  <script src="assets/site.js?v=20261221b" defer></script>
+  <script type="module" src="js/hwpx-markdown.js?v=20261221b"></script>
 </body>
 </html>

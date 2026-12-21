@@ -6,21 +6,21 @@
   <title>텍스트 · JSON 비교 (Diff) &amp; 정리 — 줄 단위 비교 | WorkOnDevice</title>
   <meta name="description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261221a">
+  <link rel="manifest" href="manifest.webmanifest?v=20261221b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221a">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261221b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="텍스트 · JSON 비교 (Diff) &amp; 정리 — 줄 단위 비교 | WorkOnDevice">
   <meta property="og:description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261221b">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261221a">
+  <link rel="stylesheet" href="assets/styles.css?v=20261221b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -187,7 +187,20 @@
       </div>
     </section>
 
-    <section class="tool-shell" aria-label="텍스트 및 JSON 비교 도구">
+    <!-- TOOL-TABS:START -->
+    <section class="tool-tabs-bar" aria-label="도구 페이지 탭">
+      <div class="wrap">
+        <div class="tool-tabs" role="tablist" aria-label="도구 페이지 구역">
+          <button type="button" class="tool-tab" id="tab-run" role="tab" aria-selected="true" aria-controls="panel-run" data-tab="run">도구 실행</button>
+          <button type="button" class="tool-tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">사용 방법</button>
+          <button type="button" class="tool-tab" id="tab-faq" role="tab" aria-selected="false" aria-controls="panel-faq" data-tab="faq" tabindex="-1">FAQ</button>
+          <button type="button" class="tool-tab" id="tab-related" role="tab" aria-selected="false" aria-controls="panel-related" data-tab="related" tabindex="-1">관련 도구</button>
+        </div>
+      </div>
+    </section>
+    <!-- TOOL-TABS:END -->
+
+    <section class="tool-shell" id="panel-run" role="tabpanel" aria-labelledby="tab-run" aria-label="텍스트 및 JSON 비교 도구">
       <div class="wrap">
         <div class="card td-top">
           <div class="segmented" id="td-mode" role="group" aria-label="비교 모드">
@@ -246,75 +259,80 @@
 
     <div class="wrap">
       <div class="tool-article">
-        <section aria-labelledby="sec-howto">
-          <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
-          <ol class="guide-steps">
-            <li><b>원본(A)</b>과 <b>변경 후(B)</b> 입력칸에 비교할 두 텍스트를 붙여 넣습니다. 위쪽에서 <b>‘텍스트 비교’</b> 또는 <b>‘JSON 비교 · 정리’</b> 모드를 고릅니다.</li>
-            <li><b>‘비교하기’</b>(또는 Ctrl/⌘ + Enter)를 누르면 줄 단위로 비교해 <b>추가된 줄(+)</b>은 초록색, <b>삭제된 줄(−)</b>은 빨간색으로 표시합니다.</li>
-            <li><b>JSON 모드</b>에서는 입력하는 즉시 문법을 검사하고, <b>‘JSON 정리’</b> 버튼으로 키를 알파벳순으로 정렬한 2칸 들여쓰기 JSON으로 바꿀 수 있습니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같다고 판별합니다.</li>
-          </ol>
-          <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
-        </section>
 
-        <section aria-labelledby="sec-usecase">
-          <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-          <ul class="tip-list">
-            <li>수정한 문서·코드의 <b>달라진 줄</b>을 빠르게 찾을 때</li>
-            <li>API 응답 JSON 두 개가 <b>내용이 같은지</b> 비교할 때</li>
-            <li>지저분한 <b>JSON을 정렬·검증</b>해 읽기 좋게 정리할 때</li>
-            <li>계약서 조항의 <b>개정 전·후 문구</b>를 대조할 때</li>
-          </ul>
-        </section>
+        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+          <section aria-labelledby="sec-howto">
+            <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+            <ol class="guide-steps">
+              <li><b>원본(A)</b>과 <b>변경 후(B)</b> 입력칸에 비교할 두 텍스트를 붙여 넣습니다. 위쪽에서 <b>‘텍스트 비교’</b> 또는 <b>‘JSON 비교 · 정리’</b> 모드를 고릅니다.</li>
+              <li><b>‘비교하기’</b>(또는 Ctrl/⌘ + Enter)를 누르면 줄 단위로 비교해 <b>추가된 줄(+)</b>은 초록색, <b>삭제된 줄(−)</b>은 빨간색으로 표시합니다.</li>
+              <li><b>JSON 모드</b>에서는 입력하는 즉시 문법을 검사하고, <b>‘JSON 정리’</b> 버튼으로 키를 알파벳순으로 정렬한 2칸 들여쓰기 JSON으로 바꿀 수 있습니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같다고 판별합니다.</li>
+            </ol>
+            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+          </section>
+          <section aria-labelledby="sec-usecase">
+            <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+            <ul class="tip-list">
+              <li>수정한 문서·코드의 <b>달라진 줄</b>을 빠르게 찾을 때</li>
+              <li>API 응답 JSON 두 개가 <b>내용이 같은지</b> 비교할 때</li>
+              <li>지저분한 <b>JSON을 정렬·검증</b>해 읽기 좋게 정리할 때</li>
+              <li>계약서 조항의 <b>개정 전·후 문구</b>를 대조할 때</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sec-care">
+            <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
+            <ul class="tip-list caution">
+              <li>비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</li>
+              <li>JSON 모드에서 <b>‘JSON 정리’</b>는 객체의 키를 알파벳순으로 정렬하며 배열의 순서는 유지합니다.</li>
+              <li><b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같은 내용으로 판단합니다.</li>
+              <li>입력한 내용은 서버로 전송되지 않으며 페이지를 새로 고치면 사라집니다.</li>
+            </ul>
+          </section>
+        </div>
 
-        <section aria-labelledby="sec-care">
-          <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
-          <ul class="tip-list caution">
-            <li>비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</li>
-            <li>JSON 모드에서 <b>‘JSON 정리’</b>는 객체의 키를 알파벳순으로 정렬하며 배열의 순서는 유지합니다.</li>
-            <li><b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같은 내용으로 판단합니다.</li>
-            <li>입력한 내용은 서버로 전송되지 않으며 페이지를 새로 고치면 사라집니다.</li>
-          </ul>
-        </section>
+        <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+          <section aria-labelledby="sec-faq">
+            <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+  <div class="faq-list" data-faq>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 방식으로 비교하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>두 텍스트를 줄 단위로 나눠 최장 공통 부분(LCS)을 기준으로 비교합니다. 같은 줄은 그대로, 한쪽에만 있는 줄은 <b>추가(+) · 삭제(−)</b>로 표시하고 줄 번호를 함께 보여 줍니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>JSON 비교는 어떻게 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>JSON 모드에서는 두 입력의 문법을 먼저 검증합니다. 문법 오류가 있으면 어느 쪽인지와 오류 메시지를 알려 주고, 둘 다 유효하면 2칸 들여쓰기로 정리한 JSON을 줄 단위로 비교합니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서가 달라도 같은 내용으로 인식합니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘JSON 정리’ 버튼은 무엇을 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>입력한 JSON을 검증한 뒤 객체의 키를 알파벳순으로 재배치하고 2칸 들여쓰기로 정리합니다. 배열의 순서는 그대로 둡니다. 정리한 결과는 해당 입력칸에 바로 반영됩니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>입력한 내용이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아니요. 비교와 JSON 처리는 모두 이 브라우저 탭 안에서만 실행되며 입력한 내용은 어디에도 저장·전송되지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>줄이 아주 많은 문서도 비교할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 앞뒤가 같은 부분을 먼저 잘라내고 달라진 가운데 부분만 비교하므로 긴 문서도 빠르게 처리합니다. 비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</p></div>
+            </details>
+            </div>
+          </section>
+        </div>
 
-        <section aria-labelledby="sec-faq">
-          <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
-<div class="faq-list" data-faq>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 방식으로 비교하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>두 텍스트를 줄 단위로 나눠 최장 공통 부분(LCS)을 기준으로 비교합니다. 같은 줄은 그대로, 한쪽에만 있는 줄은 <b>추가(+) · 삭제(−)</b>로 표시하고 줄 번호를 함께 보여 줍니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>JSON 비교는 어떻게 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>JSON 모드에서는 두 입력의 문법을 먼저 검증합니다. 문법 오류가 있으면 어느 쪽인지와 오류 메시지를 알려 주고, 둘 다 유효하면 2칸 들여쓰기로 정리한 JSON을 줄 단위로 비교합니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서가 달라도 같은 내용으로 인식합니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘JSON 정리’ 버튼은 무엇을 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>입력한 JSON을 검증한 뒤 객체의 키를 알파벳순으로 재배치하고 2칸 들여쓰기로 정리합니다. 배열의 순서는 그대로 둡니다. 정리한 결과는 해당 입력칸에 바로 반영됩니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>입력한 내용이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>아니요. 비교와 JSON 처리는 모두 이 브라우저 탭 안에서만 실행되며 입력한 내용은 어디에도 저장·전송되지 않습니다.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span class="faq-q" aria-hidden="true">Q</span><span>줄이 아주 많은 문서도 비교할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-            <div class="faq-a"><p>네. 앞뒤가 같은 부분을 먼저 잘라내고 달라진 가운데 부분만 비교하므로 긴 문서도 빠르게 처리합니다. 비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</p></div>
-          </details>
-          </div>
-        </section>
-
-        <section aria-labelledby="sec-related">
-          <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
-          <div class="related-grid"><a class="related-card" href="text-clean.html">
-              <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
-              <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
-            </a><a class="related-card" href="hwpx-markdown.html">
-              <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/><path d="m11.5 18.6 3.2-2.2 3.2 2.2"/></svg></span>
-              <span><strong>HWPX → Markdown 변환기</strong><small>문서 변환 · 편집</small></span>
-            </a><a class="related-card" href="csv-fix.html">
-              <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
-              <span><strong>엑셀 한글 깨짐 CSV 복구</strong><small>문서 변환 · 편집</small></span>
-            </a></div>
-        </section>
+        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+          <section aria-labelledby="sec-related">
+            <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+            <div class="related-grid"><a class="related-card" href="text-clean.html">
+                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
+              </a><a class="related-card" href="hwpx-markdown.html">
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/><path d="m11.5 18.6 3.2-2.2 3.2 2.2"/></svg></span>
+                <span><strong>HWPX → Markdown 변환기</strong><small>문서 변환 · 편집</small></span>
+              </a><a class="related-card" href="csv-fix.html">
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+                <span><strong>엑셀 한글 깨짐 CSV 복구</strong><small>문서 변환 · 편집</small></span>
+              </a></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
@@ -341,7 +359,7 @@
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261221a" defer></script>
-  <script type="module" src="js/text-diff.js?v=20261221a"></script>
+  <script src="assets/site.js?v=20261221b" defer></script>
+  <script type="module" src="js/text-diff.js?v=20261221b"></script>
 </body>
 </html>
