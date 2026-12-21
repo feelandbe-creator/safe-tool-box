@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이미지 선명화 · 화질 보정 — 흐린 사진·문서 스캔 또렷하게 | WorkOnDevice</title>
+  <meta name="description" content="흐린 사진과 어두운 문서 스캔을 브라우저 안에서만 선명하게 보정합니다. 문서·스캔 보정, 사진 선명화(Unsharp Mask), 2배 확대 보정, 직접 조절과 전후 비교 미리보기를 제공하는 무료 이미지 화질 보정 도구.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.webmanifest?v=20261222b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorkOnDevice">
+  <meta property="og:title" content="이미지 선명화 · 화질 보정 — 흐린 사진·문서 스캔 또렷하게 | WorkOnDevice">
+  <meta property="og:description" content="흐린 사진과 어두운 문서 스캔을 브라우저 안에서만 선명하게 보정합니다. 문서·스캔 보정, 사진 선명화(Unsharp Mask), 2배 확대 보정, 직접 조절과 전후 비교 미리보기를 제공하는 무료 이미지 화질 보정 도구.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222b">
+  <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261222b">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "이미지 선명화 · 화질 보정 — WorkOnDevice",
+      "url": "https://workondevice.com/image-enhance.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "모든 최신 웹 브라우저 (Chrome · Edge · Safari · Firefox)",
+      "inLanguage": "ko-KR",
+      "description": "흐린 사진과 어두운 문서 스캔을 브라우저 안에서만 선명하게 보정합니다. 문서·스캔 보정, 사진 선명화(Unsharp Mask), 2배 확대 보정, 직접 조절과 전후 비교 미리보기를 제공하는 무료 이미지 화질 보정 도구.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "WorkOnDevice"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "생성형 AI처럼 흐린 사진을 초고화질로 복원해 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "서버로 파일을 보내지 않는 100% 온디바이스 방식이라, 흐린 문서·사진의 선명도·밝기·대비 보정과 2배 확대 보정은 가능하지만, 심하게 뭉개진 저해상도 사진이나 글자를 AI로 새로 그려 넣는 생성형 초고화질 복원은 지원하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 원리로 이미지를 선명하게 만드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "브라우저의 Canvas에서 픽셀을 직접 계산하는 언샵 마스크(Unsharp Mask)로 윤곽을 선명하게 하고, 밝기·대비·채도 보정과 자동 레벨 보정을 함께 적용합니다. 모든 계산은 지금 보고 있는 탭 안에서만 일어납니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "문서·스캔 보정 프리셋은 무엇을 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "어두운 배경을 자동으로 밝히는 레벨 보정과 밝기·대비·선명도 상승을 함께 적용해 스캔본·영수증·서류의 글자가 또렷하게 보이게 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2배 확대 보정을 하면 화질이 정말 좋아지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고품질 리샘플링으로 크기를 2배로 키우고 미세하게 샤프닝해 윤곽이 덜 뭉개져 보입니다. 다만 없던 정보를 새로 만드는 것은 아니므로 심하게 뭉개진 저해상도 사진이나 글자는 완전히 되살아나지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "EXIF·GPS 위치정보는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "저장할 때 이미지를 캔버스에 다시 그려 PNG·JPG·WebP로 새로 인코딩하므로 촬영 시각·GPS 위치·기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 보정은 브라우저의 Canvas와 순수 JavaScript로 이 탭 안에서만 처리됩니다. 서버로 보내는 요청은 0건입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-3366259214113977">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3366259214113977" crossorigin="anonymous"></script>
+</head>
+<body data-tool="image-enhance">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="bg-deco" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html" aria-label="WorkOnDevice 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-sidebar" aria-label="메뉴 열기"><span></span></button>
+      <div class="theme-switch" id="theme-switch" role="radiogroup" aria-label="화면 테마">
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+        <button type="button" class="theme-switch-btn" role="radio" data-theme-value="system" aria-checked="true" tabindex="0">시스템</button>
+        <button type="button" class="theme-switch-btn" role="radio" data-theme-value="light" aria-checked="false" tabindex="-1">라이트</button>
+        <button type="button" class="theme-switch-btn" role="radio" data-theme-value="dark" aria-checked="false" tabindex="-1">다크</button>
+      </div>
+    </div>
+  </header>
+  <!-- SIDEBAR:START -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
+    <div class="sidebar-head">
+      <a class="sidebar-brand" href="index.html" aria-label="WorkOnDevice 홈">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span>
+        <strong>WorkOnDevice</strong>
+      </a>
+      <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <nav class="side-nav" aria-label="전체 메뉴">
+      <a class="side-link side-home" href="index.html">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        <span>홈 · 전체 도구</span>
+      </a>
+      <a class="side-link side-about" href="about.html">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><path d="M12 7.6h.01"/></svg>
+        <span>사이트 소개</span>
+      </a>
+      <div class="side-group">
+        <div class="side-group-title">PDF 도구</div>
+        <a class="side-link" href="pdf-merge.html">PDF 병합</a>
+        <a class="side-link" href="pdf-mask.html">PDF 개인정보 마스킹</a>
+        <a class="side-link" href="pdf-watermark.html">PDF 한글 워터마크</a>
+        <a class="side-link" href="pdf-split.html">PDF 페이지 분할·추출</a>
+        <a class="side-link" href="pdf-edit.html">PDF 페이지 편집</a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">이미지</div>
+        <a class="side-link" href="image-mask.html">이미지 개인정보 가리기</a>
+        <a class="side-link" href="image-compress.html">이미지 용량 줄이기·크기 조절</a>
+        <a class="side-link" href="image-convert.html">이미지 포맷 변환</a>
+        <a class="side-link" href="image-enhance.html" aria-current="page">이미지 선명화 · 화질 보정</a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">문서·텍스트</div>
+        <a class="side-link" href="hwpx-markdown.html">HWPX → Markdown 변환</a>
+        <a class="side-link" href="csv-fix.html">엑셀 한글 깨짐 CSV 복구</a>
+        <a class="side-link" href="text-diff.html">텍스트·JSON 비교·정리</a>
+        <a class="side-link" href="text-clean.html">글자수 세기·텍스트 정리</a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">보안·기타</div>
+        <a class="side-link" href="qr-generator.html">QR 코드 생성기</a>
+      </div>
+    </nav>
+    <div class="side-foot" aria-label="사이트 안내">
+      <a href="index.html#extensions">크롬 확장프로그램</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </aside>
+  <!-- SIDEBAR:END -->
+  <main id="main">
+    <section class="tool-head">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="위치 경로">
+          <a href="index.html">홈</a><span class="sep">›</span>
+          <a href="index.html#tools">이미지 · 텍스트 도구</a><span class="sep">›</span>
+          <span class="cur">이미지 선명화 · 화질 보정</span>
+        </nav>
+        <div class="tool-title-row">
+          <span class="tool-title-ico green"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/><path d="M5 17.5v3M3.5 19h3"/></svg></span>
+          <div>
+            <h1>이미지 선명화 · 화질 보정 — 흐린 사진 · 스캔 선명하게</h1>
+            <p class="tool-lead">흐린 사진과 어두운 문서·스캔을 선명하게 보정합니다. 문서·스캔 보정, 사진 선명화(Unsharp Mask), 2배 확대 보정 프리셋과 원본·보정 결과 전후 비교 미리보기를 제공합니다.</p>
+            <p class="tool-meta"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>100% 로컬 처리 · 서버 전송 0건</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL-TABS:START -->
+    <section class="tool-tabs-bar" aria-label="도구 페이지 탭">
+      <div class="wrap">
+        <div class="tool-tabs" role="tablist" aria-label="도구 페이지 구역">
+          <button type="button" class="tool-tab" id="tab-run" role="tab" aria-selected="true" aria-controls="panel-run" data-tab="run">도구 실행</button>
+          <button type="button" class="tool-tab" id="tab-guide" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide" tabindex="-1">사용 방법</button>
+          <button type="button" class="tool-tab" id="tab-faq" role="tab" aria-selected="false" aria-controls="panel-faq" data-tab="faq" tabindex="-1">FAQ</button>
+          <button type="button" class="tool-tab" id="tab-related" role="tab" aria-selected="false" aria-controls="panel-related" data-tab="related" tabindex="-1">관련 도구</button>
+        </div>
+      </div>
+    </section>
+    <!-- TOOL-TABS:END -->
+
+    <section class="tool-shell" id="panel-run" role="tabpanel" aria-labelledby="tab-run" aria-label="이미지 화질 보정 도구">
+      <div class="wrap">
+        <div class="dropzone" id="ie-drop" tabindex="0" role="button" aria-label="보정할 이미지 선택">
+          <div class="dz-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg>
+          </div>
+          <p class="dz-title">보정할 이미지를 여기에 끌어다 놓거나 <span class="dz-link">클릭해서 선택</span></p>
+          <p class="dz-sub">JPG · PNG · WebP · GIF · BMP 1장 · 원본과 보정 결과를 나란히 비교하며 조절합니다</p>
+          <span class="btn primary dz-cta">이미지 선택</span>
+          <input type="file" id="ie-input" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*" hidden>
+        </div>
+
+        <div class="enh-limit" id="ie-limit" role="note">
+          <span class="enh-limit-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.2h.01"/></svg></span>
+          <div>
+            <strong>100% 온디바이스 방식 — 가능한 것과 지원하지 않는 것</strong>
+            <p id="ie-limit-text">서버로 파일을 보내지 않는 100% 온디바이스 방식이라, 흐린 문서·사진의 선명도·밝기·대비 보정과 2배 확대 보정은 가능하지만, 심하게 뭉개진 저해상도 사진이나 글자를 AI로 새로 그려 넣는 생성형 초고화질 복원은 지원하지 않습니다.</p>
+          </div>
+        </div>
+
+        <div id="ie-workspace" class="workspace" hidden>
+          <div class="file-bar card">
+            <span class="file-bar-icon green">IMG</span>
+            <div class="file-bar-text">
+              <strong id="ie-file-name">-</strong>
+              <span id="ie-file-meta">-</span>
+            </div>
+            <button type="button" class="btn ghost small" id="ie-change">다른 이미지 선택</button>
+          </div>
+
+          <div class="enh-grid">
+            <aside class="card enh-settings">
+              <div class="field-block">
+                <span class="field-label">보정 프리셋</span>
+                <div class="enh-presets" id="ie-presets" role="group" aria-label="보정 프리셋">
+                  <button type="button" class="enh-preset" data-preset="doc" aria-pressed="false"><strong>문서 · 스캔 보정</strong><small>배경 밝힘 · 대비 · 선명</small></button>
+                  <button type="button" class="enh-preset active" data-preset="photo" aria-pressed="true"><strong>사진 선명화</strong><small>언샵 마스크 · 대비·채도</small></button>
+                  <button type="button" class="enh-preset" data-preset="upscale" aria-pressed="false"><strong>2배 확대 보정</strong><small>2배 리샘플링 · 미세 샤픈</small></button>
+                  <button type="button" class="enh-preset" data-preset="custom" aria-pressed="false"><strong>직접 조절</strong><small>슬라이더로 자유롭게</small></button>
+                </div>
+                <p class="enh-preset-desc" id="ie-preset-desc">언샵 마스크(Unsharp Mask)로 윤곽을 선명하게 하고 대비·채도를 적정하게 맞춥니다.</p>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="ie-sharp">선명도 <output id="ie-sharp-out" for="ie-sharp">45</output></label>
+                <input type="range" id="ie-sharp" min="0" max="100" step="1" value="45">
+              </div>
+
+              <div class="enh-slider-row">
+                <div class="field-block">
+                  <label class="field-label" for="ie-bright">밝기 <output id="ie-bright-out" for="ie-bright">+2</output></label>
+                  <input type="range" id="ie-bright" min="-40" max="40" step="1" value="2">
+                </div>
+                <div class="field-block">
+                  <label class="field-label" for="ie-contrast">대비 <output id="ie-contrast-out" for="ie-contrast">+8</output></label>
+                  <input type="range" id="ie-contrast" min="-40" max="40" step="1" value="8">
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-label" for="ie-sat">채도 <output id="ie-sat-out" for="ie-sat">+6</output></label>
+                <input type="range" id="ie-sat" min="-40" max="40" step="1" value="6">
+              </div>
+
+              <div class="field-block">
+                <span class="field-label">배율</span>
+                <div class="segmented wide" id="ie-scale" role="group" aria-label="배율">
+                  <button type="button" class="seg active" data-scale="1" aria-pressed="true">1x</button>
+                  <button type="button" class="seg" data-scale="1.5" aria-pressed="false">1.5x</button>
+                  <button type="button" class="seg" data-scale="2" aria-pressed="false">2x</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="check-row"><input type="checkbox" id="ie-levels"> 어두운 배경 자동 밝힘 (레벨 보정)</label>
+                <p class="check-note" id="ie-size-note" hidden></p>
+              </div>
+
+              <div class="field-block">
+                <span class="field-label">저장 형식</span>
+                <div class="segmented wide" id="ie-format" role="group" aria-label="저장 형식">
+                  <button type="button" class="seg active" data-format="png" aria-pressed="true">PNG</button>
+                  <button type="button" class="seg" data-format="jpg" aria-pressed="false">JPG</button>
+                  <button type="button" class="seg" data-format="webp" aria-pressed="false">WebP</button>
+                </div>
+              </div>
+
+              <div class="field-block" id="ie-quality-wrap">
+                <label class="field-label" for="ie-quality">품질 <output id="ie-quality-out" for="ie-quality">92%</output></label>
+                <input type="range" id="ie-quality" min="50" max="100" step="1" value="92">
+              </div>
+
+              <button type="button" class="btn primary big full" id="ie-run">보정 · 다운로드</button>
+              <div id="ie-result" class="result-card" hidden></div>
+            </aside>
+
+            <div class="card enh-preview-card">
+              <div class="preview-head">
+                <h3>전후 비교 미리보기</h3>
+                <div class="segmented enh-view" id="ie-view" role="group" aria-label="미리보기 방식">
+                  <button type="button" class="seg active" data-view="split" aria-pressed="true">나란히</button>
+                  <button type="button" class="seg" data-view="before" aria-pressed="false">원본</button>
+                  <button type="button" class="seg" data-view="after" aria-pressed="false">보정 후</button>
+                </div>
+                <span class="badge-subtle" id="ie-out-dims">-</span>
+              </div>
+              <div class="ic-stats">
+                <div class="ic-stat"><span>원본 크기</span><strong id="ie-orig-dims">-</strong></div>
+                <div class="ic-stat"><span>보정 후 크기</span><strong id="ie-new-dims">-</strong></div>
+                <div class="ic-stat"><span>결과 용량</span><strong id="ie-out-size">-</strong></div>
+              </div>
+              <div class="enh-compare view-split" id="ie-compare">
+                <figure class="enh-pane enh-pane-before">
+                  <figcaption>원본</figcaption>
+                  <div class="enh-img-wrap"><img id="ie-before" alt="원본 이미지 미리보기"></div>
+                </figure>
+                <figure class="enh-pane enh-pane-after">
+                  <figcaption>보정 후</figcaption>
+                  <div class="enh-img-wrap"><canvas id="ie-after" aria-label="보정 결과 미리보기"></canvas></div>
+                </figure>
+              </div>
+              <p class="preview-note">프리셋이나 슬라이더를 바꾸면 보정 결과가 바로 다시 계산됩니다. 실제로 저장될 결과와 같은 캔버스로 미리 보여 줍니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tool-article">
+
+        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+          <section aria-labelledby="sec-howto">
+            <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
+            <ol class="guide-steps">
+              <li>보정할 <b>이미지(JPG · PNG · WebP · GIF · BMP)</b>를 선택합니다. 원본과 보정 결과가 전후 비교 미리보기에 나란히 나타납니다.</li>
+              <li><b>보정 프리셋</b>을 고릅니다 — <b>문서 · 스캔 보정</b>, <b>사진 선명화(언샵 마스크 · Unsharp Mask)</b>, <b>2배 확대 보정</b>, <b>직접 조절</b>. 프리셋을 누르면 아래 슬라이더 값이 함께 바뀝니다.</li>
+              <li>필요하면 <b>선명도(0~100) · 밝기 · 대비 · 채도(-40~+40) · 배율(1x / 1.5x / 2x)</b>를 직접 조절하고, <b>나란히 · 원본 · 보정 후</b> 보기로 원본과 결과를 비교합니다.</li>
+              <li><b>저장 형식(PNG · JPG · WebP)</b>을 고른 뒤 <b>‘보정 · 다운로드’</b>를 누릅니다.</li>
+            </ol>
+            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+          </section>
+          <section aria-labelledby="sec-usecase">
+            <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
+            <ul class="tip-list">
+              <li>어둡고 흐리게 찍힌 <b>영수증 · 서류 스캔 · 계약서 사진</b>을 또렷하게 만들 때</li>
+              <li>흐리거나 작게 보이는 <b>사진의 윤곽</b>을 선명하게 살리고 싶을 때</li>
+              <li>작은 이미지를 <b>2배로 확대</b>하면서 미세하게 샤프닝할 때</li>
+              <li>보정한 이미지에서 <b>EXIF · GPS 위치정보</b>까지 함께 지우고 싶을 때</li>
+            </ul>
+          </section>
+          <section aria-labelledby="sec-care">
+            <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
+            <ul class="tip-list caution">
+              <li><b>100% 온디바이스 방식의 한계:</b> 서버로 파일을 보내지 않는 100% 온디바이스 방식이라, 흐린 문서·사진의 선명도·밝기·대비 보정과 2배 확대 보정은 가능하지만, 심하게 뭉개진 저해상도 사진이나 글자를 AI로 새로 그려 넣는 생성형 초고화질 복원은 지원하지 않습니다.</li>
+              <li>선명도·대비를 너무 높이면 윤곽 주변에 밝고 어두운 테두리(할로)나 노이즈가 생길 수 있습니다. 40~60 사이부터 조금씩 올려 보세요.</li>
+              <li>2배 확대 보정은 고품질 리샘플링과 샤프닝으로 윤곽을 살리는 것이며, 없던 정보를 새로 만드는 것은 아닙니다.</li>
+              <li>원본이 아주 큰 경우 처리 안정성을 위해 최대 1,200만 픽셀 · 긴 변 6,000px에 맞춰 배율을 자동 조정합니다.</li>
+              <li>저장할 때 이미지를 캔버스에 다시 그려 새로 인코딩하므로 EXIF · GPS 위치정보는 자동으로 제거됩니다.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+          <section aria-labelledby="sec-faq">
+            <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
+            <div class="faq-list" data-faq>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>생성형 AI처럼 흐린 사진을 초고화질로 복원해 주나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>서버로 파일을 보내지 않는 100% 온디바이스 방식이라, 흐린 문서·사진의 선명도·밝기·대비 보정과 2배 확대 보정은 가능하지만, 심하게 뭉개진 저해상도 사진이나 글자를 AI로 새로 그려 넣는 생성형 초고화질 복원은 지원하지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 원리로 이미지를 선명하게 만드나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>브라우저의 <b>Canvas</b>에서 픽셀을 직접 계산하는 <b>언샵 마스크(Unsharp Mask)</b>로 윤곽을 선명하게 하고, 밝기·대비·채도 보정과 자동 레벨 보정을 함께 적용합니다. 모든 계산은 지금 보고 있는 탭 안에서만 일어납니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>문서·스캔 보정 프리셋은 무엇을 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>어두운 배경을 자동으로 밝히는 <b>레벨 보정</b>과 밝기·대비·선명도 상승을 함께 적용해 스캔본·영수증·서류의 글자가 또렷하게 보이게 합니다. 배경이 회색빛으로 어둡게 찍힌 사진에 잘 맞습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>2배 확대 보정을 하면 화질이 정말 좋아지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p><b>고품질 리샘플링</b>으로 크기를 2배로 키우고 미세하게 샤프닝해 윤곽이 덜 뭉개져 보입니다. 다만 없던 정보를 새로 만드는 것은 아니므로 심하게 뭉개진 저해상도 사진이나 글자는 완전히 되살아나지 않습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>EXIF·GPS 위치정보는 어떻게 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>저장할 때 이미지를 캔버스에 다시 그려 PNG·JPG·WebP로 새로 인코딩하므로 촬영 시각·GPS 위치·기기 모델 같은 <b>EXIF 메타데이터가 결과 파일에 남지 않습니다</b>.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아니요. 모든 보정은 브라우저의 <b>Canvas</b>와 순수 JavaScript로 이 탭 안에서만 처리됩니다. 서버로 보내는 요청은 0건이며, 인터넷 연결을 끊고도 동작합니다.</p></div>
+            </details>
+            </div>
+          </section>
+        </div>
+
+        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+          <section aria-labelledby="sec-related">
+            <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+            <div class="related-grid"><a class="related-card" href="image-compress.html">
+                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+                <span><strong>이미지 용량 줄이기 · 크기 조절</strong><small>이미지 · 텍스트 도구</small></span>
+              </a><a class="related-card" href="image-convert.html">
+                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.2" cy="9.2" r="1.4"/><path d="m4.5 17 4.2-3.6 2.7 2.3"/><path d="M13 9.3h4.6M17.6 9.3l-1.7-1.7M17.6 9.3l-1.7 1.7"/><path d="M19 15.2h-4.6M14.4 15.2l1.7-1.7M14.4 15.2l1.7 1.7"/></svg></span>
+                <span><strong>이미지 포맷 변환</strong><small>이미지 · 텍스트 도구</small></span>
+              </a><a class="related-card" href="image-mask.html">
+                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.3" cy="9.4" r="1.5"/><path d="m4 17 4.8-4.2 3.6 3.1 2.4-2 4.2 3.3"/><rect x="12.6" y="13.4" width="6.4" height="4.2" rx="0.7" fill="currentColor" stroke="none"/></svg></span>
+                <span><strong>이미지 개인정보 가리기</strong><small>이미지 · 텍스트 도구</small></span>
+              </a></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="f-about">
+        <div class="f-brand"><span class="logo-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8.3 7.5 9.8 4.4-1.5 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></span><div><strong>WorkOnDevice</strong><small>On-device tools</small></div></div>
+        <p>파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. 설치도, 회원가입도, 파일 업로드도 없습니다.</p>
+      </div>
+      <div><h4>PDF 도구</h4><ul><li><a href="pdf-merge.html">PDF 병합</a></li><li><a href="pdf-mask.html">PDF 개인정보 마스킹</a></li><li><a href="pdf-watermark.html">PDF 한글 워터마크</a></li><li><a href="pdf-split.html">PDF 페이지 분할 · 추출</a></li></ul></div>
+      <div><h4>문서 변환 · 편집</h4><ul><li><a href="pdf-edit.html">PDF 페이지 편집</a></li><li><a href="hwpx-markdown.html">HWPX → Markdown 변환기</a></li><li><a href="csv-fix.html">CSV 한글 깨짐 복구</a></li><li><a href="text-diff.html">텍스트 · JSON 비교 · 정리</a></li></ul></div>
+      <div><h4>이미지 · 텍스트 도구</h4><ul><li><a href="image-mask.html">이미지 개인정보 가리기</a></li><li><a href="image-compress.html">이미지 압축 · 크기 조절</a></li><li><a href="image-convert.html">이미지 포맷 변환</a></li><li><a href="image-enhance.html">이미지 선명화 · 화질 보정</a></li><li><a href="text-clean.html">글자수 세기 · 텍스트 정리</a></li><li><a href="qr-generator.html">QR 코드 생성기</a></li></ul></div>
+      <div><h4>사이트 안내</h4><ul>
+        <li><a href="index.html#guide">도구별 사용법 · FAQ</a></li>
+        <li><a href="about.html">사이트 소개</a></li>
+        <li><a href="about.html#security">보안 원리</a></li>
+        <li><a href="contact.html">문의</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+      </ul></div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>© <span data-year>2026</span> <b>WorkOnDevice</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
+      <span>100% 브라우저 내 처리 · 파일 서버 전송 0건 · 라이브러리 로컬 내장</span>
+    </div>
+  </footer>
+  <div id="busy" class="busy-overlay" hidden role="alertdialog" aria-live="assertive" aria-label="처리 중">
+    <div class="busy-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="busy-title" id="busy-title">처리 중…</div>
+      <div class="busy-detail" id="busy-detail"></div>
+      <div class="progress"><div class="progress-bar" id="busy-bar"></div></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js?v=20261222b" defer></script>
+  <script type="module" src="js/image-enhance.js?v=20261222b"></script>
+</body>
+</html>

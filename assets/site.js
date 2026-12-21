@@ -310,6 +310,7 @@
     'image-mask': { name: '이미지 개인정보 가리기', color: 'green' },
     'image-compress': { name: '이미지 압축 · 크기 조절', color: 'green' },
     'image-convert': { name: '이미지 포맷 변환', color: 'green' },
+    'image-enhance': { name: '이미지 선명화 · 화질 보정', color: 'green' },
     'text-clean': { name: '글자수 세기 · 정리', color: 'violet' },
     'qr-generator': { name: 'QR 코드 생성기', color: 'violet' }
   };
