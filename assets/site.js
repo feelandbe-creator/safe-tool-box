@@ -1,5 +1,5 @@
 // =========================================================================
-// WorkOnDevice — 공통 UI 스크립트 (화면 테마 3단 전환 · 모바일 메뉴 · FAQ 아코디언 · 문의 이메일 복사 · 연도 표시)
+// WorkOnDevice — 공통 UI 스크립트 (화면 테마 3단 전환 · 좌측 사이드 메뉴 드로어 · FAQ 아코디언 · 문의 이메일 복사 · 연도 표시)
 // 외부 요청 없음 · 의존성 없음
 // =========================================================================
 (function () {
@@ -89,28 +89,53 @@
     if (e.key === THEME_KEY) applyTheme(readStoredTheme() || 'system');
   });
 
-  // ---- 모바일 메뉴 토글 ----
-  var toggle = document.getElementById('nav-toggle');
-  var nav = document.getElementById('site-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
+  // ---- 좌측 사이드 메뉴 (모바일 < 960px 왼쪽 드로어) ----
+  // 데스크톱(>= 960px)에서는 사이드바가 항상 보이고, 모바일에서는 헤더의 ☰ 버튼(#nav-toggle)으로
+  // 왼쪽 드로어를 엽니다. 백드롭 탭 · ✕ 버튼 · Esc · 링크 이동 시 닫힙니다.
+  var sidebar = document.getElementById('site-sidebar');
+  var sidebarToggle = document.getElementById('nav-toggle');
+  var sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  var sidebarClose = document.getElementById('sidebar-close');
+  if (sidebar && sidebarToggle) {
+    var sidebarMq = window.matchMedia ? window.matchMedia('(max-width: 959px)') : null;
+    var sidebarOpen = function () { return document.body.classList.contains('sidebar-open'); };
+
+    var setSidebar = function (open, restoreFocus) {
+      document.body.classList.toggle('sidebar-open', open);
+      sidebar.classList.toggle('open', open);
+      sidebarToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sidebarToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      if (sidebarBackdrop) sidebarBackdrop.hidden = !open;
+      if (open) {
+        if (sidebarClose) sidebarClose.focus();
+      } else if (restoreFocus) {
+        sidebarToggle.focus();
       }
+    };
+
+    sidebarToggle.addEventListener('click', function () {
+      if (sidebarMq && !sidebarMq.matches) return;
+      setSidebar(!sidebarOpen(), false);
+    });
+    if (sidebarBackdrop) {
+      sidebarBackdrop.addEventListener('click', function () { setSidebar(false, true); });
+    }
+    if (sidebarClose) {
+      sidebarClose.addEventListener('click', function () { setSidebar(false, true); });
+    }
+    sidebar.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setSidebar(false, false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      }
+      if (e.key === 'Escape' && sidebarOpen()) setSidebar(false, true);
     });
+    var onSidebarMq = function () {
+      if (sidebarMq && !sidebarMq.matches && sidebarOpen()) setSidebar(false, false);
+    };
+    if (sidebarMq) {
+      if (sidebarMq.addEventListener) sidebarMq.addEventListener('change', onSidebarMq);
+      else if (sidebarMq.addListener) sidebarMq.addListener(onSidebarMq);
+    }
   }
 
   // ---- FAQ 아코디언: 한 번에 하나만 열리도록 ----
