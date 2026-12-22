@@ -9,7 +9,7 @@ import { PDFDocument } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, readFileAsBytes, downloadBlob, clamp, raf,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261222e';
+} from './core.js?v=20261222f';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -534,6 +534,15 @@ async function exportMasked() {
   if (!state || state.exporting) return;
   const total = state.pages.length;
   const maskTotal = state.pages.reduce((s, p) => s + p.masks.length, 0);
+
+  // 가린 영역이 하나도 없으면 실수로 원본을 이미지로 평탄화해 저장하지 않도록 한 번 더 확인합니다.
+  if (maskTotal === 0) {
+    const proceed = window.confirm('가린 영역이 없습니다. 그대로 저장할까요?');
+    if (!proceed) {
+      showToast('저장을 취소했습니다. 가릴 영역을 먼저 지정해 주세요.');
+      return;
+    }
+  }
 
   state.exporting = true;
   els.change.disabled = true;

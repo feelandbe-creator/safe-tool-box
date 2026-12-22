@@ -207,7 +207,7 @@ a { color: inherit; }
    홈 — 히어로
    ========================================================================= */
 
-/* 컴팩트 히어로 — 첫 화면(1440×900)에 도구 검색·13종 카드가 바로 보이도록 압축 */
+/* 컴팩트 히어로 — 첫 화면(1440×900)에 도구 검색·14종 카드가 바로 보이도록 압축 */
 .hero { padding: 20px 0 12px; }
 
 .hero-inner {
@@ -272,7 +272,7 @@ a { color: inherit; }
 .tools-top .section-head { margin-bottom: 0; max-width: none; display: flex; flex-direction: column; }
 .tools-top .section-head h2 { font-size: clamp(20px, 2vw, 24px); }
 .tools-top .section-eyebrow { margin-bottom: 4px; }
-.tools-top .home-tools-bar { margin-bottom: 0; flex: 1 1 420px; max-width: 560px; gap: 6px; }
+.tools-top .home-tools-bar { margin-bottom: 0; flex: 1 1 420px; max-width: 560px; gap: 6px; min-width: 0; width: 100%; }
 .section-head { max-width: 720px; margin-bottom: 24px; }
 .section-eyebrow {
   display: inline-block;
@@ -1789,7 +1789,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .tool-group-block + .tool-group-block { margin-top: 26px; }
 .tool-group-block .group-title { margin-top: 0; }
 
-.home-tools-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+.home-tools-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; min-width: 0; }
 
 .recent-tools {
   display: flex;
@@ -1844,9 +1844,10 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .recent-dot.red, .recent-dot.green, .recent-dot.teal, .recent-dot.violet { background: var(--brand); }
 .recent-go { color: var(--brand-dark); font-weight: 800; }
 
-.tool-search { display: flex; flex-direction: column; gap: 8px; }
+.tool-search { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .tool-search-box {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 10px;
   background: #fff;
@@ -1861,6 +1862,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .tool-search-box .search-ico { color: #64748b; display: grid; place-items: center; flex: none; }
 .tool-search-box input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   height: 42px;
   border: none;
@@ -2002,6 +2004,9 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   .site-header-inner { padding: 10px 16px; gap: 10px; }
   .theme-switch { order: 2; margin-left: auto; }
   .nav-toggle { display: grid; order: 3; margin-left: 0; }
+  /* 768~959px 태블릿 홈: '무엇을 도와드릴까요?' 제목과 검색바를 세로 1열로 쌓습니다. */
+  .tools-top { flex-direction: column; align-items: stretch; }
+  .tools-top .home-tools-bar { flex: 0 0 auto; width: 100%; max-width: none; min-width: 0; }
 }
 
 @media (max-width: 640px) {
@@ -2016,7 +2021,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   .hero h1 { font-size: 26px; }
   .hero-lead { font-size: 13.8px; }
   .tools-top { margin-bottom: 10px; }
-  .tools-top .home-tools-bar { max-width: none; flex-basis: 100%; }
+  .tools-top .home-tools-bar { max-width: none; }
   .tool-grid { grid-template-columns: 1fr; }
   .tool-card { padding: 11px 13px; }
   .tool-head { padding-top: 14px; }
@@ -2289,7 +2294,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-link[aria-current="page"],
 .side-link[aria-current="page"]:hover { background: #2563eb; color: #ffffff; font-weight: 800; }
 
-/* 상단 주요 메뉴: 홈 · 전체 도구 → 사이트 소개 */
+/* 상단 주요 메뉴: 홈 · 전체 도구 → 이 사이트의 장점 */
 .side-home,
 .side-about {
   min-height: 42px;

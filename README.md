@@ -8,13 +8,13 @@
 - 모든 도구: **100% 브라우저 내 처리 · 서버 전송 없음** · 폰트·라이브러리는 모두 로컬 번들(외부 CDN 없음)
 - 광고: Google AdSense(게시자 ID `ca-pub-3366259214113977`) — 모든 HTML `<head>`에 `google-adsense-account` 메타태그와 `adsbygoogle.js` 스크립트, 루트에 `ads.txt`
 - 상대 경로(`./assets/...`, `./lib/...`, `./js/...`)만 사용 → `https://<user>.github.io/<repo>/` 하위 경로에서도 그대로 동작
-- 정적 자산 캐시 버스팅: 18개 HTML의 `assets/styles.css?v=…` · `assets/site.js?v=…` · `assets/favicon.svg?v=…` · 도구 모듈 `js/*.js?v=…`와 모듈 내부 `./core.js?v=…`에 버전 쿼리(`20261222e`)를 붙입니다. CSS·JS를 고칠 때는 18개 HTML과 `js/*.js`의 `?v=` 값을 함께 올리세요.
-- **PWA (모바일 앱처럼 설치 · 오프라인 실행)**: 루트 `manifest.webmanifest`(`name`/`short_name` WorkOnDevice · `start_url: "/"` · `display: standalone` · `background_color #0f172a` · `theme_color #2563eb` · `assets/favicon.svg` + `assets/icon-192.png` · `assets/icon-512.png`(maskable 포함)) · `assets/apple-touch-icon.png`(180×180) · 루트 `sw.js`(버전 `20261222e`, HTML 18종·CSS·JS·로컬 `lib/`(pdf-lib·PDF.js·cmaps·standard_fonts·wasm·iccs)·아이콘 243개 파일 설치 시 미리 캐시 · HTML은 network-first, 정적 자산은 cache-first+SWR · **교차 출처 애드센스 요청은 캐시하지 않음**) · 18개 HTML `<head>`에 `manifest`·`apple-mobile-web-app-capable`·`apple-touch-icon` · `assets/site.js`에서 Service Worker 등록(실패 시 조용히 무시) 및 홈 `#install-card` 설치 안내(`beforeinstallprompt` 원클릭 버튼 / iOS Safari 공유→홈 화면에 추가 1줄 팁 · `wod:install-dismissed` 기억)
+- 정적 자산 캐시 버스팅: 18개 HTML의 `assets/styles.css?v=…` · `assets/site.js?v=…` · `assets/favicon.svg?v=…` · 도구 모듈 `js/*.js?v=…`와 모듈 내부 `./core.js?v=…`에 버전 쿼리(`20261222f`)를 붙입니다. CSS·JS를 고칠 때는 18개 HTML과 `js/*.js`의 `?v=` 값을 함께 올리세요.
+- **PWA (모바일 앱처럼 설치 · 오프라인 실행)**: 루트 `manifest.webmanifest`(`name`/`short_name` WorkOnDevice · `start_url: "/"` · `display: standalone` · `background_color #0f172a` · `theme_color #2563eb` · `assets/favicon.svg` + `assets/icon-192.png` · `assets/icon-512.png`(maskable 포함)) · `assets/apple-touch-icon.png`(180×180) · 루트 `sw.js`(버전 `20261222f`, HTML 18종·CSS·JS·로컬 `lib/`(pdf-lib·PDF.js·cmaps·standard_fonts·wasm·iccs)·아이콘·오프라인 HWPX 샘플(`samples/sample.hwpx`)까지 246개 파일 설치 시 미리 캐시 · HTML은 network-first, 정적 자산은 cache-first+SWR · **교차 출처 애드센스 요청은 캐시하지 않음**) · 18개 HTML `<head>`에 `manifest`·`apple-mobile-web-app-capable`·`apple-touch-icon` · `assets/site.js`에서 Service Worker 등록(실패 시 조용히 무시) 및 홈 `#install-card` 설치 안내(`beforeinstallprompt` 원클릭 버튼 / iOS Safari 공유→홈 화면에 추가 1줄 팁 · `wod:install-dismissed` 기억)
 - 크롬 확장프로그램 연결: 홈 `#extensions` 섹션에 **로컬 PDF 안심 편집기**·**FocusNote** 설치 카드 2종, PDF 도구 5종 페이지(`pdf-merge` · `pdf-mask` · `pdf-watermark` · `pdf-split` · `pdf-edit`) FAQ 아래·연관 도구 위에 **로컬 PDF 안심 편집기** 설치 배너(`#sec-ext`)가 있습니다. 스토어 링크는 새 창(`target="_blank" rel="noopener noreferrer"`).
   - 로컬 PDF 안심 편집기: `https://chromewebstore.google.com/detail/kaikoiladanepcandklcjhcnljcekdnf`
   - FocusNote (포커스 노트): `https://chromewebstore.google.com/detail/flehcglpifemjioldhfknmldadenkigb`
 
-- **좌측 사이드 메뉴(18개 페이지 공통)**: 데스크톱(`>= 960px`)에서는 헤더 아래 고정 폭 `256px` 좌측 사이드바(`#site-sidebar`)가 항상 보여 스크롤 없이 `홈 · 전체 도구` 바로 아래 `이 사이트의 장점`(아이콘 없는 텍스트 메뉴), 4개 분류(`PDF 도구`·`이미지`·`문서·텍스트`·`보안·기타`, 분류 머리글은 하위 도구 링크 `13.5px`·굵기 `600`보다 큰 `15px`·굵기 `800` 글씨에 분류별 둥근 배경 바 — 라이트 `#ffe4e6`/`#bbf7d0`/`#ccfbf1`/`#ddd6fe`, 다크 `#3b1b26`/`#143228`/`#0e3840`/`#3b2566` — 로 구분하고 색 점은 쓰지 않음) 도구 14종, 하단 `크롬 확장프로그램`·`문의`·`개인정보처리방침`으로 바로 이동합니다(`이 사이트의 장점`은 하단에 중복하지 않음). 현재 페이지 링크에 `aria-current="page"` 활성 강조(배경·글자색·굵기). 모바일(`< 960px`)에서는 본문 전체 폭을 유지하도록 왼쪽 드로어로 전환되며 헤더의 `☰` 버튼(`#nav-toggle`)으로 열고 백드롭 클릭·`✕`·`Esc`·링크 이동으로 닫힙니다(포커스 복귀·본문 스크롤 잠금). 라이트/다크 테마 대비 WCAG 4.5 이상, 본문 분기점은 사이드바 폭만큼 보정(`1336px`·`1236px`·`1076px`).
+- **좌측 사이드 메뉴(18개 페이지 공통)**: 데스크톱(`>= 960px`)에서는 헤더 아래 고정 폭 `256px` 좌측 사이드바(`#site-sidebar`)가 항상 보여 스크롤 없이 `홈 · 전체 도구` 바로 아래 `이 사이트의 장점`(아이콘 없는 텍스트 메뉴), 3개 분류(`PDF 도구` — PDF 병합·개인정보 영구 마스킹·제출용 한글 워터마크·페이지 분할 · 추출 / `문서 변환 · 편집` — PDF 페이지 편집·HWPX → Markdown 변환기·엑셀 한글 깨짐 CSV 복구·텍스트 · JSON 비교·정리 / `이미지 · 텍스트 도구` — 이미지 개인정보 가리기·용량 줄이기 · 크기 조절·포맷 변환기·선명화 · 화질 보정·글자수 세기 · 텍스트 정리·QR 코드 생성기; 홈 카드 분류·홈 가이드 태그·각 페이지 브레드크럼·관련 도구 분류와 글자까지 동일, 분류 머리글은 하위 도구 링크 `13.5px`·굵기 `600`보다 큰 `15px`·굵기 `800` 글씨에 통일된 무채색 둥근 배경 바 — 라이트 `#f1f5f9`, 다크 `#1e293b` — 로 구분하고 색 점은 쓰지 않음) 도구 14종, 하단 `크롬 확장프로그램`·`문의`·`개인정보처리방침`으로 바로 이동합니다(`이 사이트의 장점`은 하단에 중복하지 않음). 현재 페이지 링크에 `aria-current="page"` 활성 강조(배경·글자색·굵기). 모바일(`< 960px`)에서는 본문 전체 폭을 유지하도록 왼쪽 드로어로 전환되며 헤더의 `☰` 버튼(`#nav-toggle`)으로 열고 백드롭 클릭·`✕`·`Esc`·링크 이동으로 닫힙니다(포커스 복귀·본문 스크롤 잠금). 라이트/다크 테마 대비 WCAG 4.5 이상, 본문 분기점은 사이드바 폭만큼 보정(`1336px`·`1236px`·`1076px`).
 - **상단 고정 헤더 슬로건(18개 페이지 공통)**: `.site-header`의 `WorkOnDevice` 로고 바로 우측(테마 스위치 왼쪽)에 `설치·가입·업로드 없이, 내 기기 안에서 바로`를 `13px`·중간 회색(`#64748b`, 다크 `#94a3b8`)·세로 구분선(1px)으로 은은하게 배치한 `<span class="header-slogan">`(링크 아님·헤더 링크는 홈 로고 1개 유지·헤더 높이 67px 유지). `760px` 이하에서는 `display: none`으로 숨겨 모바일에서 로고·`시스템|라이트|다크` 스위치·`☰` 버튼이 겹치지 않습니다.
 - **초슬림 2줄 푸터·바닥 밀착(18개 페이지 공통)**: 기존 4열 사이트맵(푸터 높이 226px)을 제거하고 1440px 기준 높이 **77px의 2줄 푸터**로 축소했습니다. **1줄** `.f-top`은 좌측 `WorkOnDevice` 로고/타이틀 + 한 줄 소개(`파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음`) / 우측 필수 링크 5개(`도구별 사용법 · FAQ` → `index.html#guide` · `이 사이트의 장점` → `about.html` · `크롬 확장프로그램` → `index.html#extensions` · `문의` → `contact.html` · `개인정보처리방침` → `privacy.html`) 가로 나열. **2줄** `.site-footer-bottom`은 `© 2026 WorkOnDevice · 운영자 박정준 · 문의 j2doc@naver.com` 하나만 두고 우측 끝에 정렬합니다(12-22: 우측 문구 삭제, 1줄 로고·링크와 위아래 겹침 없음). 720px 이하에서는 로고+소개 → 링크(2줄) → 저작권 바 순으로 3줄 형태로 자연히 접힙니다(가로 넘침 0).
 - **푸터 최하단 밀착(아래 빈 공간 0px)**: `body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }` + `.site-header { flex: none; }` + `main { flex: 1 0 auto; }` + `.site-footer { flex: none; margin-top: 24px; }` 구조로, 도구 실행 화면처럼 내용이 짧은 페이지에서도 검은 푸터 하단이 항상 뷰포트 바닥 이상(`footer.bottom >= window.innerHeight`)에 위치합니다(1440×1100 기준 `gapBelowFooter = 0px`, 본문을 완전히 비운 짧은 페이지 시뮬레이션에서도 0px).
@@ -26,20 +26,20 @@
 
 | 분류 | 페이지 | 내용 |
 |---|---|---|
-| PDF | `pdf-merge.html` | PDF · JPG · PNG · WebP 병합 (순서 변경) |
-| PDF | `pdf-mask.html` | PDF 개인정보 영구 마스킹 (검은 박스/모자이크 → 고해상도 이미지 평탄화, 텍스트 레이어 제거) |
-| PDF | `pdf-watermark.html` | PDF 제출용 한글 대각선 워터마크 (대각선 1줄 / 2×3 반복, 투명도 조절) |
-| PDF | `pdf-split.html` | PDF 페이지 분할 · 추출 (페이지 범위 입력·썸네일 선택 → 한 파일 추출 / 범위마다 / 한 장씩 분할) |
-| 문서 편집 | `pdf-edit.html` | PDF 페이지 순서 변경 · 90° 회전 · 삭제 |
-| 문서 변환 | `hwpx-markdown.html` | HWPX(한글) → Markdown 변환 (제목·굵은 글씨·표·목록·각주 유지, 복사 · .md 다운로드) |
-| 문서 변환 | `csv-fix.html` | 엑셀 한글 깨짐 CSV 복구 (인코딩 자동 감지 → UTF-8 BOM CSV) |
-| 문서 편집 | `text-diff.html` | 텍스트 · JSON 줄 단위 비교(Diff) & 정리 (추가/삭제 하이라이트, JSON 검증·키 정렬) |
-| 이미지 | `image-mask.html` | 신분증·계약서·사진 개인정보 가리기 (검은 박스·모자이크·블러, EXIF 자동 제거) |
-| 이미지 | `image-compress.html` | 이미지 용량 줄이기 · 크기 조절 (JPG·PNG·WebP, EXIF 제거 옵션) |
-| 이미지 | `image-convert.html` | 이미지 포맷 변환기 (WebP ↔ PNG ↔ JPG, 품질·배경색, 일괄 변환·다운로드) |
-| 이미지 | `image-enhance.html` | 이미지 선명화 · 화질 보정 (문서·스캔 보정·사진 선명화·2배 확대 보정·직접 조절, 전후 비교, EXIF 자동 제거, 온디바이스 방식 한계 명시) |
-| 텍스트 | `text-clean.html` | 글자수 세기 · 공백·줄바꿈·특수문자 정리 |
-| 생성 | `qr-generator.html` | QR 코드 생성기 (URL · 텍스트 · Wi-Fi, 크기·여백·색상, PNG · SVG 다운로드, 순수 JS 인코더) |
+| PDF 도구 | `pdf-merge.html` | PDF · JPG · PNG · WebP 병합 (순서 변경) |
+| PDF 도구 | `pdf-mask.html` | PDF 개인정보 영구 마스킹 (검은 박스/모자이크 → 고해상도 이미지 평탄화, 텍스트 레이어 제거) |
+| PDF 도구 | `pdf-watermark.html` | PDF 제출용 한글 대각선 워터마크 (대각선 1줄 / 2×3 반복, 투명도 조절) |
+| PDF 도구 | `pdf-split.html` | PDF 페이지 분할 · 추출 (페이지 범위 입력·썸네일 선택 → 한 파일 추출 / 범위마다 / 한 장씩 분할) |
+| 문서 변환 · 편집 | `pdf-edit.html` | PDF 페이지 순서 변경 · 90° 회전 · 삭제 |
+| 문서 변환 · 편집 | `hwpx-markdown.html` | HWPX(한글) → Markdown 변환 (제목·굵은 글씨·표·목록·각주 유지, 복사 · .md 다운로드) |
+| 문서 변환 · 편집 | `csv-fix.html` | 엑셀 한글 깨짐 CSV 복구 (인코딩 자동 감지 → UTF-8 BOM CSV) |
+| 문서 변환 · 편집 | `text-diff.html` | 텍스트 · JSON 줄 단위 비교(Diff) & 정리 (추가/삭제 하이라이트, JSON 검증·키 정렬) |
+| 이미지 · 텍스트 도구 | `image-mask.html` | 신분증·계약서·사진 개인정보 가리기 (검은 박스·모자이크·블러, EXIF 자동 제거) |
+| 이미지 · 텍스트 도구 | `image-compress.html` | 이미지 용량 줄이기 · 크기 조절 (JPG·PNG·WebP, EXIF 제거 옵션) |
+| 이미지 · 텍스트 도구 | `image-convert.html` | 이미지 포맷 변환기 (WebP ↔ PNG ↔ JPG, 품질·배경색, 일괄 변환·다운로드) |
+| 이미지 · 텍스트 도구 | `image-enhance.html` | 이미지 선명화 · 화질 보정 (문서·스캔 보정·사진 선명화·2배 확대 보정·직접 조절, 전후 비교, EXIF 자동 제거, 온디바이스 방식 한계 명시) |
+| 이미지 · 텍스트 도구 | `text-clean.html` | 글자수 세기 · 공백·줄바꿈·특수문자 정리 |
+| 이미지 · 텍스트 도구 | `qr-generator.html` | QR 코드 생성기 (URL · 텍스트 · Wi-Fi, 크기·여백·색상, PNG · SVG 다운로드, 순수 JS 인코더) |
 
 그 외 페이지: `index.html`(랜딩·도구 카드·도구 빠른 검색·최근 사용한 도구·도구별 사용법/FAQ 요약), `about.html`(소개·보안 원리), `contact.html`(문의),
 `privacy.html`(개인정보처리방침), `robots.txt`, `sitemap.xml`, `ads.txt`(Google AdSense), `CNAME`(`workondevice.com`).
@@ -66,6 +66,7 @@ safe-tool-box/
 ├─ preview-sidebar-desktop.png · preview-sidebar-desktop-dark.png · preview-sidebar-about.png · preview-sidebar-mobile-open.png (좌측 사이드 메뉴 스크린샷)
 ├─ preview-about-desktop.png · preview-footer-desktop.png · preview-slim-footer-desktop.png · preview-slim-footer-tool.png (about 문구·초슬림 2줄 푸터 스크린샷)
 ├─ preview-tool-tabs-desktop.png · preview-tool-tabs-guide.png · preview-tool-tabs-dark.png · preview-tool-tabs-mobile.png (도구 상단 탭 스크린샷)
+├─ preview-mobile-search-fixed.png (390px 홈 검색 '마스킹' 입력 상태 — 검색바 넘침 수정 후)
 └─ README.md
 ```
 
@@ -110,17 +111,18 @@ python3 projects/safe-tool-box/test/verify.py
 - 14개 도구 실제 동작(PDF · 이미지 · CSV · 텍스트 · HWPX 변환 · QR 생성/디코딩) 및 결과물 검사
 - 홈 도구 빠른 검색(키워드 필터링·빈 결과·인기 검색어 칩·Esc) · 최근 사용한 도구(localStorage · 최대 4개 · 기록 지우기) · 14종 FAQ 3개 이상 · 관련 도구 링크 · 18개 페이지 390px 반응형
 - 화면 테마(3단 슬라이드 세그먼트): 18개 페이지 헤더 오른쪽 끝에 이모지 없는 `시스템 | 라이트 | 다크` 알약 트랙 + 컬러 슬라이더(`.theme-switch-thumb`, `transition: transform`) · `role="radiogroup"`/`role="radio"`/`aria-checked` · 키보드 좌우 화살표·Home/End · `localStorage['wod:theme']`(`system`/`light`/`dark`, 기본 `system`) 유지 · `시스템`은 OS `prefers-color-scheme` 실시간 추적, 라이트/다크는 고정 · 18개 페이지 `:root[data-theme="dark"]` 토큰(배경 `#0f172a` · 카드 `#1e293b`) · 선택/비선택 글자 대비(WCAG 4.5 이상) · 본문·카드·FAQ·입력창·드롭존 대비 검사 · 390px 모바일 한 줄 헤더(스위치·메뉴 버튼 겹침 없음)·가로 스크롤 0 · 콘솔 에러 0
-- 좌측 사이드 메뉴: 18개 페이지 데스크톱(1440px) 고정 좌측 표시·폭 240~260px·헤더 아래~화면 끝·본문 겹침 없음·상단 주요 메뉴 `홈 · 전체 도구` 바로 아래 `이 사이트의 장점`(아이콘 없음·`PDF 도구` 분류보다 위·기하 위치 검증·하단 `.side-foot` 중복 없음) + 도구 14종(4개 분류) + 하단 안내 3개(`크롬 확장프로그램`·`문의`·`개인정보처리방침`)·대분류 머리글 4개(하위 링크보다 큰 15px·굵기 800 · 색 점 0 · `::before` 없음 · 분류별 둥근 배경 바 4색 서로 다름·활성 파랑과 구분 · 1440×900 스크롤 없이 수납) · 현재 페이지 링크 1개 활성(`aria-current`)·`about.html`에서 `이 사이트의 장점` 활성 강조·라이트/다크 대비(WCAG 4.5 이상) · 링크 클릭 이동 · 경계 960/959px · 390px 드로어 `☰` 열기·`✕`/`Esc`/백드롭/링크 이동 닫기·포커스 복귀·스크롤 잠금·본문 전체 폭·가로 스크롤 0
+- 좌측 사이드 메뉴: 18개 페이지 데스크톱(1440px) 고정 좌측 표시·폭 240~260px·헤더 아래~화면 끝·본문 겹침 없음·상단 주요 메뉴 `홈 · 전체 도구` 바로 아래 `이 사이트의 장점`(아이콘 없음·`PDF 도구` 분류보다 위·기하 위치 검증·하단 `.side-foot` 중복 없음) + 도구 14종(3개 분류 = 홈 카드 분류·홈 가이드·브레드크럼과 동일) + 하단 안내 3개(`크롬 확장프로그램`·`문의`·`개인정보처리방침`)·대분류 머리글 3개(`PDF 도구`·`문서 변환 · 편집`·`이미지 · 텍스트 도구` · 하위 링크보다 큰 15px·굵기 800 · 색 점 0 · `::before` 없음 · 통일된 무채색 둥근 배경 바·활성 파랑과 구분 · 1440×900 스크롤 없이 수납) · 현재 페이지 링크 1개 활성(`aria-current`)·`about.html`에서 `이 사이트의 장점` 활성 강조·라이트/다크 대비(WCAG 4.5 이상) · 링크 클릭 이동 · 경계 960/959px · 390px 드로어 `☰` 열기·`✕`/`Esc`/백드롭/링크 이동 닫기·포커스 복귀·스크롤 잠금·본문 전체 폭·가로 스크롤 0
 - 도구 상단 탭: 14개 도구 페이지 `role="tablist"` 탭 4개(`도구 실행`·`사용 방법`·`FAQ`·`관련 도구`) · 초기에는 `도구 실행`만 활성/표시(가이드·FAQ·관련 패널 `hidden`, 내용은 DOM 유지) · 초기 문서 높이 1400px 이하(전체 펼침 대비 800px+ 감소) · 탭 클릭 전환·`aria-selected`/`tabindex`/`#tab=…` 해시 · 키보드 ← → Home End 순환 · `#tab=faq` 해시 진입·`#sec-ext` 기존 앵커 자동 탭 열기·`hashchange`·일반 앵커(`#main`) 호환 · 14개 페이지 다크 모드 탭 대비(4.5+) · 390px 4개 탭 한 줄 수납·손가락 탭 전환·가로 스크롤 0 · 콘솔 에러 0
 - 도구 드롭존 통일: 14개 도구 페이지 중 드롭존이 있는 10종(`pdf-*` 5종·`image-*` 4종·`csv-fix`·`hwpx-markdown`)의 `.dropzone` 1440px 위치·크기(1032×245px)·패딩(32px 24px 28px)·`min-height: 245px`·icon 62×62·버튼 높이 40px 동일(PDF 5종은 리드 문단·탭 바·푸터 y=672px까지 동일), `.dropzone.compact` 규칙 제거 · PDF 5종 파일 로드 후 작업 영역 열림·드롭존 숨김(높이 0)·푸터가 작업 영역 아래에 겹침 없이 배치 · 콘솔 에러 0
 - 초슬림 2줄 푸터·헤더 슬로건·바닥 밀착(12-22): 18개 페이지 모두 `.f-top` 1줄(WorkOnDevice+한 줄 소개+필수 링크 5개·우측 정렬) + `.site-footer-bottom` 2줄(저작권 바) · 기존 `.f-grid` 4열 사이트맵 0 · 1440px에서 1줄 나란히(링크 1행)·높이 75~85px(실측 77px)·패딩 12/9px·저작권 바 ≤30px · 390px에서 소개 2줄·링크 2줄 접힘·높이 ≤170px·가로 넘침 0 · 18개 페이지 1440×1100·390×844에서 페이지 끝까지 스크롤 시 `footer.bottom ≥ innerHeight`·아래 빈 공간 0px · 본문을 비운 짧은 페이지 시뮬레이션에서도 `footer.bottom == innerHeight`(body flex column·main flex-grow 1) · 헤더 슬로건 18개 페이지 로고 우측~테마 스위치 왼쪽 13px `#64748b`·세로 구분선·링크 아님·헤더 67px 유지, 다크 `#94a3b8` 대비 4.5+, 760px 이하 `display: none`, 761px 이상 겹침·넘침 0 · `about.html` h1 `오로지 당신의 디바이스 안에서만 작업합니다.`·브레드크럼·목차·`<title>` `이 사이트의 장점` · 스크린샷 `preview-about-desktop.png`·`preview-footer-desktop.png`·`preview-slim-footer-desktop.png`·`preview-slim-footer-tool.png`
-- 문구 통일·푸터 저작권 우측 정렬(12-22): 18개 HTML·`js/*.js`·`manifest.webmanifest`에서 0건 표기를 `서버 전송 없음`으로 일괄 변경(잔여 0건) · `.site-footer-bottom` 우측 문구 삭제하고 저작권 1개만 우측 끝 정렬(링크 우측과 같은 선, 1줄 로고·링크와 위아래 겹침 0) · 390px에서도 한 줄 우측 정렬 · 캐시 버스팅 `20261222e` · `preview-slim-footer-desktop.png`·`preview-slim-footer-tool.png` 갱신
-- 캐시 버스팅: 18개 페이지 `styles.css`·`site.js`·파비콘·도구 모듈·`core.js` 임포트의 `?v=20261222e` · 인라인 테마 초기화 스크립트(`data-theme`·`data-theme-choice`)·`#theme-switch` 포함 재확인
-- PWA: `manifest.webmanifest`(name·short_name·start_url·display·색상·아이콘) HTTP 200 · 아이콘 192/512/180 PNG 크기 · 18개 HTML `<head>`의 manifest·apple-mobile-web-app-capable·apple-touch-icon · `sw.js` VERSION/미리 캐시 243종/누락 0/외부 URL 0 · Service Worker 등록·제어(controller)·캐시 `workondevice-static-20261222e`·외부(애드센스) 캐시 0 · 설치 안내 카드(beforeinstallprompt 원클릭 버튼·닫기 저장·iOS Safari 공유 팁) · **오프라인 모드에서 14종 도구 페이지 열림 + 14종 기능 실행**(PDF 병합 다운로드·마스킹/워터마크/분할/편집 렌더·HWPX·이미지·CSV·텍스트·Diff·QR)
+- 문구 통일·푸터 저작권 우측 정렬(12-22): 18개 HTML·`js/*.js`·`manifest.webmanifest`에서 0건 표기를 `서버 전송 없음`으로 일괄 변경(잔여 0건) · `.site-footer-bottom` 우측 문구 삭제하고 저작권 1개만 우측 끝 정렬(링크 우측과 같은 선, 1줄 로고·링크와 위아래 겹침 0) · 390px에서도 한 줄 우측 정렬 · 캐시 버스팅 갱신(현재 `20261222f`) · `preview-slim-footer-desktop.png`·`preview-slim-footer-tool.png` 갱신
+- 캐시 버스팅: 18개 페이지 `styles.css`·`site.js`·파비콘·도구 모듈·`core.js` 임포트의 `?v=20261222f` · 인라인 테마 초기화 스크립트(`data-theme`·`data-theme-choice`)·`#theme-switch` 포함 재확인
+- PWA: `manifest.webmanifest`(name·short_name·start_url·display·색상·아이콘) HTTP 200 · 아이콘 192/512/180 PNG 크기 · 18개 HTML `<head>`의 manifest·apple-mobile-web-app-capable·apple-touch-icon · `sw.js` VERSION/미리 캐시 246종(`samples/sample.hwpx` 포함)/누락 0/외부 URL 0 · Service Worker 등록·제어(controller)·캐시 `workondevice-static-20261222f`·외부(애드센스) 캐시 0 · 설치 안내 카드(beforeinstallprompt 원클릭 버튼·닫기 저장·iOS Safari 공유 팁) · **오프라인 모드에서 14종 도구 페이지 열림 + 14종 기능 실행**(PDF 병합 다운로드·마스킹/워터마크/분할/편집 렌더·HWPX·이미지·CSV·텍스트·Diff·QR)
 - 모바일 390px 손가락 터치 드래그(CDP `dispatchTouchEvent`, pointerType=touch): PDF 마스킹·이미지 가리기 영역 그리기(위치 오차 ≤ 6px·스크롤 0), PDF 병합·PDF 편집 손잡이 드래그 순서 변경(스크롤 0) · `touch-action: none`
 - 크롬 확장프로그램: 홈 `#extensions` 카드 2종(제목·설명·스토어 URL 2개·새 창 링크), PDF 도구 5종 페이지 배너(`#sec-ext`, 문구·스토어 URL·FAQ 아래·연관 도구 위 위치, 비PDF 도구에는 미배치), 라이트/다크 카드·배너 대비(WCAG), 390px 카드 1열·배너 버튼 전체 폭·가로 스크롤 0
-- 이미지 선명화 · 화질 보정: 프리셋 4종(문서·스캔 보정·사진 선명화·2배 확대 보정·직접 조절) 실제 픽셀 처리(레벨 보정으로 배경 밝아짐·대비/선명도 상승·2배 확대 800×600) · 슬라이더 실시간 재계산 · 전후 비교 보기(나란히·원본·보정 후) · PNG/JPG/WebP 저장·파일명 `_보정` · 결과 카드 · 한계 안내 문구(도구 실행·사용 방법·FAQ) 표시 · 다크 모드 · 390px 모바일 레이아웃 · `preview-image-enhance-desktop.png` · `preview-image-enhance-mobile.png` 저장
-- `preview-home.png`, `preview-workondevice-home.png`, `preview-home-tools.png`, `preview-home-search.png`, `preview-home-extensions.png`, `preview-tool-pdf-merge.png`, `preview-tools.png`, `preview-home-dark.png`, `preview-home-extensions-dark.png`, `preview-tool-dark.png`, `preview-mobile-pwa-install.png`, `preview-mobile-pwa-install-ios.png`, `preview-mobile-touch-pdf-mask.png`, `preview-footer-desktop.png`, `preview-slim-footer-desktop.png`, `preview-slim-footer-tool.png`, `preview-about-desktop.png`, `preview-sidebar-desktop.png`, `preview-sidebar-desktop-dark.png`, `preview-sidebar-about.png`, `preview-sidebar-mobile-open.png`, `preview-tool-tabs-desktop.png`, `preview-tool-tabs-guide.png`, `preview-tool-tabs-dark.png`, `preview-tool-tabs-mobile.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
+- 이미지 선명화 · 화질 보정: 프리셋 4종(문서·스캔 보정·사진 선명화·2배 확대 보정·직접 조절) 실제 픽셀 처리(레벨 보정으로 배경 밝아짐·대비/선명도 상승·2배 확대 800×600) · 슬라이더 실시간 재계산 · 전후 비교 보기(나란히·원본·보정 후) · PNG/JPG/WebP 저장·파일명 `_보정` · 결과 카드 · 한계 안내 문구를 도구 실행 패널 1회 + FAQ 1회로 정리(알아두면 좋은 점 중복 제거 · JSON-LD FAQ 문장 화면과 100% 일치) · 다크 모드 · 390px 모바일 레이아웃 · `preview-image-enhance-desktop.png` · `preview-image-enhance-mobile.png` 저장
+- `preview-home.png`, `preview-workondevice-home.png`, `preview-home-tools.png`, `preview-home-search.png`, `preview-home-extensions.png`, `preview-tool-pdf-merge.png`, `preview-tools.png`, `preview-home-dark.png`, `preview-home-extensions-dark.png`, `preview-tool-dark.png`, `preview-mobile-pwa-install.png`, `preview-mobile-pwa-install-ios.png`, `preview-mobile-touch-pdf-mask.png`, `preview-footer-desktop.png`, `preview-slim-footer-desktop.png`, `preview-slim-footer-tool.png`, `preview-about-desktop.png`, `preview-sidebar-desktop.png`, `preview-sidebar-desktop-dark.png`, `preview-sidebar-about.png`, `preview-sidebar-mobile-open.png`, `preview-tool-tabs-desktop.png`, `preview-tool-tabs-guide.png`, `preview-tool-tabs-dark.png`, `preview-tool-tabs-mobile.png`, `preview-mobile-search-fixed.png` 스크린샷 갱신, `test/output/verify_report.json` 리포트 저장
+- 종합 점검 반영(12-22f): 모바일 360·375·390px 홈 검색바 — 검색어 미입력·입력 후 `✕` 노출 상태 모두 `scrollWidth <= clientWidth`(넘침 0) · 768~959px 태블릿 홈 제목·검색바 세로 1열(`flex-direction: column`) · 18개 HTML `<link rel="canonical">`(`https://workondevice.com/…`) · `sitemap.xml` `<lastmod>2026-12-22</lastmod>` 18건 · 비PDF 9개 페이지에서 `lib/pdf.min.js` 미로드(동적 import) + PDF 도구는 오프라인에서도 정상 동작 · `sw.js` 미리 캐시에 `samples/sample.hwpx` 추가 → 오프라인 HWPX 샘플 변환 성공 · PDF 마스킹 가림 0곳 저장 시 `confirm('가린 영역이 없습니다. 그대로 저장할까요?')` 확인(취소 시 저장 안 함) · 구 브랜드 표기 0건 · 사이드바·홈 카드·홈 가이드·브레드크럼 분류·도구명 100% 일치 · `privacy.html` 시행일 2026-12-22 · Cloudflare Web Analytics 고지 · AdSense 설정/개인정보처리방침 링크 클릭 가능 · image-enhance 한계 안내 2회(실행 패널·FAQ) + JSON-LD FAQ 화면과 일치
 - 서버는 `finally`에서 종료되며 포트가 닫혔는지 확인합니다.
 
 샘플 파일은 `test/make_fixtures.py`로 다시 만들 수 있습니다.
@@ -134,10 +136,11 @@ python3 projects/safe-tool-box/test/verify.py
 - 텍스트·JSON 비교: 자체 LCS 줄 단위 Diff · JSON.parse 검증·키 정렬 (순수 JS)
 - HWPX: `hwpx-converter.js`(외부 라이브러리 0개, 브라우저 내장 `DecompressionStream`으로 ZIP 해제)
 - 결과 저장: Blob URL 다운로드 (사용자의 다운로드 폴더로만 저장)
-- 도구의 외부 통신: 없음(파일 처리 중 서버 요청 0). 폰트도 시스템 폰트만 사용합니다. 페이지에는 광고 표시를 위한 Google AdSense 스크립트만 외부에서 불러옵니다.
+- 도구의 외부 통신: 없음(파일 처리 중 서버 요청 0). 폰트도 시스템 폰트만 사용합니다. 페이지에는 광고 표시를 위한 Google AdSense 스크립트와 쿠키를 쓰지 않는 Cloudflare Web Analytics 방문 통계 스크립트만 외부에서 불러옵니다.
 
 ## 오픈소스 라이선스
 
 - **pdf-lib** — MIT (`lib/licenses/pdf-lib-LICENSE.md`)
 - **PDF.js (pdfjs-dist)** — Apache-2.0 (`lib/licenses/pdfjs-dist-LICENSE.txt`)
+- 하위 내장 컴포넌트: tslib(Apache-2.0, pdf-lib 내 포함) · Adobe CMap(`lib/cmaps/LICENSE`) · Foxit/Liberation 표준 폰트(`lib/standard_fonts/LICENSE_*`) · WASM 디코더(`lib/wasm/LICENSE_*`) · ICC 프로파일(`lib/iccs/LICENSE`, CC0 1.0)
 - **HWPX → Markdown 변환 로직** — `feelandbe-creator/hwpx-markdown-converter` 원본 로직을 그대로 사용

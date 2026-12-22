@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>이 사이트의 장점 — 보안 원리와 오픈소스 | WorkOnDevice</title>
   <meta name="description" content="WorkOnDevice는 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. ‘서버 전송 없음’의 원리, 직접 확인하는 방법, 오픈소스 라이브러리를 소개합니다.">
+  <link rel="canonical" href="https://workondevice.com/about.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261222e">
+  <link rel="manifest" href="manifest.webmanifest?v=20261222f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222e">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이 사이트의 장점 — 보안 원리와 오픈소스 | WorkOnDevice">
   <meta property="og:description" content="WorkOnDevice는 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. ‘서버 전송 없음’의 원리, 직접 확인하는 방법, 오픈소스 라이브러리를 소개합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222e">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222f">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261222e">
+  <link rel="stylesheet" href="assets/styles.css?v=20261222f">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,27 +74,24 @@
       <div class="side-group">
         <div class="side-group-title">PDF 도구</div>
         <a class="side-link" href="pdf-merge.html">PDF 병합</a>
-        <a class="side-link" href="pdf-mask.html">PDF 개인정보 마스킹</a>
-        <a class="side-link" href="pdf-watermark.html">PDF 한글 워터마크</a>
-        <a class="side-link" href="pdf-split.html">PDF 페이지 분할·추출</a>
+        <a class="side-link" href="pdf-mask.html">PDF 개인정보 영구 마스킹</a>
+        <a class="side-link" href="pdf-watermark.html">PDF 제출용 한글 워터마크</a>
+        <a class="side-link" href="pdf-split.html">PDF 페이지 분할 · 추출</a>
+      </div>
+      <div class="side-group">
+        <div class="side-group-title">문서 변환 · 편집</div>
         <a class="side-link" href="pdf-edit.html">PDF 페이지 편집</a>
-      </div>
-      <div class="side-group">
-        <div class="side-group-title">이미지</div>
-        <a class="side-link" href="image-mask.html">이미지 개인정보 가리기</a>
-        <a class="side-link" href="image-compress.html">이미지 용량 줄이기·크기 조절</a>
-        <a class="side-link" href="image-convert.html">이미지 포맷 변환</a>
-        <a class="side-link" href="image-enhance.html">이미지 선명화 · 화질 보정</a>
-      </div>
-      <div class="side-group">
-        <div class="side-group-title">문서·텍스트</div>
-        <a class="side-link" href="hwpx-markdown.html">HWPX → Markdown 변환</a>
+        <a class="side-link" href="hwpx-markdown.html">HWPX → Markdown 변환기</a>
         <a class="side-link" href="csv-fix.html">엑셀 한글 깨짐 CSV 복구</a>
-        <a class="side-link" href="text-diff.html">텍스트·JSON 비교·정리</a>
-        <a class="side-link" href="text-clean.html">글자수 세기·텍스트 정리</a>
+        <a class="side-link" href="text-diff.html">텍스트 · JSON 비교·정리</a>
       </div>
       <div class="side-group">
-        <div class="side-group-title">보안·기타</div>
+        <div class="side-group-title">이미지 · 텍스트 도구</div>
+        <a class="side-link" href="image-mask.html">이미지 개인정보 가리기</a>
+        <a class="side-link" href="image-compress.html">이미지 용량 줄이기 · 크기 조절</a>
+        <a class="side-link" href="image-convert.html">이미지 포맷 변환기</a>
+        <a class="side-link" href="image-enhance.html">이미지 선명화 · 화질 보정</a>
+        <a class="side-link" href="text-clean.html">글자수 세기 · 텍스트 정리</a>
         <a class="side-link" href="qr-generator.html">QR 코드 생성기</a>
       </div>
     </nav>
@@ -136,7 +134,7 @@
               <p>WorkOnDevice는 그 파일들이 <b>내 컴퓨터를 떠나지 않게</b> 만들었습니다. PDF 병합·페이지 분할·개인정보 영구 마스킹·한글 워터마크·페이지 편집, <b>HWPX → Markdown 변환</b>, 이미지 개인정보 가리기·용량 줄이기·포맷 변환(WebP·PNG·JPG)·선명화 화질 보정, QR 코드 생성, 텍스트·JSON 비교·정리, 엑셀 CSV 한글 깨짐 복구, 글자수 세기·텍스트 정리까지 <b>14가지 도구</b>를 모두 <b>브라우저 안에서만</b> 처리합니다.</p>
               <div class="about-features">
                 <div class="about-feature"><strong>설치 없음 · 회원가입 없음</strong><span>브라우저에서 페이지만 열면 바로 사용할 수 있고, 사용 횟수나 용량 제한이 없습니다.</span></div>
-                <div class="about-feature"><strong>업로드 없음 · 도구 외부 통신 없음</strong><span>폰트·아이콘·도구 라이브러리까지 사이트 폴더 안의 로컬 파일로만 씁니다. 외부에서 불러오는 것은 운영 비용을 위한 Google AdSense 광고 스크립트뿐이며, 파일 처리와는 무관합니다.</span></div>
+                <div class="about-feature"><strong>업로드 없음 · 도구 외부 통신 없음</strong><span>폰트·아이콘·도구 라이브러리까지 사이트 폴더 안의 로컬 파일로만 씁니다. 외부에서 불러오는 것은 운영 비용을 위한 Google AdSense 광고 스크립트와 쿠키를 쓰지 않는 Cloudflare Web Analytics 방문 통계 스크립트뿐이며, 둘 다 파일 처리와는 무관합니다.</span></div>
                 <div class="about-feature"><strong>한국 실무에 맞춘 도구</strong><span>한글 워터마크, EUC-KR(CP949) CSV 복구, 공백 포함·제외 글자수 등 국내 환경에 맞춘 기능을 담았습니다.</span></div>
                 <div class="about-feature"><strong>무료 공개</strong><span>개인 운영자가 무료로 제공합니다. 서버 비용은 사이트에 붙는 Google AdSense 광고로 충당하고 있으며, 광고가 있어도 파일 처리 방식은 달라지지 않습니다.</span></div>
               </div>
@@ -149,7 +147,7 @@
                 <li><b>파일 읽기(File API)</b> — 파일 선택 창에서 고른 파일을 브라우저가 내 컴퓨터에서 직접 읽습니다. 업로드가 아닙니다.</li>
                 <li><b>처리(Canvas · Web Workers · WebAssembly)</b> — PDF는 pdf-lib와 PDF.js가, 이미지는 Canvas API가, CSV는 TextDecoder가 이 탭의 메모리 안에서 처리합니다.</li>
                 <li><b>저장(Blob URL)</b> — 결과물은 브라우저가 만든 임시 주소로 다운로드 폴더에 저장됩니다. 페이지를 닫으면 메모리의 내용도 사라집니다.</li>
-                <li><b>도구의 외부 통신 없음</b> — 폰트·아이콘·도구 라이브러리는 모두 이 사이트의 폴더에서 로컬 상대 경로로 불러오며, 파일을 처리할 때 외부로 보내는 통신은 없습니다. 사이트에는 광고 표시를 위한 Google AdSense 스크립트만 외부에서 불러오며(쿠키 고지는 <a href="privacy.html">개인정보처리방침</a> 참고), 이 스크립트는 도구가 처리하는 파일에 접근하지 않습니다.</li>
+                <li><b>도구의 외부 통신 없음</b> — 폰트·아이콘·도구 라이브러리는 모두 이 사이트의 폴더에서 로컬 상대 경로로 불러오며, 파일을 처리할 때 외부로 보내는 통신은 없습니다. 사이트에는 광고 표시를 위한 Google AdSense 스크립트와 쿠키를 쓰지 않는 Cloudflare Web Analytics 방문 통계 스크립트만 외부에서 불러오며(쿠키 고지는 <a href="privacy.html">개인정보처리방침</a> 참고), 두 스크립트 모두 도구가 처리하는 파일에 접근하지 않습니다.</li>
               </ol>
               <div class="doc-callout"><b>참고:</b> 호스팅 사업자(GitHub Pages, Cloudflare Pages 등)는 웹사이트 특성상 접속 기록(IP 주소, 브라우저 정보, 접속 시각 등)을 자동으로 남길 수 있습니다. 이는 파일 내용과 무관하며, 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</div>
             </section>
@@ -163,7 +161,7 @@
                 <li>파일을 선택하고 병합·마스킹 등을 실행합니다.</li>
                 <li>네트워크 목록에 <b>파일을 보내는 요청(POST 등)이 하나도 생기지 않는 것</b>을 확인합니다.</li>
               </ol>
-              <p>도구가 쓰는 파일은 모두 이 사이트 도메인에서만 불러오며, 파일을 선택하고 도구를 실행할 때 <b>파일을 보내는 외부 요청은 0건</b>입니다. (페이지에는 광고 표시를 위한 Google AdSense 스크립트만 외부에서 불러옵니다.)</p>
+              <p>도구가 쓰는 파일은 모두 이 사이트 도메인에서만 불러오며, 파일을 선택하고 도구를 실행할 때 <b>파일을 보내는 외부 요청은 0건</b>입니다. (페이지에는 광고 표시를 위한 Google AdSense 스크립트와 쿠키 없는 Cloudflare Web Analytics 스크립트만 외부에서 불러옵니다.)</p>
             </section>
 
             <section id="oss">
@@ -179,6 +177,7 @@
                   <tr><td><b>QR 코드 인코더 · Diff 엔진</b></td><td>QR 코드 생성(ISO/IEC 18004 자체 구현), 텍스트·JSON 줄 단위 비교 및 JSON 정리</td><td>순수 JavaScript (외부 라이브러리 없음)</td></tr>
                 </tbody>
               </table>
+              <p class="note-text">위 라이브러리에는 하위 내장 컴포넌트가 함께 들어 있습니다 — <b>tslib</b>(Apache-2.0, pdf-lib 내 포함), <b>Adobe CMap</b>(<code>lib/cmaps/LICENSE</code>), <b>Foxit · Liberation 표준 폰트</b>(<code>lib/standard_fonts/LICENSE_FOXIT</code> · <code>LICENSE_LIBERATION</code>), <b>WASM 디코더</b>(jbig2 · openjpeg · qcms, <code>lib/wasm/LICENSE_*</code>), <b>ICC 프로파일</b>(<code>lib/iccs/LICENSE</code>, CC0 1.0). 각 라이선스 전문은 <code>lib/licenses/</code>와 <code>lib/</code> 폴더 안에 함께 포함되어 있습니다.</p>
             </section>
 
             <section id="principle">
@@ -186,7 +185,7 @@
               <ul>
                 <li><b>파일을 보지 않습니다.</b> 구조적으로 파일이 서버에 전달되지 않습니다.</li>
                 <li><b>회원가입·로그인을 받지 않습니다.</b> 개인정보를 수집하지 않습니다.</li>
-                <li><b>도구는 계속 무료로 제공합니다.</b> 운영 비용은 향후 사이트 광고로 충당할 예정이며, 광고가 도입되면 개인정보처리방침을 갱신해 안내합니다.</li>
+                <li><b>도구는 계속 무료로 제공합니다.</b> 운영 비용은 사이트에 게재되는 Google AdSense 광고 수익으로 충당하고 있으며, 광고가 있어도 파일 처리 방식은 달라지지 않습니다. 광고·방문 통계 관련 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</li>
                 <li><b>결과물의 책임은 사용자에게 있습니다.</b> 마스킹·워터마크 결과는 저장 후 한 번 더 열어 확인하시길 권장합니다.</li>
               </ul>
             </section>
@@ -224,6 +223,6 @@
       <span>© <span data-year>2026</span> <b>WorkOnDevice</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
     </div>
   </footer>
-  <script src="assets/site.js?v=20261222e" defer></script>
+  <script src="assets/site.js?v=20261222f" defer></script>
 </body>
 </html>

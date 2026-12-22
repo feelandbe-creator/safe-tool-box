@@ -1,20 +1,31 @@
 // =========================================================================
 // WorkOnDevice — 공통 코어
-// PDF.js 로컬 로딩 · 다운로드 · 토스트 · 처리 중 오버레이 · 드롭존 헬퍼
+// PDF.js 로컬 로딩(지연) · 다운로드 · 토스트 · 처리 중 오버레이 · 드롭존 헬퍼
 // 외부 URL을 전혀 사용하지 않습니다. 모든 라이브러리는 ../lib/ 안의 로컬 파일입니다.
 // =========================================================================
 
-import * as pdfjsLib from '../lib/pdf.min.js';
-
 const LIB_BASE = new URL('../lib/', import.meta.url).href;
 
-// PDF.js 워커도 로컬 파일을 사용합니다. (GitHub Pages 하위 경로 · 로컬 서버 모두 동일)
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.js', LIB_BASE).href;
-
-export { pdfjsLib };
+// PDF.js(약 464KB)는 PDF 도구 5종에서만 필요하므로, 비PDF 페이지(csv·hwpx·이미지·텍스트·QR)에서는
+// 내려받지 않도록 openPdf()가 처음 호출될 때 동적 import로 불러옵니다. (오프라인에서도 SW 캐시에서 그대로 로드)
+let pdfjsLibPromise = null;
+function loadPdfJs() {
+  if (!pdfjsLibPromise) {
+    pdfjsLibPromise = import('../lib/pdf.min.js').then((mod) => {
+      // PDF.js 워커도 로컬 파일을 사용합니다. (GitHub Pages 하위 경로 · 로컬 서버 모두 동일)
+      mod.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.min.js', LIB_BASE).href;
+      return mod;
+    }).catch((err) => {
+      pdfjsLibPromise = null;
+      throw err;
+    });
+  }
+  return pdfjsLibPromise;
+}
 
 /** PDF.js 문서를 엽니다. 데이터는 복사해서 넘겨 원본 바이트가 detach되지 않게 합니다. */
 export async function openPdf(bytes) {
+  const pdfjsLib = await loadPdfJs();
   const data = bytes instanceof Uint8Array ? bytes.slice() : new Uint8Array(bytes);
   const task = pdfjsLib.getDocument({
     data,

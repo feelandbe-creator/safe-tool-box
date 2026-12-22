@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261222e';
+const VERSION = '20261222f';
 const CACHE_PREFIX = 'workondevice-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -257,6 +257,7 @@ const PRECACHE = [
   'pdf-watermark.html',
   'privacy.html',
   'qr-generator.html',
+  'samples/sample.hwpx',
   'text-clean.html',
   'text-diff.html',
 ];
