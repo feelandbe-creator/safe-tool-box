@@ -1946,7 +1946,8 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .site-footer .f-links { margin-left: auto; flex: 0 0 auto; display: flex; align-items: center; flex-wrap: nowrap; gap: 2px 16px; }
 .site-footer .f-links a { display: inline-block; font-size: 12px; line-height: 1.4; color: #cbd5e1; text-decoration: none; font-weight: 700; white-space: nowrap; }
 .site-footer .f-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.site-footer-bottom { max-width: 1160px; margin: 8px auto 0; padding: 7px 24px 0; border-top: 1px solid rgba(148, 163, 184, 0.2); display: flex; justify-content: space-between; gap: 2px 18px; flex-wrap: wrap; font-size: 11px; line-height: 1.45; color: #64748b; font-weight: 600; }
+.site-footer-bottom { max-width: 1160px; margin: 8px auto 0; padding: 7px 24px 0; border-top: 1px solid rgba(148, 163, 184, 0.2); display: flex; justify-content: flex-end; gap: 2px 18px; flex-wrap: wrap; font-size: 11px; line-height: 1.45; color: #64748b; font-weight: 600; text-align: right; }
+.site-footer-bottom > span { margin-left: auto; }
 .site-footer-bottom b { color: #cbd5e1; font-weight: 800; }
 .site-footer-bottom a { color: #cbd5e1; text-decoration: underline; text-underline-offset: 2px; }
 

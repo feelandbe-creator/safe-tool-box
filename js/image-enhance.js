@@ -1,6 +1,6 @@
 // =========================================================================
 // 이미지 선명화 · 화질 보정
-//  - 100% 브라우저 내 로컬 처리 (Canvas + 순수 JS 픽셀 연산, 서버 전송 0건)
+//  - 100% 브라우저 내 로컬 처리 (Canvas + 순수 JS 픽셀 연산, 서버 전송 없음)
 //  - 프리셋 4종: 문서·스캔 보정 / 사진 선명화 / 2배 확대 보정 / 직접 조절
 //  - 선명도(Unsharp Mask) · 밝기 · 대비 · 채도 · 배율(1x / 1.5x / 2x)
 //  - Canvas 재인코딩으로 EXIF · GPS 위치정보는 자동 제거됩니다.
@@ -13,7 +13,7 @@ import {
   formatBytes, baseName, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap,
-} from './core.js?v=20261222d';
+} from './core.js?v=20261222e';
 
 const PRESETS = {
   doc: {
