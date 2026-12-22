@@ -11,7 +11,7 @@ import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf,
-} from './core.js?v=20261222c';
+} from './core.js?v=20261222d';
 
 const THUMB_MAX_PX = 360;
 

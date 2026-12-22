@@ -10,7 +10,7 @@ import {
   openPdf, formatBytes, baseName, monthStamp, clamp, canvasToBlob,
   readFileAsBytes, downloadBlob, showToast, showBusy, updateBusy, hideBusy,
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261222c';
+} from './core.js?v=20261222d';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
