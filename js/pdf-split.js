@@ -10,8 +10,11 @@ import { PDFDocument } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
-  blockWindowFileDrop, raf,
-} from './core.js?v=20261222f';
+  blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
+} from './core.js?v=20261224a';
+
+const isAbort = () => isBusyCancelled();
+function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }
 
 const THUMB_MAX_PX = 360;
 
@@ -44,6 +47,7 @@ function initPdfSplit() {
     modeNote: document.getElementById('sp-mode-note'),
     pages: document.getElementById('sp-pages'),
     result: document.getElementById('sp-result'),
+    sample: document.getElementById('sp-sample'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
@@ -62,6 +66,20 @@ function initPdfSplit() {
     if (btn) setMode(btn.dataset.mode);
   });
   els.run.addEventListener('click', runExport);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-application.pdf', 'sample-application.pdf', 'application/pdf');
+        await loadFile(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   // 카드 클릭 → 선택/해제 (체크박스 자체 클릭은 change 이벤트에서 처리)
   els.pages.addEventListener('click', (e) => {
@@ -92,7 +110,7 @@ function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/password|비밀번호/i.test(msg)) return msg;
   if (/Invalid PDF|No PDF/i.test(msg)) return '올바른 PDF 파일이 아닙니다.';
-  return msg;
+  return friendlyError(err, msg);
 }
 
 function teardown() {
@@ -386,6 +404,16 @@ async function redownloadAll(items) {
   }
 }
 
+async function downloadAllZip(items, zipName) {
+  try {
+    await downloadZip(items.map((it) => ({ name: it.filename, blob: it.blob })), zipName);
+    showToast(`결과 ${items.length}개를 ZIP 하나로 저장했습니다.`);
+  } catch (err) {
+    console.error(err);
+    showToast(friendlyError(err, 'ZIP 파일을 만들지 못했습니다.'));
+  }
+}
+
 async function runExport() {
   if (!state || state.exporting) return;
   const numPages = state.numPages;
@@ -426,7 +454,7 @@ async function runExport() {
 
   state.exporting = true;
   updateUi();
-  showBusy(mode === 'extract' ? '선택한 페이지를 추출하는 중입니다…' : 'PDF를 분할하는 중입니다…', '');
+  showBusy(mode === 'extract' ? '선택한 페이지를 추출하는 중입니다…' : 'PDF를 분할하는 중입니다…', '', { onCancel: () => {} });
 
   try {
     const src = await PDFDocument.load(state.bytes.slice(), {
@@ -445,6 +473,8 @@ async function runExport() {
         ok: true,
         title: `PDF 추출 완료 · ${jobs[0].indices.length}페이지`,
         meta: `${filename} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → ${jobs[0].indices.length}페이지 ${formatBytes(blob.size)} · ${jobs[0].label}쪽`,
+        preview: [{ name: filename, blob, type: 'application/pdf' }],
+        previewNote: '저장 전에 확대해 추출된 페이지를 확인하세요.',
         actions: [{ label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) }],
       });
       downloadBlob(blob, filename);
@@ -456,6 +486,7 @@ async function runExport() {
     const results = [];
     let totalBytes = 0;
     for (let i = 0; i < jobs.length; i++) {
+      throwIfBusyCancelled();
       if (state === null) return;
       const job = jobs[i];
       updateBusy(`${i + 1} / ${jobs.length}개 파일 만드는 중… (${job.label})`, i / jobs.length);
@@ -463,19 +494,33 @@ async function runExport() {
       results.push({ blob, filename: job.filename, pages: job.indices.length });
       totalBytes += blob.size;
       await new Promise((r) => setTimeout(r, 140));   // 브라우저가 연속 다운로드를 처리할 시간을 줍니다.
+      if (isAbort()) break;
       downloadBlob(blob, job.filename);
       await raf();
     }
+    if (isAbort()) { throw abortedError(); }
     updateBusy('', 1);
 
+    const zipName = `${base}_분할결과.zip`;
     renderResult(els.result, {
       ok: true,
       title: `PDF 분할 완료 · ${results.length}개 파일`,
       meta: `${results.map((r) => r.filename).join(', ')} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → 총 ${formatBytes(totalBytes)}`,
-      actions: [{ label: '모두 다시 다운로드', onClick: () => redownloadAll(results) }],
+      preview: results.map((r) => ({ name: r.filename, blob: r.blob, type: 'application/pdf' })),
+      previewNote: '저장 전에 확대해 각 파일을 확인하세요. 여러 파일은 오른쪽 아래 ‘ZIP 한 번에 받기’로도 저장할 수 있습니다.',
+      zipName,
+      actions: [
+        { label: '📦 ZIP 한 번에 받기', onClick: () => downloadAllZip(results, zipName), primary: true },
+        { label: '모두 다시 다운로드', onClick: () => redownloadAll(results) },
+      ],
     });
     showToast(`PDF 분할 완료 — ${results.length}개 파일 다운로드를 시작했습니다.`);
   } catch (err) {
+    if (err?.name === 'AbortError' || err?.cancelled) {
+      hideResult(els.result);
+      showToast('분할을 취소했습니다. 결과 파일을 만들지 않았습니다.');
+      return;
+    }
     console.error(err);
     renderResult(els.result, {
       ok: false,

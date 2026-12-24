@@ -3151,3 +3151,170 @@ body.wod-reordering, body.wod-reordering * {
   user-select: none;
   cursor: grabbing !important;
 }
+
+/* =========================================================================
+   2026-12-24 — 가상 샘플 · 저장 전 확대 미리보기 · 진행 취소 · 목표 용량 · 안내 문구
+   ========================================================================= */
+
+/* ---- 가상 샘플 버튼 행 (PDF·이미지 도구 공통) ---- */
+.sample-row {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 0 2px;
+}
+.sample-note { font-size: 12.3px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+/* 파일을 불러와 작업 영역(.workspace)이 열리면 샘플 행은 숨깁니다. */
+.tool-shell .wrap:has(> .workspace:not([hidden])) > .sample-row { display: none; }
+
+/* ---- 처리 중 오버레이: 취소 버튼 ---- */
+.busy-cancel { margin-top: 6px; min-width: 84px; }
+.busy-cancel[hidden] { display: none; }
+
+/* ---- 저장 전 확대 미리보기 모달 ---- */
+body.wd-preview-open { overflow: hidden; }
+.wd-preview { position: fixed; inset: 0; z-index: 130; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.wd-preview[hidden] { display: none; }
+.wd-preview-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px); }
+.wd-preview-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, 96vw);
+  max-height: 94vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.4);
+}
+.wd-preview-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wd-preview-head strong { font-size: 15px; font-weight: 800; color: #0f172a; }
+.wd-preview-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  min-height: 220px;
+  max-height: 64vh;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+.wd-preview-img,
+.wd-preview-canvas {
+  display: block;
+  max-width: none;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+.wd-preview-error { font-size: 13px; font-weight: 700; color: #b91c1c; align-self: center; }
+.wd-preview-pager { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.wd-preview-pager[hidden] { display: none; }
+.wd-preview-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wd-preview-bar output { font-size: 12.5px; font-weight: 800; color: var(--ink-2); min-width: 74px; text-align: center; }
+.wd-preview-name { font-size: 12.5px; font-weight: 700; color: var(--muted); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wd-preview-note { font-size: 12.3px; color: var(--muted); font-weight: 600; line-height: 1.55; margin: 0 2px; }
+:root[data-theme="dark"] .wd-preview-dialog { background: var(--surface); border-color: var(--line); }
+:root[data-theme="dark"] .wd-preview-head strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .wd-preview-stage { background: #0f172a; border-color: var(--line); }
+:root[data-theme="dark"] .wd-preview-backdrop { background: rgba(2, 6, 23, 0.7); }
+
+/* ---- PDF 마스킹: 모자이크 주의 · 저장 안내 ---- */
+.mask-style-note,
+.export-note {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.mask-style-note { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; }
+.mask-style-note b, .export-note b { font-weight: 800; }
+.mask-style-note.is-mosaic { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.export-note { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; }
+:root[data-theme="dark"] .mask-style-note { background: #3a2a0f; border-color: #6b4d17; color: #fcd34d; }
+:root[data-theme="dark"] .mask-style-note.is-mosaic { background: #3a1a1e; border-color: #7f2b31; color: #fecaca; }
+:root[data-theme="dark"] .export-note { background: var(--surface); border-color: var(--line); color: #cbd5e1; }
+
+/* ---- 이미지 압축·화질 보정: 목표 용량 입력 ---- */
+.target-size-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.target-size-row input {
+  width: 108px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong, #cbd5e1);
+  background: #fff;
+  color: var(--ink, #0f172a);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.target-size-row input:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.35); outline-offset: 1px; }
+.target-size-row > span { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+:root[data-theme="dark"] .target-size-row input { background: #0f172a; border-color: var(--line-strong); color: var(--ink-strong); }
+.target-note { margin-top: 6px; }
+.target-hit { color: var(--green, #059669); font-weight: 800; }
+.target-miss { color: var(--danger, #dc2626); font-weight: 800; }
+
+/* ---- 텍스트 Diff: 큰 정수 정밀도 안내 ---- */
+.td-precision-note { margin: 10px 2px 0; font-size: 12.4px; font-weight: 600; color: #475569; line-height: 1.55; }
+.td-precision-note code { font-size: 12px; }
+.td-precision {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.td-precision[hidden] { display: none; }
+:root[data-theme="dark"] .td-precision-note { color: #a9b7cc; }
+:root[data-theme="dark"] .td-precision { background: #3a2a0f; border-color: #6b4d17; color: #fde68a; }
+
+/* ---- 도구 사용 안내 탭의 광고 구분 고지 ---- */
+.ad-disclosure {
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line, #e2e8f0);
+  font-size: 12.4px;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  line-height: 1.6;
+}
+/* Google AdSense 자동 광고 영역은 도구 버튼·파일 영역과 시각적으로 분리합니다. */
+.google-auto-placed,
+ins.adsbygoogle {
+  margin-top: 26px !important;
+  margin-bottom: 26px !important;
+  border-top: 1px solid var(--line, #e2e8f0);
+  border-bottom: 1px solid var(--line, #e2e8f0);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* 2026-12-24: 문서(about·privacy 등) 표가 390px 모바일에서 가로 스크롤을 만들지 않도록 표 영역만 가로 스크롤 허용 */
+.doc-body td code, .doc-body th code { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 760px) {
+  .doc-body table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .doc-body th { white-space: normal; }
+  .doc-body th, .doc-body td { min-width: 110px; }
+}
+
+/* 2026-12-24: 문서 그리드 자식의 min-width:0으로 표 내용이 그리드 폭을 밀어내지 않게 함 */
+.doc-grid > * { min-width: 0; }
+.doc-body { max-width: 100%; }
+.doc-body code { overflow-wrap: anywhere; }

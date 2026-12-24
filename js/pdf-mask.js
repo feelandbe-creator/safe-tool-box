@@ -9,7 +9,8 @@ import { PDFDocument } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, readFileAsBytes, downloadBlob, clamp, raf,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261222f';
+  fetchSampleFile, friendlyError, throwIfBusyCancelled,
+} from './core.js?v=20261224a';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -36,6 +37,8 @@ export function initMask() {
     exportBtn: document.getElementById('mask-export'),
     pages: document.getElementById('mask-pages'),
     result: document.getElementById('mask-result'),
+    sample: document.getElementById('mask-sample'),
+    styleNote: document.getElementById('mask-style-note'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
@@ -51,11 +54,26 @@ export function initMask() {
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (els.styleNote) els.styleNote.classList.toggle('is-mosaic', currentStyle === 'mosaic');
   });
 
   els.undo.addEventListener('click', undo);
   els.clearAll.addEventListener('click', clearAll);
   els.exportBtn.addEventListener('click', exportMasked);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-application.pdf', 'sample-application.pdf', 'application/pdf');
+        await loadFile(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   // Ctrl/⌘ + Z 로 실행취소
   window.addEventListener('keydown', (e) => {
@@ -73,7 +91,7 @@ function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/password|비밀번호/i.test(msg)) return msg;
   if (/Invalid PDF|No PDF/i.test(msg)) return '올바른 PDF 파일이 아닙니다.';
-  return msg;
+  return friendlyError(err, msg);
 }
 
 function teardown() {
@@ -548,14 +566,16 @@ async function exportMasked() {
   els.change.disabled = true;
   els.exportBtn.disabled = true;
   updateGlobalUi();
-  showBusy('영구 마스킹 PDF를 만드는 중입니다…', `0 / ${total}페이지 · 고해상도로 평탄화하는 중`);
+  showBusy('영구 마스킹 PDF를 만드는 중입니다…', `0 / ${total}페이지 · 고해상도로 평탄화하는 중`, { onCancel: () => {} });
 
   try {
     const out = await PDFDocument.create();
 
     for (let i = 0; i < total; i++) {
+      throwIfBusyCancelled();
       updateBusy(`${i + 1} / ${total}페이지 평탄화 중…`, i / total);
       const { bytes, pageW, pageH } = await renderFlattenedPage(state.pages[i]);
+      throwIfBusyCancelled();
       const img = await out.embedJpg(bytes);
       const p = out.addPage([pageW, pageH]);
       p.drawImage(img, { x: 0, y: 0, width: pageW, height: pageH });
@@ -564,12 +584,10 @@ async function exportMasked() {
 
     updateBusy('새 PDF 파일로 저장하는 중…', 0.96);
 
-    out.setTitle(`${baseName(state.name)} (마스킹본)`);
-    out.setSubject('개인정보 가림 처리 후 이미지로 평탄화된 문서');
-    out.setCreator('WorkOnDevice — 100% 브라우저 로컬 처리');
-    out.setProducer('pdf-lib · browser-local rasterization');
-    out.setCreationDate(new Date());
-    out.setModificationDate(new Date());
+    // 원본의 제목·작성자·주제·키워드·생성일 등 메타데이터는 새 PDF에 복사하지 않습니다.
+    // (원본 파일 이름에서 제목을 만들지도 않습니다 — 파일 이름에 민감한 정보가 있을 수 있기 때문)
+    out.setCreator('WorkOnDevice');
+    out.setProducer('WorkOnDevice (브라우저 로컬 이미지 평탄화)');
 
     const outBytes = await out.save();
     const blob = new Blob([outBytes], { type: 'application/pdf' });
@@ -579,6 +597,8 @@ async function exportMasked() {
       ok: true,
       title: `영구 마스킹 완료 · ${total}페이지`,
       meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${maskTotal}곳 · 모든 페이지 이미지 평탄화(텍스트 레이어 제거됨)`,
+      preview: [{ name: filename, blob, type: 'application/pdf' }],
+      previewNote: '저장 전에 확대해 가린 곳을 확인하세요. PDF는 페이지 버튼으로 모든 페이지를 넘겨볼 수 있습니다.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],
@@ -587,6 +607,11 @@ async function exportMasked() {
     downloadBlob(blob, filename);
     showToast(`영구 마스킹 PDF 저장 완료 (${total}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
+    if (err?.name === 'AbortError' || err?.cancelled) {
+      hideResult(els.result);
+      showToast('저장을 취소했습니다. 결과 파일을 만들지 않았습니다.');
+      return;
+    }
     console.error(err);
     renderResult(els.result, {
       ok: false,

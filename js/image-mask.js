@@ -10,15 +10,15 @@
 import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, openImageBitmap,
-} from './core.js?v=20261222f';
+  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
+} from './core.js?v=20261224a';
 
 const MAX_PREVIEW_EDGE = 1100;     // 미리보기 캔버스의 긴 변 최대 픽셀
 const STRENGTH_REF = 1000;         // 모자이크/블러 강도 기준(긴 변 1000px 기준 픽셀)
 
 let els = null;
 let state = null;   // { bitmap, name, size, type, width, height, masks, history, style, strength, exporting, preview }
-let currentStyle = 'mosaic';
+let currentStyle = 'black';   // 민감정보 삭제 기본값은 불투명 단색(검은 박스)
 let renderSeq = 0;
 
 export function initImageMask() {
@@ -42,6 +42,8 @@ export function initImageMask() {
     canvas: document.getElementById('im-canvas'),
     overlay: document.getElementById('im-overlay'),
     result: document.getElementById('im-result'),
+    sample: document.getElementById('im-sample'),
+    styleNote: document.getElementById('im-style-note'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadImage(files[0]), { single: true });
@@ -50,13 +52,14 @@ export function initImageMask() {
   els.style.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg');
     if (!btn) return;
-    currentStyle = ['black', 'mosaic', 'blur'].includes(btn.dataset.style) ? btn.dataset.style : 'mosaic';
+    currentStyle = ['black', 'mosaic', 'blur'].includes(btn.dataset.style) ? btn.dataset.style : 'black';
     if (state) state.style = currentStyle;
     els.style.querySelectorAll('.seg').forEach((b) => {
       const on = b === btn;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (els.styleNote) els.styleNote.classList.toggle('is-mosaic', currentStyle !== 'black');
     updateStrengthUi();
   });
 
@@ -67,6 +70,20 @@ export function initImageMask() {
   els.undo.addEventListener('click', undo);
   els.clearAll.addEventListener('click', clearAll);
   els.exportBtn.addEventListener('click', exportImage);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-id-card.png', 'sample-id-card.png', 'image/png');
+        await loadImage(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   els.format.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg');
@@ -121,7 +138,7 @@ function updateStrengthUi() {
 function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/image|이미지|decode/i.test(msg)) return '이미지를 불러오지 못했습니다. JPG · PNG · WebP 파일인지 확인해 주세요.';
-  return msg;
+  return friendlyError(err, msg);
 }
 
 function teardown() {
@@ -506,6 +523,8 @@ async function exportImage() {
       ok: true,
       title: `가림 완료 · ${width}×${height}px ${ext.toUpperCase()}`,
       meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${masks.length}곳 · EXIF·GPS 등 메타데이터 제거됨`,
+      preview: [{ name: filename, blob, type: mime }],
+      previewNote: '저장 전에 확대해 가린 곳이 충분한지 확인하세요. 모자이크·블러는 시각적 가림용이며 원본의 시각적 단서가 남을 수 있습니다.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

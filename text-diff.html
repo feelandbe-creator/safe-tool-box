@@ -7,21 +7,21 @@
   <meta name="description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <link rel="canonical" href="https://workondevice.com/text-diff.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261222f">
+  <link rel="manifest" href="manifest.webmanifest?v=20261224a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261224a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="텍스트 · JSON 비교 (Diff) &amp; 정리 — 줄 단위 비교 | WorkOnDevice">
   <meta property="og:description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261224a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261222f">
+  <link rel="stylesheet" href="assets/styles.css?v=20261224a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,6 +85,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "네. 앞뒤가 같은 부분을 먼저 잘라내고 달라진 가운데 부분만 비교하므로 긴 문서도 빠르게 처리합니다. 비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아주 큰 정수(예: 9007199254740992와 9007199254740993)도 정확히 비교되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 일반 JavaScript의 JSON.parse()는 Number.MAX_SAFE_INTEGER(9,007,199,254,740,991)를 넘는 정수를 IEEE-754 배정밀도 숫자로 바꾸면서 반올림해, 9007199254740992와 9007199254740993을 같은 값으로 만들어 버립니다. 이 도구는 숫자를 숫자로 변환하지 않고 원문 토큰 그대로 보존하는 자체 JSON 파서로 문법 검증·키 정렬·줄 비교를 하므로 두 값이 다르다고 정확히 판정합니다. 입력에 안전 정수 범위를 넘는 정수가 있으면 정밀도 안내 문구를 함께 표시합니다."
           }
         }
       ]
@@ -237,6 +245,8 @@
           <span class="td-hint" id="td-hint">두 내용을 줄 단위로 비교해 추가된 줄(+)과 삭제된 줄(−)을 보여 줍니다. 입력칸에서 Ctrl/⌘ + Enter를 눌러도 비교합니다.</span>
         </div>
 
+        <p class="td-precision-note" id="td-precision-note">🧮 <b>큰 정수 안내:</b> JavaScript <code>Number.MAX_SAFE_INTEGER</code>(±9,007,199,254,740,991)를 넘는 정수는 일반 <code>JSON.parse()</code>에서 정밀도가 손실되지만, 이 도구는 숫자 원문을 그대로 보존해 정확히 비교합니다.</p>
+        <div id="td-bigint" class="td-precision" role="status" hidden></div>
         <div id="td-error" class="td-error" hidden role="status"></div>
 
         <div class="card td-result" id="td-result" hidden>
@@ -262,6 +272,7 @@
               <li><b>원본(A)</b>과 <b>변경 후(B)</b> 입력칸에 비교할 두 텍스트를 붙여 넣습니다. 위쪽에서 <b>‘텍스트 비교’</b> 또는 <b>‘JSON 비교 · 정리’</b> 모드를 고릅니다.</li>
               <li><b>‘비교하기’</b>(또는 Ctrl/⌘ + Enter)를 누르면 줄 단위로 비교해 <b>추가된 줄(+)</b>은 초록색, <b>삭제된 줄(−)</b>은 빨간색으로 표시합니다.</li>
               <li><b>JSON 모드</b>에서는 입력하는 즉시 문법을 검사하고, <b>‘JSON 정리’</b> 버튼으로 키를 알파벳순으로 정렬한 2칸 들여쓰기 JSON으로 바꿀 수 있습니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같다고 판별합니다.</li>
+              <li>JSON 모드는 숫자 원문을 그대로 보존합니다. <code>{"id":9007199254740992}</code>와 <code>{"id":9007199254740993}</code>처럼 <b>9,007,199,254,740,991을 넘는 큰 정수</b>도 서로 다른 값으로 정확히 판별하고, 큰 정수가 있으면 정밀도 안내를 함께 보여 줍니다.</li>
             </ol>
             <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
           </section>
@@ -280,9 +291,12 @@
               <li>비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</li>
               <li>JSON 모드에서 <b>‘JSON 정리’</b>는 객체의 키를 알파벳순으로 정렬하며 배열의 순서는 유지합니다.</li>
               <li><b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같은 내용으로 판단합니다.</li>
+              <li>일반 <code>JSON.parse()</code>는 <code>Number.MAX_SAFE_INTEGER</code>를 넘는 정수를 반올림해 같은 값으로 오인할 수 있습니다. 이 도구는 숫자 원문 토큰을 보존해 이런 오판을 하지 않으며, 입력에 큰 정수가 있으면 <b>정밀도 안내</b>를 표시합니다.</li>
+              <li>문법 검사만 필요하면 입력하는 즉시 상태가 ‘유효한 JSON’ 또는 ‘JSON 오류’로 표시됩니다. JSON 정리 결과는 입력칸에 반영되며 원본 파일은 바뀌지 않습니다.</li>
               <li>입력한 내용은 서버로 전송되지 않으며 페이지를 새로 고치면 사라집니다.</li>
             </ul>
           </section>
+          <p class="ad-disclosure">이 페이지에는 사이트 운영 비용을 위한 Google AdSense 광고가 자동으로 게재될 수 있으며, 광고 영역은 도구의 파일 선택·처리 영역과 분리되어 있습니다. 광고는 Google이 자동으로 게재하며, 운영자는 선택한 파일이나 입력 내용을 광고에 제공하지 않습니다.</p>
         </div>
 
         <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
@@ -308,6 +322,10 @@
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>줄이 아주 많은 문서도 비교할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
               <div class="faq-a"><p>네. 앞뒤가 같은 부분을 먼저 잘라내고 달라진 가운데 부분만 비교하므로 긴 문서도 빠르게 처리합니다. 비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아주 큰 정수(예: 9007199254740992와 9007199254740993)도 정확히 비교되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 일반 JavaScript의 <code>JSON.parse()</code>는 <code>Number.MAX_SAFE_INTEGER</code>(9,007,199,254,740,991)를 넘는 정수를 IEEE-754 배정밀도 숫자로 바꾸면서 반올림해, <code>9007199254740992</code>와 <code>9007199254740993</code>을 같은 값으로 만들어 버립니다. 이 도구는 숫자를 숫자로 변환하지 않고 <b>원문 토큰 그대로 보존</b>하는 자체 JSON 파서로 문법 검증·키 정렬·줄 비교를 하므로 두 값이 다르다고 정확히 판정합니다. 입력에 안전 정수 범위를 넘는 정수가 있으면 정밀도 안내 문구를 함께 표시합니다.</p></div>
             </details>
             </div>
           </section>
@@ -350,7 +368,7 @@
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261222f" defer></script>
-  <script type="module" src="js/text-diff.js?v=20261222f"></script>
+  <script src="assets/site.js?v=20261224a" defer></script>
+  <script type="module" src="js/text-diff.js?v=20261224a"></script>
 </body>
 </html>

@@ -12,8 +12,8 @@
 import {
   formatBytes, baseName, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, openImageBitmap,
-} from './core.js?v=20261222f';
+  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
+} from './core.js?v=20261224a';
 
 const PRESETS = {
   doc: {
@@ -85,6 +85,10 @@ export function initImageEnhance() {
     outSize: document.getElementById('ie-out-size'),
     run: document.getElementById('ie-run'),
     result: document.getElementById('ie-result'),
+    target: document.getElementById('ie-target'),
+    targetClear: document.getElementById('ie-target-clear'),
+    targetNote: document.getElementById('ie-target-note'),
+    sample: document.getElementById('ie-sample'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadImage(files[0]), { single: true });
@@ -140,6 +144,28 @@ export function initImageEnhance() {
     if (!btn) return;
     setView(btn.dataset.view);
   });
+
+  if (els.target) {
+    els.target.addEventListener('input', () => updateTargetNote());
+    els.target.addEventListener('keydown', (e) => { if (e.key === 'Enter') scheduleRender(0); });
+  }
+  if (els.targetClear) {
+    els.targetClear.addEventListener('click', () => { els.target.value = ''; updateTargetNote(); els.target.focus(); });
+  }
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-scan.jpg', 'sample-scan.jpg', 'image/jpeg');
+        await loadImage(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   setPresetUi(currentPreset);
   updateSliderOuts();
@@ -235,7 +261,30 @@ function setView(view) {
 function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/image|이미지|decode/i.test(msg)) return '이미지를 불러오지 못했습니다. JPG · PNG · WebP · GIF · BMP 파일인지 확인해 주세요.';
-  return msg;
+  if (/memory|메모리/i.test(msg)) return '이미지가 너무 커서 처리하지 못했습니다. 더 작은 이미지로 나눠 보정해 주세요.';
+  return friendlyError(err, msg || '알 수 없는 오류가 발생했습니다.');
+}
+
+function targetBytesFromInput() {
+  if (!els.target) return null;
+  const kb = Number(els.target.value);
+  if (!Number.isFinite(kb) || kb <= 0) return null;
+  return Math.round(Math.min(kb, 51200) * 1024);
+}
+
+function updateTargetNote(blobSize) {
+  if (!els.targetNote) return;
+  const tb = targetBytesFromInput();
+  if (!tb) {
+    els.targetNote.classList.remove('target-hit', 'target-miss');
+    els.targetNote.textContent = '비워 두면 품질 슬라이더 값 그대로 저장합니다. 입력하면 목표 용량 이하가 되도록 품질(필요하면 크기)을 자동으로 맞춥니다. PNG는 크기만 줄입니다.';
+    return;
+  }
+  const kb = Math.round(tb / 1024);
+  els.targetNote.classList.remove('target-hit', 'target-miss');
+  els.targetNote.textContent = blobSize
+    ? `목표 ${kb}KB — 현재 ${formatBytes(blobSize)}입니다. ‘보정 · 다운로드’를 누르면 목표 용량 이하가 되도록 품질·크기를 자동 조절합니다.`
+    : `목표 ${kb}KB 이하 — ‘보정 · 다운로드’를 누르면 품질·크기를 자동 조절해 맞춥니다.`;
 }
 
 function teardown() {
@@ -503,12 +552,63 @@ async function runEstimate(seq) {
     const ext = fmt === 'webp' && blob.type !== 'image/webp' ? 'png' : fmt;
     els.outSize.textContent = formatBytes(blob.size);
     els.outDims.textContent = `${lastRendered.w}×${lastRendered.h}px · ${ext.toUpperCase()}`;
+    updateTargetNote(blob.size);
   } catch (err) {
     if (seq === renderSeq) els.outSize.textContent = '계산 실패';
   }
 }
 
 // ------------------------------ 저장 ------------------------------
+
+async function encodeToTarget(canvas, mime, fmt, baseQ, targetBytes) {
+  const isPng = fmt === 'png';
+  let tw = canvas.width;
+  let th = canvas.height;
+  let quality = baseQ;
+  let blob = await canvasToBlob(canvas, mime, isPng ? undefined : quality);
+  if (!targetBytes || blob.size <= targetBytes) {
+    return { blob, width: tw, height: th, quality, targetBytes, targetHit: targetBytes ? blob.size <= targetBytes : null, attempted: false };
+  }
+  let hit = false;
+  if (!isPng) {
+    let lo = 0.30;
+    let hi = Math.max(0.30, baseQ);
+    let best = null;
+    for (let it = 0; it < 8; it++) {
+      const mid = Math.round(((lo + hi) / 2) * 100) / 100;
+      const b = await canvasToBlob(canvas, mime, mid);
+      await new Promise((r) => setTimeout(r, 0));
+      if (b.size <= targetBytes) { best = { blob: b, q: mid }; hi = mid; } else { lo = mid; }
+      if (hi - lo < 0.02) break;
+    }
+    if (best) { blob = best.blob; quality = best.q; hit = true; }
+    else { quality = 0.30; blob = await canvasToBlob(canvas, mime, quality); if (blob.size <= targetBytes) hit = true; }
+  }
+  if (!hit) {
+    if (!isPng) { quality = 0.30; blob = await canvasToBlob(canvas, mime, quality); }
+    for (let it = 0; it < 9; it++) {
+      if (blob.size <= targetBytes) { hit = true; break; }
+      const ratio = Math.sqrt(targetBytes / blob.size) * 0.96;
+      const scale = Math.max(0.25, Math.min(0.9, ratio));
+      const nw = Math.max(64, Math.round(tw * scale));
+      const nh = Math.max(64, Math.round(th * scale));
+      if (nw === tw && nh === th) break;
+      tw = nw; th = nh;
+      const c2 = document.createElement('canvas');
+      c2.width = tw; c2.height = th;
+      const ctx2 = c2.getContext('2d');
+      if (fmt === 'jpg') { ctx2.fillStyle = '#ffffff'; ctx2.fillRect(0, 0, tw, th); }
+      ctx2.imageSmoothingEnabled = true;
+      ctx2.imageSmoothingQuality = 'high';
+      ctx2.drawImage(canvas, 0, 0, tw, th);
+      blob = await canvasToBlob(c2, mime, isPng ? undefined : quality);
+      c2.width = 0; c2.height = 0;
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    if (blob.size <= targetBytes) hit = true;
+  }
+  return { blob, width: tw, height: th, quality, targetBytes, targetHit: blob.size <= targetBytes, attempted: true };
+}
 
 async function downloadResult() {
   if (!state || state.exporting) return;
@@ -522,16 +622,33 @@ async function downloadResult() {
     const fmt = currentFormat();
     const mime = fmt === 'jpg' ? 'image/jpeg' : fmt === 'webp' ? 'image/webp' : 'image/png';
     const q = clamp((parseInt(els.quality.value, 10) || 92) / 100, 0.4, 1);
-    updateBusy('파일로 저장하는 중…', 0.8);
+    const targetBytes = targetBytesFromInput();
+    if (targetBytes) updateBusy('목표 용량에 맞추는 중…', 0.45);
+    else updateBusy('파일로 저장하는 중…', 0.8);
 
-    const blob = await canvasToBlob(els.after, mime, fmt === 'png' ? undefined : q);
+    const out = await encodeToTarget(els.after, mime, fmt, q, targetBytes);
+    const blob = out.blob;
+    updateBusy('파일로 저장하는 중…', 0.92);
     const ext = fmt === 'webp' && blob.type !== 'image/webp' ? 'png' : fmt;
     const filename = `${baseName(state.name)}_보정.${ext}`;
+    const targetText = out.targetBytes
+      ? ` · 목표 ${Math.round(out.targetBytes / 1024)}KB ${out.targetHit ? `맞춤(품질 ${Math.round(out.quality * 100)}%${out.width !== t.w ? ` · ${out.width}×${out.height}px` : ''})` : '미달(가장 가까운 결과)'}`
+      : '';
+    updateTargetNote(out.targetHit === false ? null : out.blob.size);
+    if (out.targetBytes) {
+      els.targetNote.textContent = out.targetHit
+        ? `목표 ${Math.round(out.targetBytes / 1024)}KB 이하 맞춤 완료 — 결과 ${formatBytes(blob.size)}`
+        : `목표에 맞추지 못했습니다 — 현재 ${formatBytes(blob.size)} (${out.width}×${out.height}px). JPG·WebP를 고르거나 배율을 낮춰 보세요.`;
+      els.targetNote.classList.add(out.targetHit ? 'target-hit' : 'target-miss');
+    }
+    const usedDims = `${out.width}×${out.height}px`;
 
     renderResult(els.result, {
       ok: true,
       title: `화질 보정 완료 · ${PRESETS[t.preset].label}`,
-      meta: `${filename} · ${t.w}×${t.h}px · ${ext.toUpperCase()} · EXIF·위치정보 제거`,
+      meta: `${filename} · ${usedDims} · ${ext.toUpperCase()} · EXIF·위치정보 제거${targetText}`,
+      preview: [{ name: filename, blob, type: blob.type || mime }],
+      previewNote: '저장 전에 확대해 보정 결과를 확인하세요. 목표 용량에 맞춘 결과라면 글자가 흐려지지 않았는지 함께 살펴보세요.',
       actions: [{ label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) }],
     });
 

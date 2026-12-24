@@ -10,8 +10,8 @@ import { PDFDocument, degrees } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-  bindPointerReorder,
-} from './core.js?v=20261222f';
+  bindPointerReorder, fetchSampleFile, friendlyError,
+} from './core.js?v=20261224a';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
@@ -44,12 +44,27 @@ export function initPageEdit() {
     run: document.getElementById('edit-run'),
     pages: document.getElementById('edit-pages'),
     result: document.getElementById('edit-result'),
+    sample: document.getElementById('edit-sample'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.reset.addEventListener('click', resetAll);
   els.run.addEventListener('click', runExport);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-application.pdf', 'sample-application.pdf', 'application/pdf');
+        await loadFile(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   // 카드 버튼 (이벤트 위임)
   els.pages.addEventListener('click', (e) => {
@@ -159,7 +174,7 @@ function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/password|비밀번호/i.test(msg)) return msg;
   if (/Invalid PDF|No PDF/i.test(msg)) return '올바른 PDF 파일이 아닙니다.';
-  return msg;
+  return friendlyError(err, msg);
 }
 
 function teardown() {
@@ -543,6 +558,8 @@ async function runExport() {
       ok: true,
       title: `페이지 편집 완료 · ${order.length}페이지`,
       meta: `${filename} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → ${order.length}페이지 ${formatBytes(blob.size)} · ${describeChanges()}`,
+      preview: [{ name: filename, blob, type: 'application/pdf' }],
+      previewNote: '저장 전에 확대해 페이지 순서·회전을 확인하세요. PDF는 페이지 버튼으로 넘겨볼 수 있습니다.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

@@ -8,7 +8,7 @@
 import {
   formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob, clamp,
   showToast, showBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261222f';
+} from './core.js?v=20261224a';
 
 const PREVIEW_ROWS = 8;
 const PREVIEW_COLS = 6;
@@ -89,7 +89,7 @@ export function detectEncoding(bytes) {
     const text = new TextDecoder('utf-8').decode(bytes.subarray(3));
     return {
       key: 'utf-8-bom', label: 'UTF-8 (BOM 있음)', text, hadBom: true, bomChars: 1,
-      description: '이미 UTF-8 BOM이 붙어 있어요. 엑셀에서 한글이 깨지지 않는 상태입니다.',
+      description: '이미 UTF-8 BOM이 붙어 있어요. 엑셀에서 더블클릭해 바로 열 때 한글이 깨지지 않는 상태입니다.',
     };
   }
   if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
@@ -120,20 +120,20 @@ export function detectEncoding(bytes) {
       if (hangulKr > 0 && hangulKr > susp8) {
         return {
           key: 'euc-kr', label: 'EUC-KR (CP949)', text: euckr, hadBom: false, bomChars: 0,
-          description: 'EUC-KR(CP949)로 저장된 파일이에요. UTF-8 BOM으로 바꾸면 엑셀에서 한글이 깨지지 않습니다.',
+          description: 'EUC-KR(CP949)로 저장된 파일이에요. UTF-8 BOM으로 바꾸면 엑셀에서 더블클릭해 바로 열 때도 한글이 깨지지 않습니다.',
         };
       }
     }
     return {
       key: 'utf-8', label: 'UTF-8 (BOM 없음)', text: utf8, hadBom: false, bomChars: 0,
-      description: 'BOM이 없어 엑셀이 CP949로 잘못 읽고 한글이 깨질 수 있는 파일이에요. BOM을 붙여 해결합니다.',
+      description: 'BOM이 없어 엑셀에서 더블클릭해 바로 열면 CP949로 잘못 읽고 한글이 깨질 수 있는 파일이에요. BOM을 붙이면 엑셀에서 바로 열 때도 UTF-8로 인식됩니다.',
     };
   }
 
   if (euckr !== null) {
     return {
       key: 'euc-kr', label: 'EUC-KR (CP949)', text: euckr, hadBom: false, bomChars: 0,
-      description: 'EUC-KR(CP949)로 저장된 파일이에요. UTF-8 BOM으로 바꾸면 엑셀에서 한글이 깨지지 않습니다.',
+      description: 'EUC-KR(CP949)로 저장된 파일이에요. UTF-8 BOM으로 바꾸면 엑셀에서 더블클릭해 바로 열 때도 한글이 깨지지 않습니다.',
     };
   }
 

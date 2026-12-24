@@ -536,7 +536,7 @@
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstall = e;
-      showInstallCard('버튼 한 번으로 홈 화면에 앱처럼 설치합니다. 설치 후에는 인터넷 없이도 열립니다.', true);
+      showInstallCard('버튼 한 번으로 홈 화면에 앱처럼 설치합니다. 설치 후에는 홈 화면에서 바로 열리고, 미리 저장된 페이지는 오프라인에서도 열립니다. (최초 1회는 온라인 방문 필요)', true);
     });
 
     window.addEventListener('appinstalled', function () {

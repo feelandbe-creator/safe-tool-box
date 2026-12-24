@@ -10,7 +10,8 @@ import {
   openPdf, formatBytes, baseName, monthStamp, clamp, canvasToBlob,
   readFileAsBytes, downloadBlob, showToast, showBusy, updateBusy, hideBusy,
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261222f';
+  fetchSampleFile, friendlyError, throwIfBusyCancelled,
+} from './core.js?v=20261224a';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
@@ -44,6 +45,7 @@ export function initWatermark() {
     pageBadge: document.getElementById('wm-page-badge'),
     prev: document.getElementById('wm-prev'),
     next: document.getElementById('wm-next'),
+    sample: document.getElementById('wm-sample'),
   };
 
   // 프리셋 (이번 달 표기를 현재 날짜로 자동 생성)
@@ -73,6 +75,20 @@ export function initWatermark() {
   bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.run.addEventListener('click', applyWatermark);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-application.pdf', 'sample-application.pdf', 'application/pdf');
+        await loadFile(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   els.text.addEventListener('input', () => scheduleRedraw(120));
   els.color.addEventListener('change', () => scheduleRedraw(0));
@@ -113,7 +129,7 @@ function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/password|비밀번호/i.test(msg)) return msg;
   if (/Invalid PDF|No PDF/i.test(msg)) return '올바른 PDF 파일이 아닙니다.';
-  return msg;
+  return friendlyError(err, msg);
 }
 
 function getSpec() {
@@ -365,7 +381,7 @@ async function applyWatermark() {
   state.exporting = true;
   els.run.disabled = true;
   els.change.disabled = true;
-  showBusy('워터마크를 모든 페이지에 넣는 중입니다…', `0 / ${state.numPages}페이지`);
+  showBusy('워터마크를 모든 페이지에 넣는 중입니다…', `0 / ${state.numPages}페이지`, { onCancel: () => {} });
 
   try {
     const wmCanvas = buildWatermarkCanvas(spec.text, spec.color);
@@ -378,6 +394,7 @@ async function applyWatermark() {
     const pages = out.getPages();
 
     for (let i = 0; i < pages.length; i++) {
+      throwIfBusyCancelled();
       updateBusy(`${i + 1} / ${pages.length}페이지에 워터마크 삽입 중…`, i / pages.length);
       const page = pages[i];
       const { width: W, height: H } = page.getSize();
@@ -404,6 +421,8 @@ async function applyWatermark() {
       ok: true,
       title: `워터마크 적용 완료 · ${pages.length}페이지 전체`,
       meta: `"${spec.text}" · ${Math.round(spec.opacity * 100)}% · ${layoutLabel} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · ${filename}`,
+      preview: [{ name: filename, blob, type: 'application/pdf' }],
+      previewNote: '저장 전에 확대해 워터마크 위치·문구를 확인하세요. PDF는 페이지 버튼으로 넘겨볼 수 있습니다.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],
@@ -412,6 +431,11 @@ async function applyWatermark() {
     downloadBlob(blob, filename);
     showToast(`워터마크 적용 완료 (${pages.length}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
+    if (err?.name === 'AbortError' || err?.cancelled) {
+      hideResult(els.result);
+      showToast('워터마크 적용을 취소했습니다. 결과 파일을 만들지 않았습니다.');
+      return;
+    }
     console.error(err);
     renderResult(els.result, {
       ok: false,

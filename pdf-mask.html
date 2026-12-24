@@ -7,21 +7,21 @@
   <meta name="description" content="PDF에서 주민등록번호·계좌번호 등 민감 정보를 드래그해 가리고, 모든 페이지를 고해상도 이미지로 평탄화해 원본 텍스트까지 제거하는 무료 개인정보 마스킹 도구.">
   <link rel="canonical" href="https://workondevice.com/pdf-mask.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261222f">
+  <link rel="manifest" href="manifest.webmanifest?v=20261224a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261224a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="PDF 개인정보 마스킹 — 주민번호·계좌번호 영구 가리기 | WorkOnDevice">
   <meta property="og:description" content="PDF에서 주민등록번호·계좌번호 등 민감 정보를 드래그해 가리고, 모든 페이지를 고해상도 이미지로 평탄화해 원본 텍스트까지 제거하는 무료 개인정보 마스킹 도구.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261224a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261222f">
+  <link rel="stylesheet" href="assets/styles.css?v=20261224a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +52,7 @@
           "name": "가린 부분은 나중에 복원할 수 없나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 원본 글자 데이터(텍스트 레이어)를 남기지 않습니다. 새 PDF에는 가린 부분의 글자가 데이터로 존재하지 않으므로 복원할 수 없습니다."
+            "text": "검은색 박스로 가린 부분은 불투명한 단색으로 완전히 덮여 복원할 수 없습니다. 저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 원본 글자 데이터(텍스트 레이어)와 주석·원본 메타데이터도 새 PDF에 남지 않습니다. 다만 모자이크는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다. 민감한 번호는 기본값인 검은색 박스를 사용하세요."
           }
         },
         {
@@ -60,7 +60,7 @@
           "name": "검은색 박스와 모자이크는 어떻게 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "검은색 박스는 영역을 완전한 검정으로 덮어 가장 확실합니다. 모자이크는 영역을 블록 단위 평균색으로 뭉개 글자가 읽히지 않게 하면서 문서의 모양은 덜 가립니다. 주민등록번호·계좌번호처럼 민감한 번호는 검은색 박스를 권장합니다."
+            "text": "검은색 박스(기본값)는 영역을 불투명한 단색으로 완전히 덮어 가장 확실합니다. 모자이크는 블록 단위 평균색으로 뭉개 글자를 읽기 어렵게 하지만, 시각적 가림용이며 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다. 주민등록번호·계좌번호처럼 민감한 번호는 검은색 박스를 권장합니다."
           }
         },
         {
@@ -84,7 +84,7 @@
           "name": "평탄화하면 글자를 검색하거나 복사할 수 없나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 텍스트 레이어가 제거되므로 검색·복사가 되지 않습니다. 대신 가려진 정보가 완전히 사라지므로 제출용 마스킹본으로 적합합니다. 원본 파일은 수정되지 않고 새 파일로 저장됩니다."
+            "text": "네. 텍스트 레이어가 제거되므로 글자 검색·복사가 되지 않고 스크린리더 같은 접근성 기능도 원본과 달라집니다. 페이지를 이미지로 다시 그리므로 파일 용량도 원본과 달라질 수 있습니다. 대신 가려진 정보가 새 PDF에 남지 않으므로 제출용 마스킹본으로 적합합니다. 원본 파일은 수정되지 않고 새 파일로 저장됩니다."
           }
         },
         {
@@ -93,6 +93,30 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "비밀번호로 잠긴 PDF는 열 수 없습니다. 비밀번호를 해제한 파일을 사용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "저장한 마스킹본은 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "저장된 결과 PDF를 PDF 뷰어로 열어 ① 가린 곳이 모두 덮였는지 눈으로 확인하고, ② Ctrl/⌘ + F 검색과 글자 드래그로 가렸던 번호가 검색·복사되지 않는지 확인하세요. ③ 문서 속성(제목·작성자 등)에 원본 파일 이름이나 작성자 정보가 남지 않았는지도 확인할 수 있습니다. 이 도구는 새 PDF를 만들 때 원본의 메타데이터·주석·텍스트 레이어를 복사하지 않으며, 저장 전에는 결과 카드의 ‘🔍 크게 확인’으로 확대해 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "저장했더니 파일 용량이 달라졌어요. 왜 그런가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "마스킹본은 모든 페이지를 고해상도 이미지로 다시 그려 만든 새 PDF이기 때문입니다. 글자·벡터 위주 문서는 이미지로 바뀌면서 커질 수 있고, 이미지가 많은 스캔본은 다시 압축되면서 작아질 수 있습니다. 텍스트 검색·복사와 스크린리더 접근성도 원본과 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 아이폰 Safari에서도 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘PDF 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone·다운로드)을 골라 PDF를 불러옵니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. (기기 설정에 따라 저장 위치를 묻는 창이 뜰 수 있습니다) ③ 카카오톡·메일로 받은 PDF는 먼저 ‘파일’ 앱에 저장한 뒤 선택하면 편합니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요."
           }
         }
       ]
@@ -214,6 +238,10 @@
           <span class="btn primary dz-cta">PDF 선택</span>
           <input type="file" id="mask-input" accept=".pdf,application/pdf" hidden>
         </div>
+        <div class="sample-row">
+          <button type="button" class="btn ghost small" id="mask-sample">샘플 PDF로 시험하기</button>
+          <span class="sample-note">가상 신청서(2페이지 · 개인정보 없는 체험용)를 불러와 가림을 연습해 봅니다.</span>
+        </div>
 
         <div id="mask-workspace" class="workspace" hidden>
           <div class="file-bar card">
@@ -228,7 +256,7 @@
           <div class="toolbar card" id="mask-toolbar">
             <div class="tool-group">
               <span class="tool-label">가림 방식</span>
-              <div class="segmented" id="mask-style" role="group" aria-label="가림 방식">
+              <div class="segmented" id="mask-style" role="group" aria-label="가림 방식" aria-describedby="mask-style-note">
                 <button type="button" class="seg active" data-style="black" aria-pressed="true"><span class="swatch swatch-black"></span>검은색 박스</button>
                 <button type="button" class="seg" data-style="mosaic" aria-pressed="false"><span class="swatch swatch-mosaic"></span>모자이크</button>
               </div>
@@ -244,9 +272,12 @@
             </div>
           </div>
 
+          <p class="export-note" id="mask-export-note"><b>저장 안내:</b> 저장할 때 모든 페이지를 고해상도 이미지로 바꿔(평탄화) 새 PDF를 만듭니다. 그래서 결과 PDF에서는 <b>텍스트 검색·복사</b>가 되지 않고 <b>스크린리더 등 접근성</b> 기능과 <b>파일 용량</b>이 원본과 달라집니다. 원본 파일은 바뀌지 않습니다.</p>
+          <p class="mask-style-note" id="mask-style-note" role="note"><b>기본 가림 방식은 검은색 박스(불투명 단색)입니다.</b> 모자이크는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다.</p>
+
           <div class="hint-bar">
             <span class="hint-icon" aria-hidden="true">✏️</span>
-            <span>페이지 위에서 개인정보 부분을 <b>마우스나 손가락으로 드래그</b>하면 가려집니다. 저장할 때 모든 페이지가 <b>고해상도 이미지로 평탄화</b>되어 원본 글자 데이터와 가려진 내용이 새 PDF에서 완전히 제거됩니다.</span>
+            <span>페이지 위에서 개인정보 부분을 <b>마우스나 손가락으로 드래그</b>하면 가려집니다. 저장할 때 모든 페이지가 <b>고해상도 이미지로 평탄화</b>되어 원본 글자 데이터(텍스트 레이어)는 새 PDF에 남지 않습니다. 모자이크는 시각적 가림용으로, 원본의 시각적 단서가 남을 수 있습니다.</span>
           </div>
 
           <div id="mask-pages" class="pages"></div>
@@ -262,10 +293,11 @@
           <section aria-labelledby="sec-howto">
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
-              <li>마스킹할 <b>PDF</b>를 선택합니다. 불러오면 페이지마다 미리보기가 나타납니다.</li>
-              <li>가림 방식을 <b>‘검은색 박스’ 또는 ‘모자이크’</b>로 고르고, 페이지 위에서 주민등록번호·계좌번호 등 가릴 부분을 <b>드래그</b>합니다.</li>
-              <li>잘못 그렸다면 <b>↶ 실행취소</b> 또는 가림 영역의 <b>×</b> 버튼으로 지웁니다. (Ctrl/⌘ + Z도 됩니다)</li>
-              <li><b>‘영구 마스킹 PDF 저장’</b>을 누르면 모든 페이지가 고해상도 이미지로 평탄화되어 새 PDF로 저장됩니다.</li>
+              <li>마스킹할 <b>PDF</b>를 선택합니다. 불러오면 페이지마다 미리보기가 나타납니다. (샘플 PDF로 먼저 시험해 볼 수 있습니다)</li>
+              <li>가림 방식을 고릅니다. 기본값은 <b>검은색 박스(불투명 단색)</b>이며 가장 확실합니다. <b>모자이크</b>는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다.</li>
+              <li>페이지 위에서 주민등록번호·계좌번호 등 가릴 부분을 <b>드래그</b>합니다. 잘못 그렸다면 <b>↶ 실행취소</b> 또는 가림 영역의 <b>×</b> 버튼으로 지웁니다. (Ctrl/⌘ + Z도 됩니다)</li>
+              <li><b>‘영구 마스킹 PDF 저장’</b>을 누르면 모든 페이지가 고해상도 이미지로 평탄화되어 새 PDF로 저장됩니다. 결과 카드의 <b>‘🔍 크게 확인’</b>으로 저장 전에 확대해 볼 수 있습니다.</li>
+              <li><b>마스킹 전후 확인법:</b> 저장 후 결과 PDF를 열어 ① 가린 곳이 모두 덮였는지 눈으로 확인하고, ② <b>Ctrl/⌘ + F 검색</b>과 글자 드래그로 가렸던 번호가 검색·복사되지 않는지 확인하세요. ③ 문서 속성(제목·작성자 등)에 원본 파일 이름이나 작성자 정보가 남지 않았는지도 확인할 수 있습니다.</li>
             </ol>
             <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
           </section>
@@ -281,12 +313,14 @@
           <section aria-labelledby="sec-care">
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
-              <li>저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 <b>텍스트 레이어를 제거</b>하므로, 마스킹본에서는 글자 검색·복사가 되지 않습니다.</li>
+              <li>저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 <b>텍스트 레이어를 제거</b>하므로, 마스킹본에서는 글자 검색·복사가 되지 않고 스크린리더 등 접근성 기능도 달라집니다.</li>
+              <li>전체 페이지를 이미지로 바꾸므로 <b>파일 용량</b>이 원본과 달라집니다. (스캔본은 작아질 수 있고, 글자·벡터 위주 문서는 커질 수 있습니다)</li>
+              <li><b>모자이크는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다.</b> 주민등록번호·계좌번호처럼 민감한 번호는 기본값인 <b>검은색 박스</b>를 사용하세요.</li>
               <li>가린 영역은 저장 전까지 <b>↶ 실행취소</b>(또는 Ctrl/⌘ + Z)로 되돌릴 수 있습니다.</li>
-              <li>주민등록번호·계좌번호처럼 민감한 번호는 모자이크보다 <b>검은색 박스</b>를 권장합니다.</li>
-              <li>저장 후에는 결과 PDF를 한 번 열어 가림 상태를 확인해 주세요.</li>
+              <li>저장 후에는 결과 PDF를 한 번 열어 가림 상태와 글자 검색 여부를 확인해 주세요.</li>
             </ul>
           </section>
+          <p class="ad-disclosure">이 페이지에는 사이트 운영 비용을 위한 Google AdSense 광고가 자동으로 게재될 수 있으며, 광고 영역은 도구의 파일 선택·처리 영역과 분리되어 있습니다. 광고는 Google이 자동으로 게재하며, 운영자는 선택한 파일이나 입력 내용을 광고에 제공하지 않습니다.</p>
         </div>
 
         <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
@@ -295,11 +329,11 @@
             <div class="faq-list" data-faq>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>가린 부분은 나중에 복원할 수 없나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 <b>원본 글자 데이터(텍스트 레이어)를 남기지 않습니다</b>. 새 PDF에는 가린 부분의 글자가 데이터로 존재하지 않으므로 복원할 수 없습니다.</p></div>
+              <div class="faq-a"><p>검은색 박스로 가린 부분은 불투명한 단색으로 완전히 덮여 복원할 수 없습니다. 저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 <b>원본 글자 데이터(텍스트 레이어)와 주석·원본 메타데이터도 새 PDF에 남지 않습니다</b>. 다만 <b>모자이크는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다</b>. 민감한 번호는 기본값인 검은색 박스를 사용하세요.</p></div>
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>검은색 박스와 모자이크는 어떻게 다른가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>검은색 박스는 영역을 완전한 검정으로 덮어 가장 확실합니다. 모자이크는 영역을 블록 단위 평균색으로 뭉개 글자가 읽히지 않게 하면서 문서의 모양은 덜 가립니다. 주민등록번호·계좌번호처럼 민감한 번호는 <b>검은색 박스</b>를 권장합니다.</p></div>
+              <div class="faq-a"><p>검은색 박스(기본값)는 영역을 불투명한 단색으로 완전히 덮어 가장 확실합니다. 모자이크는 블록 단위 평균색으로 뭉개 글자를 읽기 어렵게 하지만, <b>시각적 가림용이며 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다</b>. 주민등록번호·계좌번호처럼 민감한 번호는 <b>검은색 박스</b>를 권장합니다.</p></div>
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
@@ -311,11 +345,23 @@
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>평탄화하면 글자를 검색하거나 복사할 수 없나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 텍스트 레이어가 제거되므로 검색·복사가 되지 않습니다. 대신 가려진 정보가 완전히 사라지므로 제출용 마스킹본으로 적합합니다. 원본 파일은 수정되지 않고 새 파일로 저장됩니다.</p></div>
+              <div class="faq-a"><p>네. 텍스트 레이어가 제거되므로 글자 검색·복사가 되지 않고 스크린리더 같은 접근성 기능도 원본과 달라집니다. 페이지를 이미지로 다시 그리므로 파일 용량도 원본과 달라질 수 있습니다. 대신 가려진 정보가 새 PDF에 남지 않으므로 제출용 마스킹본으로 적합합니다. 원본 파일은 수정되지 않고 새 파일로 저장됩니다.</p></div>
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 PDF는 마스킹할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
               <div class="faq-a"><p>비밀번호로 잠긴 PDF는 열 수 없습니다. 비밀번호를 해제한 파일을 사용해 주세요.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>저장한 마스킹본은 어떻게 확인하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>저장된 결과 PDF를 PDF 뷰어로 열어 ① 가린 곳이 모두 덮였는지 눈으로 확인하고, ② Ctrl/⌘ + F 검색과 글자 드래그로 가렸던 번호가 검색·복사되지 않는지 확인하세요. ③ 문서 속성(제목·작성자 등)에 원본 파일 이름이나 작성자 정보가 남지 않았는지도 확인할 수 있습니다. 이 도구는 새 PDF를 만들 때 원본의 메타데이터·주석·텍스트 레이어를 복사하지 않으며, 저장 전에는 결과 카드의 ‘🔍 크게 확인’으로 확대해 볼 수 있습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>저장했더니 파일 용량이 달라졌어요. 왜 그런가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>마스킹본은 모든 페이지를 고해상도 이미지로 다시 그려 만든 새 PDF이기 때문입니다. 글자·벡터 위주 문서는 이미지로 바뀌면서 커질 수 있고, 이미지가 많은 스캔본은 다시 압축되면서 작아질 수 있습니다. 텍스트 검색·복사와 스크린리더 접근성도 원본과 달라집니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 아이폰 Safari에서도 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘PDF 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone·다운로드)을 골라 PDF를 불러옵니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. (기기 설정에 따라 저장 위치를 묻는 창이 뜰 수 있습니다) ③ 카카오톡·메일로 받은 PDF는 먼저 ‘파일’ 앱에 저장한 뒤 선택하면 편합니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요.</p></div>
             </details>
             </div>
           </section>
@@ -371,10 +417,11 @@
       <div class="busy-title" id="busy-title">처리 중…</div>
       <div class="busy-detail" id="busy-detail"></div>
       <div class="progress"><div class="progress-bar" id="busy-bar"></div></div>
+      <button type="button" class="btn ghost small busy-cancel" id="busy-cancel" hidden>취소</button>
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261222f" defer></script>
-  <script type="module" src="js/pdf-mask.js?v=20261222f"></script>
+  <script src="assets/site.js?v=20261224a" defer></script>
+  <script type="module" src="js/pdf-mask.js?v=20261224a"></script>
 </body>
 </html>

@@ -10,7 +10,8 @@ import {
   formatBytes, baseName, extOf, sanitizeFilename, downloadBlob, canvasToBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, raf,
-} from './core.js?v=20261222f';
+  fetchSampleFile, friendlyError, throwIfBusyCancelled, downloadZip,
+} from './core.js?v=20261224a';
 
 const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', label: 'WebP' },
@@ -43,6 +44,7 @@ function initImageConvert() {
     result: document.getElementById('imc-result'),
     count: document.getElementById('imc-count'),
     list: document.getElementById('imc-list'),
+    sample: document.getElementById('imc-sample'),
   };
 
   state = { items: [], running: false, fmt: 'webp' };
@@ -51,6 +53,23 @@ function initImageConvert() {
   els.change.addEventListener('click', () => els.input.click());
   els.clear.addEventListener('click', clearAll);
   els.run.addEventListener('click', runConvert);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const files = await Promise.all([
+          fetchSampleFile('samples/sample-photo.jpg', 'sample-photo.jpg', 'image/jpeg'),
+          fetchSampleFile('samples/sample-logo.png', 'sample-logo.png', 'image/png'),
+        ]);
+        await addFiles(files);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   els.format.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-format]');
@@ -326,12 +345,13 @@ async function runConvert() {
   const fmtKey = state.fmt;
   const fmt = FORMATS[fmtKey];
   const items = state.items.slice();
-  showBusy(`이미지를 ${fmt.label}로 변환하는 중입니다…`, `0 / ${items.length}장`);
+  showBusy(`이미지를 ${fmt.label}로 변환하는 중입니다…`, `0 / ${items.length}장`, { onCancel: () => {} });
 
   try {
     let totalBefore = 0;
     let totalAfter = 0;
     for (let i = 0; i < items.length; i++) {
+      throwIfBusyCancelled();
       const item = items[i];
       updateBusy(`${i + 1} / ${items.length}장 · ${item.name}`, i / items.length);
       try {
@@ -347,8 +367,10 @@ async function runConvert() {
         totalAfter += blob.size;
         renderItemMeta(item);
         await new Promise((r) => setTimeout(r, 140));   // 연속 다운로드 간격
+        throwIfBusyCancelled();
         downloadBlob(blob, item.resultName);
       } catch (err) {
+        if (err?.name === 'AbortError' || err?.cancelled) throw err;
         console.error(err);
         item.status = 'error';
         item.stateEl.textContent = '변환 실패';
@@ -357,6 +379,7 @@ async function runConvert() {
       }
       await raf();
     }
+    throwIfBusyCancelled();
     updateBusy('', 1);
 
     const done = items.filter((it) => it.status === 'done');
@@ -371,14 +394,40 @@ async function runConvert() {
       ? `${formatBytes(totalBefore)} → ${formatBytes(totalAfter)} (${pct}% 절감)`
       : `${formatBytes(totalBefore)} → ${formatBytes(totalAfter)} (${-pct}% 증가)`;
 
+    const zipName = `변환결과_${fmt.label}.zip`;
+    const actions = [];
+    if (done.length > 1) {
+      actions.push({
+        label: '📦 ZIP 한 번에 받기', primary: true,
+        onClick: async () => {
+          try {
+            await downloadZip(done.map((it) => ({ name: it.resultName, blob: it.resultBlob })), zipName);
+            showToast(`결과 ${done.length}장을 ZIP 하나로 저장했습니다.`);
+          } catch (e2) {
+            console.error(e2);
+            showToast(friendlyError(e2, 'ZIP 파일을 만들지 못했습니다.'));
+          }
+        },
+      });
+    }
+    actions.push({ label: '모두 다시 다운로드', onClick: () => redownloadAll(done) });
+
     renderResult(els.result, {
       ok: true,
       title: `이미지 변환 완료 · ${done.length}장 → ${fmt.label}`,
       meta: `${sizeText} · ${done.map((it) => it.resultName).join(', ')}`,
-      actions: [{ label: '모두 다시 다운로드', onClick: () => redownloadAll(done) }],
+      preview: done.map((it) => ({ name: it.resultName, blob: it.resultBlob, type: it.resultBlob.type })),
+      previewNote: '저장 전에 확대해 변환 결과를 확인하세요. 여러 장은 ‘ZIP 한 번에 받기’로 한 번에 저장할 수 있습니다.',
+      zipName,
+      actions,
     });
     showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드를 시작합니다.`);
   } catch (err) {
+    if (err?.name === 'AbortError' || err?.cancelled) {
+      hideResult(els.result);
+      showToast('변환을 취소했습니다.');
+      return;
+    }
     console.error(err);
     renderResult(els.result, { ok: false, title: '이미지를 변환하지 못했습니다', meta: humanError(err) });
     showToast('변환 중 오류가 발생했습니다.');
@@ -394,7 +443,7 @@ function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/image|이미지|decode/i.test(msg)) return '이미지를 불러오지 못했습니다. JPG · PNG · WebP · GIF · BMP 파일인지 확인해 주세요.';
   if (/memory|메모리/i.test(msg)) return '이미지가 너무 커서 처리하지 못했습니다. 더 작은 이미지로 나눠 변환해 주세요.';
-  return msg || '알 수 없는 오류가 발생했습니다.';
+  return friendlyError(err, msg || '알 수 없는 오류가 발생했습니다.');
 }
 
 function boot() {

@@ -8,8 +8,8 @@ import {
   openPdf, formatBytes, baseName, extOf, sanitizeFilename, todayStamp,
   readFileAsBytes, downloadBlob, canvasToBlob, showToast,
   showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-  bindPointerReorder,
-} from './core.js?v=20261222f';
+  bindPointerReorder, fetchSampleFile, friendlyError, throwIfBusyCancelled,
+} from './core.js?v=20261224a';
 
 const A4_W = 595.28;
 const A4_H = 841.89;
@@ -34,6 +34,7 @@ export function initMerge() {
     filename: document.getElementById('merge-filename'),
     run: document.getElementById('merge-run'),
     result: document.getElementById('merge-result'),
+    sample: document.getElementById('merge-sample'),
   };
 
   els.filename.value = `병합문서_${todayStamp()}.pdf`;
@@ -45,6 +46,23 @@ export function initMerge() {
     renderList();
   });
   els.run.addEventListener('click', runMerge);
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const [f1, f2] = await Promise.all([
+          fetchSampleFile('samples/sample-application.pdf', 'sample-application.pdf', 'application/pdf'),
+          fetchSampleFile('samples/sample-notice.pdf', 'sample-notice.pdf', 'application/pdf'),
+        ]);
+        await addFiles([f1, f2]);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   // 목록 이벤트 (순서 이동 · 삭제)
   els.list.addEventListener('click', (e) => {
@@ -181,7 +199,7 @@ function humanError(err) {
   if (/password|비밀번호/i.test(msg)) return '비밀번호로 잠긴 문서는 열 수 없습니다.';
   if (/Invalid PDF|No PDF|구조/i.test(msg)) return '올바른 PDF 파일이 아닙니다.';
   if (/이미지/.test(msg)) return msg;
-  return msg;
+  return friendlyError(err, msg);
 }
 
 async function inspectPdf(bytes) {
@@ -340,12 +358,13 @@ async function runMerge() {
 
   running = true;
   els.run.disabled = true;
-  showBusy('PDF를 병합하는 중입니다…', `${items.length}개 파일 준비 중`);
+  showBusy('PDF를 병합하는 중입니다…', `${items.length}개 파일 준비 중`, { onCancel: () => {} });
 
   try {
     const out = await PDFDocument.create();
 
     for (let i = 0; i < items.length; i++) {
+      throwIfBusyCancelled();
       const it = items[i];
       updateBusy(`${i + 1} / ${items.length} · ${it.name}`, i / items.length);
 
@@ -379,6 +398,7 @@ async function runMerge() {
       }
       await new Promise((r) => setTimeout(r, 0));
     }
+    throwIfBusyCancelled();
 
     updateBusy('PDF 파일로 저장하는 중…', 0.96);
 
@@ -401,6 +421,8 @@ async function runMerge() {
       ok: true,
       title: `병합 완료 · ${pages}페이지`,
       meta: `${items.length}개 파일 ${formatBytes(inputBytes)} → ${formatBytes(blob.size)} · ${filename} · 브라우저 안에서 생성됨`,
+      preview: [{ name: filename, blob, type: 'application/pdf' }],
+      previewNote: '저장 전에 확대해 병합 순서와 페이지를 확인하세요. PDF는 페이지 버튼으로 넘겨볼 수 있습니다.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(lastResult.blob, lastResult.filename) },
       ],
@@ -409,6 +431,11 @@ async function runMerge() {
     downloadBlob(blob, filename);
     showToast(`PDF 병합 완료 (${pages}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
+    if (err?.name === 'AbortError' || err?.cancelled) {
+      hideResult(els.result);
+      showToast('병합을 취소했습니다. 결과 파일을 만들지 않았습니다.');
+      return;
+    }
     console.error(err);
     renderResult(els.result, {
       ok: false,

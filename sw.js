@@ -1,13 +1,13 @@
 // =========================================================================
 // WorkOnDevice — Service Worker (PWA 오프라인 실행)
-// · 로컬 정적 자산(HTML 18종 · CSS · JS · 로컬 lib · 아이콘)을 설치 시 미리 캐시합니다.
+// · 로컬 정적 자산(HTML 18종 · CSS · JS · 로컬 lib · 아이콘 · 가상 샘플)을 설치 시 미리 캐시합니다.
 // · HTML 내비게이션은 network-first(최신 버전 우선) → 오프라인이면 캐시로 엽니다.
 // · CSS·JS·lib·이미지 등 정적 자산은 cache-first + 백그라운드 갱신(stale-while-revalidate).
 // · 애드센스 등 교차 출처(외부) 요청은 절대 가로채거나 캐시하지 않고 네트워크로만 보냅니다.
 // =========================================================================
 'use strict';
 
-const VERSION = '20261222f';
+const VERSION = '20261224a';
 const CACHE_PREFIX = 'workondevice-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -257,6 +257,12 @@ const PRECACHE = [
   'pdf-watermark.html',
   'privacy.html',
   'qr-generator.html',
+  'samples/sample-application.pdf',
+  'samples/sample-id-card.png',
+  'samples/sample-logo.png',
+  'samples/sample-notice.pdf',
+  'samples/sample-photo.jpg',
+  'samples/sample-scan.jpg',
   'samples/sample.hwpx',
   'text-clean.html',
   'text-diff.html',

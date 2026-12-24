@@ -5,7 +5,7 @@
 //  - 입력한 내용은 어디에도 전송되지 않으며 이 브라우저 안에서만 처리됩니다.
 // =========================================================================
 
-import { showToast } from './core.js?v=20261222f';
+import { showToast } from './core.js?v=20261224a';
 
 const MAX_DIFF_CELLS = 4_000_000;   // LCS 표 크기 상한 (약 2000줄 × 2000줄)
 const MAX_RENDER_ROWS = 2500;
@@ -94,36 +94,211 @@ function initTextDiff() {
 }
 
 // ----------------------------- JSON 도우미 -----------------------------
+// JSON.parse()는 Number.MAX_SAFE_INTEGER(±9,007,199,254,740,991)를 넘는 정수를
+// IEEE-754 배정밀도 숫자로 바꾸면서 정밀도를 잃습니다. 예를 들어
+// {"id":9007199254740992} 와 {"id":9007199254740993} 이 둘 다 9007199254740992가 됩니다.
+// 그래서 이 도구는 숫자를 JS 숫자로 변환하지 않고 "원문 토큰" 그대로 보존하는
+// 자체 JSON 파서로 문법을 검증·정리·비교합니다. → 큰 정수도 정확히 다른 값으로 검출합니다.
+
+const MAX_SAFE_INT = 9007199254740991n;
+
+function parseJsonLossless(text) {
+  const src = String(text);
+  const len = src.length;
+  let pos = 0;
+  const bigNumbers = [];
+  const fail = (msg) => { throw new SyntaxError(`${msg} (위치 ${pos})`); };
+  const skipWs = () => {
+    while (pos < len) {
+      const c = src.charCodeAt(pos);
+      if (c === 0x20 || c === 0x0a || c === 0x0d || c === 0x09) pos++;
+      else break;
+    }
+  };
+  const parseString = () => {
+    pos++; // 여는 큰따옴표
+    let out = '';
+    while (pos < len) {
+      const ch = src[pos];
+      if (ch === '"') { pos++; return out; }
+      if (ch === '\\') {
+        pos++;
+        if (pos >= len) fail('Unterminated escape in JSON string');
+        const e = src[pos++];
+        if (e === '"' || e === '\\' || e === '/') out += e;
+        else if (e === 'b') out += '\b';
+        else if (e === 'f') out += '\f';
+        else if (e === 'n') out += '\n';
+        else if (e === 'r') out += '\r';
+        else if (e === 't') out += '\t';
+        else if (e === 'u') {
+          const hex = src.slice(pos, pos + 4);
+          if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail('Invalid Unicode escape in JSON string');
+          pos += 4;
+          out += String.fromCharCode(parseInt(hex, 16));
+        } else {
+          fail(`Bad escaped character ${JSON.stringify(e)} in JSON string`);
+        }
+      } else {
+        if (ch.charCodeAt(0) < 0x20) fail('Bad control character in JSON string');
+        out += ch;
+        pos++;
+      }
+    }
+    fail('Unterminated string in JSON');
+  };
+  const parseNumber = () => {
+    const start = pos;
+    if (src[pos] === '-') pos++;
+    if (pos >= len) fail('Unexpected end of number in JSON');
+    if (src[pos] === '0') {
+      pos++;
+    } else if (src[pos] >= '1' && src[pos] <= '9') {
+      while (pos < len && src[pos] >= '0' && src[pos] <= '9') pos++;
+    } else {
+      fail('Invalid number in JSON');
+    }
+    let isInteger = true;
+    if (src[pos] === '.') {
+      isInteger = false;
+      pos++;
+      if (!(src[pos] >= '0' && src[pos] <= '9')) fail('Unterminated fractional number in JSON');
+      while (pos < len && src[pos] >= '0' && src[pos] <= '9') pos++;
+    }
+    if (src[pos] === 'e' || src[pos] === 'E') {
+      isInteger = false;
+      pos++;
+      if (src[pos] === '+' || src[pos] === '-') pos++;
+      if (!(src[pos] >= '0' && src[pos] <= '9')) fail('Exponent part is missing a number in JSON');
+      while (pos < len && src[pos] >= '0' && src[pos] <= '9') pos++;
+    }
+    const raw = src.slice(start, pos);   // ← 숫자 원문 토큰을 그대로 보존합니다.
+    if (isInteger) {
+      try {
+        const big = BigInt(raw);
+        if (big > MAX_SAFE_INT || big < -MAX_SAFE_INT) bigNumbers.push(raw);
+      } catch (_) { /* ignore */ }
+    }
+    return { type: 'number', raw };
+  };
+  const parseObject = () => {
+    pos++; // {
+    const map = new Map();
+    skipWs();
+    if (src[pos] === '}') { pos++; return { type: 'object', entries: [] }; }
+    while (true) {
+      skipWs();
+      if (src[pos] !== '"') fail('Expected double-quoted property name in JSON');
+      const key = parseString();
+      skipWs();
+      if (src[pos] !== ':') fail("Expected ':' after property name in JSON");
+      pos++;
+      const val = parseValue();
+      map.set(key, val);   // 같은 키가 다시 나오면 마지막 값이 이깁니다(JSON.parse와 동일).
+      skipWs();
+      if (src[pos] === ',') { pos++; continue; }
+      if (src[pos] === '}') { pos++; break; }
+      fail("Expected ',' or '}' after property value in JSON");
+    }
+    return { type: 'object', entries: [...map.entries()] };
+  };
+  const parseArray = () => {
+    pos++; // [
+    const items = [];
+    skipWs();
+    if (src[pos] === ']') { pos++; return { type: 'array', items }; }
+    while (true) {
+      items.push(parseValue());
+      skipWs();
+      if (src[pos] === ',') { pos++; continue; }
+      if (src[pos] === ']') { pos++; break; }
+      fail("Expected ',' or ']' after array element in JSON");
+    }
+    return { type: 'array', items };
+  };
+  const parseValue = () => {
+    skipWs();
+    if (pos >= len) fail('Unexpected end of JSON input');
+    const ch = src[pos];
+    if (ch === '{') return parseObject();
+    if (ch === '[') return parseArray();
+    if (ch === '"') return { type: 'string', value: parseString() };
+    if (ch === '-' || (ch >= '0' && ch <= '9')) return parseNumber();
+    if (src.startsWith('true', pos)) { pos += 4; return { type: 'boolean', value: true }; }
+    if (src.startsWith('false', pos)) { pos += 5; return { type: 'boolean', value: false }; }
+    if (src.startsWith('null', pos)) { pos += 4; return { type: 'null' }; }
+    fail(`Unexpected token ${JSON.stringify(ch)} in JSON`);
+  };
+
+  const node = parseValue();
+  skipWs();
+  if (pos < len) fail('Unexpected non-whitespace character after JSON');
+  return { node, bigNumbers };
+}
+
+/** 보존한 AST를 2칸 들여쓰기 JSON 문자열로 되돌립니다. (숫자는 원문 그대로) */
+function stringifyJsonLossless(node, sortKeys) {
+  const fmt = (n, depth) => {
+    if (n.type === 'object') {
+      if (!n.entries.length) return '{}';
+      const entries = sortKeys
+        ? [...n.entries].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+        : n.entries;
+      const pad = '  '.repeat(depth + 1);
+      return `{\n${entries.map(([k, v]) => `${pad}${JSON.stringify(k)}: ${fmt(v, depth + 1)}`).join(',\n')}\n${'  '.repeat(depth)}}`;
+    }
+    if (n.type === 'array') {
+      if (!n.items.length) return '[]';
+      const pad = '  '.repeat(depth + 1);
+      return `[\n${n.items.map((v) => `${pad}${fmt(v, depth + 1)}`).join(',\n')}\n${'  '.repeat(depth)}]`;
+    }
+    if (n.type === 'string') return JSON.stringify(n.value);
+    if (n.type === 'number') return n.raw;          // ← 원문 숫자 토큰 그대로 출력
+    if (n.type === 'boolean') return n.value ? 'true' : 'false';
+    return 'null';
+  };
+  return fmt(node, 0);
+}
 
 function validateJson(text) {
   try {
-    return { ok: true, value: JSON.parse(text) };
+    const { node, bigNumbers } = parseJsonLossless(text);
+    return { ok: true, node, bigNumbers };
   } catch (err) {
     return { ok: false, error: String(err?.message || err) };
   }
 }
 
-function sortDeep(value) {
-  if (Array.isArray(value)) return value.map(sortDeep);
-  if (value && typeof value === 'object') {
-    const out = {};
-    for (const key of Object.keys(value).sort()) out[key] = sortDeep(value[key]);
-    return out;
-  }
-  return value;
+function jsonTypeLabel(node) {
+  if (node.type === 'array') return `배열 ${node.items.length}개`;
+  if (node.type === 'object') return `객체 ${node.entries.length}개 키`;
+  return '기본 값';
 }
 
 function normalizeJson(text, sortKeys) {
   const res = validateJson(text);
   if (!res.ok) return res;
-  const value = sortKeys ? sortDeep(res.value) : res.value;
-  return { ok: true, value: res.value, text: JSON.stringify(value, null, 2) };
+  return { ok: true, node: res.node, bigNumbers: res.bigNumbers, text: stringifyJsonLossless(res.node, sortKeys) };
 }
 
 function setStatus(el, text, cls) {
   el.textContent = text;
   el.classList.remove('ok', 'err');
   if (cls) el.classList.add(cls);
+}
+
+function updateBigIntNote() {
+  const el = document.getElementById('td-bigint');
+  if (!el) return;
+  if (mode !== 'json') { el.hidden = true; el.textContent = ''; return; }
+  const ra = validateJson(els.a.value);
+  const rb = validateJson(els.b.value);
+  const nums = [...(ra.ok ? ra.bigNumbers : []), ...(rb.ok ? rb.bigNumbers : [])];
+  const uniq = [...new Set(nums)];
+  if (!uniq.length) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.textContent = `정밀도 안내: JS Number.MAX_SAFE_INTEGER(±9,007,199,254,740,991)를 넘는 큰 정수가 ${uniq.length}개 있습니다(예: ${uniq[0]}). `
+    + '일반 JSON.parse()는 이 값을 반올림해 정밀도를 잃지만, 이 도구는 숫자 원문을 그대로 보존해 비교하므로 다른 값은 정확히 “다름”으로 표시합니다.';
 }
 
 function updateJsonStatus(which) {
@@ -133,15 +308,16 @@ function updateJsonStatus(which) {
   const text = ta.value;
   if (!text.trim()) {
     setStatus(el, 'JSON 입력 대기', '');
+    updateBigIntNote();
     return;
   }
   const res = validateJson(text);
   if (res.ok) {
-    const type = Array.isArray(res.value) ? `배열 ${res.value.length}개` : res.value && typeof res.value === 'object' ? `객체 ${Object.keys(res.value).length}개 키` : '기본 값';
-    setStatus(el, `유효한 JSON · ${type}`, 'ok');
+    setStatus(el, `유효한 JSON · ${jsonTypeLabel(res.node)}`, 'ok');
   } else {
     setStatus(el, `JSON 오류: ${res.error}`, 'err');
   }
+  updateBigIntNote();
 }
 
 // ----------------------------- 모드 · 동작 -----------------------------
@@ -163,6 +339,7 @@ function setMode(next) {
   els.a.placeholder = json ? 'JSON을 붙여 넣으세요. 예: {"name":"WorkOnDevice","count":13}' : '비교할 원본 텍스트를 붙여 넣으세요.';
   els.b.placeholder = json ? '비교할 다른 JSON을 붙여 넣으세요.' : '비교할 변경 후 텍스트를 붙여 넣으세요.';
   if (json) { updateJsonStatus('a'); updateJsonStatus('b'); }
+  else updateBigIntNote();
   hideError();
   els.result.hidden = true;
 }

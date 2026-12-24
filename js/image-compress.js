@@ -9,8 +9,8 @@
 import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, openImageBitmap,
-} from './core.js?v=20261222f';
+  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
+} from './core.js?v=20261224a';
 
 let els = null;
 let state = null;   // { bitmap, name, size, type, bytes, width, height, exporting }
@@ -45,6 +45,10 @@ export function initImageCompress() {
     previewWrap: document.getElementById('ic-preview-wrap'),
     preview: document.getElementById('ic-preview'),
     result: document.getElementById('ic-result'),
+    target: document.getElementById('ic-target'),
+    targetClear: document.getElementById('ic-target-clear'),
+    targetNote: document.getElementById('ic-target-note'),
+    sample: document.getElementById('ic-sample'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadImage(files[0]), { single: true });
@@ -75,6 +79,27 @@ export function initImageCompress() {
   [els.customW, els.customH].forEach((inp) => inp.addEventListener('input', () => scheduleEstimate()));
   els.keepRatio.addEventListener('change', () => scheduleEstimate());
   els.exif.addEventListener('change', () => { updateExifNote(); scheduleEstimate(); });
+  if (els.target) {
+    els.target.addEventListener('input', () => scheduleEstimate());
+    els.target.addEventListener('keydown', (e) => { if (e.key === 'Enter') scheduleEstimate(0); });
+  }
+  if (els.targetClear) {
+    els.targetClear.addEventListener('click', () => { els.target.value = ''; scheduleEstimate(0); els.target.focus(); });
+  }
+  if (els.sample) {
+    els.sample.addEventListener('click', async () => {
+      try {
+        els.sample.disabled = true;
+        const file = await fetchSampleFile('samples/sample-photo.jpg', 'sample-photo.jpg', 'image/jpeg');
+        await loadImage(file);
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '샘플 파일을 불러오지 못했습니다.'));
+      } finally {
+        els.sample.disabled = false;
+      }
+    });
+  }
 
   updateFormatUi();
   updateSizeUi();
@@ -117,7 +142,15 @@ function updateSizeUi() {
 function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
   if (/image|이미지|decode/i.test(msg)) return '이미지를 불러오지 못했습니다. JPG · PNG · WebP 파일인지 확인해 주세요.';
-  return msg;
+  return friendlyError(err, msg);
+}
+
+/** 목표 용량(KB) 입력값 → 바이트. 비었거나 잘못된 값이면 null */
+function targetBytesFromInput() {
+  if (!els.target) return null;
+  const kb = Number(els.target.value);
+  if (!Number.isFinite(kb) || kb <= 0) return null;
+  return Math.round(Math.min(kb, 51200) * 1024);
 }
 
 function teardown() {
@@ -176,7 +209,7 @@ async function loadImage(file) {
     scheduleEstimate(0);
     showToast(`이미지를 불러왔습니다 (${bitmap.width}×${bitmap.height}). 옵션을 조절해 보세요.`);
   } catch (err) {
-    console.error(err);
+    console.warn(err);
     showToast(humanError(err));
   } finally {
     hideBusy();
@@ -291,13 +324,78 @@ function injectExifSegment(jpegBytes, segment) {
 async function buildCompressed() {
   if (!state) return null;
   const fmt = currentFormat();
-  const { w: tw, h: th } = computeTargetSize();
-  const canvas = drawScaled(state.bitmap, tw, th, fmt === 'jpg');
-  const quality = clamp((parseInt(els.quality.value, 10) || 80) / 100, 0.1, 1);
   const mime = fmt === 'jpg' ? 'image/jpeg' : fmt === 'webp' ? 'image/webp' : 'image/png';
-  let blob = await canvasToBlob(canvas, mime, fmt === 'png' ? undefined : quality);
-  canvas.width = 0;
-  canvas.height = 0;
+  const baseQuality = clamp((parseInt(els.quality.value, 10) || 80) / 100, 0.1, 1);
+  const targetBytes = targetBytesFromInput();
+
+  const encodeAt = async (w, h, q) => {
+    const canvas = drawScaled(state.bitmap, w, h, fmt === 'jpg');
+    const b = await canvasToBlob(canvas, mime, fmt === 'png' ? undefined : q);
+    canvas.width = 0;
+    canvas.height = 0;
+    return b;
+  };
+
+  const { w: startW, h: startH } = computeTargetSize();
+  let tw = startW;
+  let th = startH;
+  let quality = baseQuality;
+  let blob = await encodeAt(tw, th, quality);
+  let targetAttempted = false;
+
+  // 목표 용량이 정해졌고 기본 설정 결과가 목표를 넘으면 → 품질 자동 조절 → 필요하면 크기 축소
+  if (targetBytes && blob.size > targetBytes) {
+    targetAttempted = true;
+    let hit = false;
+    if (fmt !== 'png') {
+      // 0.10 ~ 기본 품질 사이에서 이진 탐색(8회)으로 목표 이하가 되는 가장 높은 품질을 찾습니다.
+      let lo = 0.10;
+      let hi = baseQuality;
+      let best = null;
+      for (let iter = 0; iter < 8; iter++) {
+        const mid = Math.round(((lo + hi) / 2) * 100) / 100;
+        const b = await encodeAt(tw, th, mid);
+        await new Promise((r) => setTimeout(r, 0));
+        if (b.size <= targetBytes) {
+          best = { blob: b, q: mid };
+          hi = mid;
+        } else {
+          lo = mid;
+        }
+        if (hi - lo < 0.02) break;
+      }
+      if (best) {
+        blob = best.blob;
+        quality = best.q;
+        hit = true;
+      } else {
+        quality = 0.10;
+        blob = await encodeAt(tw, th, quality);
+        if (blob.size <= targetBytes) hit = true;
+      }
+    }
+    if (!hit) {
+      // 크기 줄이기: 현재 용량과 목표의 비율(제곱근)만큼 가로·세로를 줄여 반복합니다.
+      if (fmt !== 'png') {
+        quality = 0.10;
+        blob = await encodeAt(tw, th, quality);
+      }
+      for (let iter = 0; iter < 9; iter++) {
+        if (blob.size <= targetBytes) { hit = true; break; }
+        const ratio = Math.sqrt(targetBytes / blob.size) * 0.96;
+        const scale = Math.max(0.25, Math.min(0.9, ratio));
+        const nw = Math.max(64, Math.round(tw * scale));
+        const nh = Math.max(64, Math.round(th * scale));
+        if (nw === tw && nh === th) break;
+        tw = nw;
+        th = nh;
+        blob = await encodeAt(tw, th, quality);
+        await new Promise((r) => setTimeout(r, 0));
+      }
+      if (blob.size <= targetBytes) hit = true;
+    }
+    if (fmt === 'png' && targetBytes && blob.size > targetBytes) hit = false;
+  }
 
   // 브라우저가 WebP 인코딩을 지원하지 않으면 canvas.toBlob이 PNG를 반환합니다.
   let ext = fmt;
@@ -317,7 +415,12 @@ async function buildCompressed() {
     }
   }
 
-  return { blob, width: tw, height: th, mime: blob.type || mime, ext: ext === 'jpg' ? 'jpg' : ext, exifKept };
+  return {
+    blob, width: tw, height: th, mime: blob.type || mime, ext: ext === 'jpg' ? 'jpg' : ext,
+    exifKept, quality, targetBytes,
+    targetHit: targetBytes ? blob.size <= targetBytes : null,
+    targetAttempted,
+  };
 }
 
 function scheduleEstimate(delay = 260) {
@@ -340,6 +443,7 @@ async function runEstimate() {
     const pct = state.size > 0 ? Math.round((diff / state.size) * 100) : 0;
     els.saved.textContent = pct > 0 ? `${pct}% 절감` : pct === 0 ? '변화 없음' : `${Math.abs(pct)}% 증가`;
     els.saved.classList.toggle('up', pct <= 0);
+    updateTargetNote(result);
 
     if (!els.preview.src || els.preview.dataset.seq !== String(seq)) {
       const url = URL.createObjectURL(result.blob);
@@ -353,6 +457,27 @@ async function runEstimate() {
     if (seq !== estimateSeq) return;
     console.error(err);
     els.newSize.textContent = '계산 실패';
+    if (els.targetNote) els.targetNote.textContent = friendlyError(err);
+  }
+}
+
+function updateTargetNote(result) {
+  if (!els.targetNote) return;
+  if (!result || !result.targetBytes) {
+    els.targetNote.classList.remove('target-hit', 'target-miss');
+    els.targetNote.textContent = '비워 두면 품질 슬라이더 값 그대로 저장합니다. 입력하면 목표 용량 이하가 될 때까지 품질을 자동으로 낮추고, 필요하면 크기도 단계적으로 줄입니다.';
+    return;
+  }
+  const kb = Math.round(result.targetBytes / 1024);
+  if (result.targetHit) {
+    els.targetNote.classList.add('target-hit');
+    els.targetNote.classList.remove('target-miss');
+    const qText = result.ext === 'png' ? `크기 ${result.width}×${result.height}px` : `품질 ${Math.round(result.quality * 100)}%`;
+    els.targetNote.textContent = `목표 ${kb}KB 이하 맞춤 완료 — 결과 ${formatBytes(result.blob.size)} (${qText}로 자동 조절)`;
+  } else {
+    els.targetNote.classList.add('target-miss');
+    els.targetNote.classList.remove('target-hit');
+    els.targetNote.textContent = `목표에 맞추지 못했습니다 — 현재 ${formatBytes(result.blob.size)} (${result.width}×${result.height}px). JPG·WebP를 고르거나 최대 크기를 더 줄여 보세요.`;
   }
 }
 
@@ -363,8 +488,9 @@ async function downloadResult() {
   showBusy('이미지를 압축하는 중입니다…', `${state.width}×${state.height}px 원본 처리`);
 
   try {
-    const result = estimate || await buildCompressed();
+    const result = await buildCompressed();   // 목표 용량 입력 직후에도 최신 설정으로 다시 계산합니다.
     if (!result) throw new Error('이미지를 변환하지 못했습니다.');
+    estimate = result; updateTargetNote(result);
     updateBusy('파일로 저장하는 중…', 0.9);
 
     const filename = `${baseName(state.name)}_압축.${result.ext}`;
@@ -372,11 +498,16 @@ async function downloadResult() {
     const pct = state.size > 0 ? Math.round((diff / state.size) * 100) : 0;
     const savedText = pct > 0 ? `${pct}% 절감` : pct === 0 ? '용량 변화 없음' : `용량 ${Math.abs(pct)}% 증가`;
     const exifText = result.exifKept ? '원본 EXIF 유지' : 'EXIF·위치정보 제거';
+    const targetText = result.targetBytes
+      ? ` · 목표 ${Math.round(result.targetBytes / 1024)}KB ${result.targetHit ? '맞춤' : '미달(가장 가까운 결과)'}`
+      : '';
 
     renderResult(els.result, {
       ok: true,
       title: `압축 완료 · ${formatBytes(state.size)} → ${formatBytes(result.blob.size)} (${savedText})`,
-      meta: `${filename} · ${result.width}×${result.height}px · ${result.ext.toUpperCase()} · ${exifText}`,
+      meta: `${filename} · ${result.width}×${result.height}px · ${result.ext.toUpperCase()} · ${exifText}${targetText}`,
+      preview: [{ name: filename, blob: result.blob, type: result.mime }],
+      previewNote: '저장 전에 확대해 화질을 확인하세요. 목표 용량에 맞춘 결과라면 글자가 흐려지지 않았는지 함께 살펴보세요.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(result.blob, filename) },
       ],

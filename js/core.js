@@ -118,6 +118,127 @@ export function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v));
 }
 
+// ----------------------------- 가상 샘플 · ZIP(무압축 STORE) -----------------------------
+
+/** 사이트에 포함된 가상 샘플 파일을 fetch로 읽어 File로 돌려줍니다. (오프라인에서는 SW 캐시에서 로드) */
+export async function fetchSampleFile(path, filename, type) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error('샘플 파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+  const blob = await res.blob();
+  return new File([blob], filename, { type: type || blob.type || 'application/octet-stream' });
+}
+
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/**
+ * 여러 결과를 하나의 ZIP 파일(무압축 STORE)로 묶습니다.
+ *  - 외부 라이브러리 없이 자체 구현한 표준 ZIP(PKZIP) 구조이며, 파일 이름은 UTF-8 플래그(0x0800)를 씁니다.
+ *  - 결과물이 이미 압축된 PDF·JPG·PNG·WebP이므로 압축 없이(STORE) 빠르게 묶습니다.
+ * @param {{name:string, blob?:Blob, data?:Uint8Array}[]} entries
+ * @returns {Promise<Blob>}
+ */
+export async function buildZipBlob(entries) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  for (const e of entries) {
+    const data = e.data instanceof Uint8Array ? e.data : new Uint8Array(await e.blob.arrayBuffer());
+    const nameBytes = enc.encode(e.name);
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, dosTime, true);
+    dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    chunks.push(lh, data);
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    central.push(ch);
+    offset += lh.length + data.length;
+  }
+  const centralSize = central.reduce((a, c) => a + c.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  return new Blob([...chunks, ...central, eocd], { type: 'application/zip' });
+}
+
+/** 결과 여러 개를 ZIP 하나로 묶어 다운로드합니다. */
+export async function downloadZip(entries, zipName) {
+  const blob = await buildZipBlob(entries);
+  downloadBlob(blob, zipName || 'workondevice_결과.zip');
+  return blob;
+}
+
+/** 자주 나오는 오류(메모리 부족 · 저장 공간 · 손상된 이미지 · 취소)를 사람이 읽기 쉬운 문장으로 바꿉니다. */
+export function friendlyError(err, fallback = '알 수 없는 오류가 발생했습니다.') {
+  const name = String(err?.name || '');
+  const msg = String(err?.message || err || '');
+  if (name === 'AbortError' || err?.cancelled) return '사용자가 작업을 취소했습니다.';
+  if (name === 'QuotaExceededError' || /quota/i.test(msg)) {
+    return '브라우저 저장 공간이 부족해 파일을 만들지 못했습니다. 다운로드 폴더의 여유 공간을 확인해 주세요.';
+  }
+  if (name === 'RangeError' || /allocation failed|out of memory|Array buffer allocation|Invalid typed array length|Invalid array length/i.test(msg)) {
+    return '파일이 너무 커서 이 기기의 메모리로 처리하지 못했습니다. 파일을 나누거나 크기를 줄여 다시 시도해 주세요.';
+  }
+  if (/could not be decoded|InvalidStateError|The source image/i.test(msg)) {
+    return '이미지를 읽지 못했습니다. 손상되지 않은 JPG·PNG·WebP 파일인지 확인해 주세요.';
+  }
+  return msg || fallback;
+}
+
 /** 이미지 파일을 ImageBitmap으로 엽니다. (JPG · PNG · WebP · GIF 첫 프레임 · BMP) */
 export async function openImageBitmap(file) {
   try {
@@ -142,7 +263,10 @@ export function showToast(message, ms = 3400) {
   toastTimer = setTimeout(() => el.classList.remove('show'), ms);
 }
 
-export function showBusy(title, detail = '') {
+let busyCancelHandler = null;
+let busyCancelled = false;
+
+export function showBusy(title, detail = '', options = {}) {
   const overlay = document.getElementById('busy');
   if (!overlay) return;
   const t = document.getElementById('busy-title');
@@ -151,10 +275,46 @@ export function showBusy(title, detail = '') {
   if (t) t.textContent = title;
   if (d) d.textContent = detail;
   if (bar) bar.style.width = '0%';
+  busyCancelled = false;
+  busyCancelHandler = typeof options.onCancel === 'function' ? options.onCancel : null;
+  const cancelBtn = document.getElementById('busy-cancel');
+  if (cancelBtn) {
+    cancelBtn.hidden = !busyCancelHandler;
+    cancelBtn.disabled = false;
+    cancelBtn.textContent = '취소';
+    cancelBtn.onclick = () => {
+      if (!busyCancelHandler || busyCancelled) return;
+      busyCancelled = true;
+      cancelBtn.disabled = true;
+      cancelBtn.textContent = '취소 중…';
+      const dd = document.getElementById('busy-detail');
+      if (dd) dd.textContent = '작업을 취소하는 중…';
+      try { busyCancelHandler(); } catch (_) { /* ignore */ }
+    };
+  }
   overlay.hidden = false;
 }
 
+/** 처리 도중 취소 버튼을 누르면 실행할 함수를 지정합니다. (showBusy 옵션 없이도 설정 가능) */
+export function setBusyCancel(onCancel) {
+  busyCancelHandler = typeof onCancel === 'function' ? onCancel : null;
+  const cancelBtn = document.getElementById('busy-cancel');
+  if (cancelBtn) cancelBtn.hidden = !busyCancelHandler;
+}
+
+export function isBusyCancelled() { return busyCancelled; }
+
+/** 취소되었으면 AbortError를 던져 처리 루프를 빠져나갑니다. */
+export function throwIfBusyCancelled() {
+  if (!busyCancelled) return;
+  const err = new Error('사용자가 작업을 취소했습니다.');
+  err.name = 'AbortError';
+  err.cancelled = true;
+  throw err;
+}
+
 export function updateBusy(detail, fraction) {
+  if (busyCancelled) return;
   const d = document.getElementById('busy-detail');
   const bar = document.getElementById('busy-bar');
   if (d && detail != null) d.textContent = detail;
@@ -167,6 +327,7 @@ export function updateBusy(detail, fraction) {
 export function hideBusy() {
   const overlay = document.getElementById('busy');
   if (overlay) overlay.hidden = true;
+  busyCancelHandler = null;
 }
 
 // ----------------------------- 결과 카드 · 드롭존 -----------------------------
@@ -200,6 +361,24 @@ export function renderResult(host, info) {
 
   const actions = document.createElement('div');
   actions.className = 'result-actions';
+  // 저장 전 확대 확인(미리보기 모달) — 결과 카드의 첫 번째 동작으로 제공합니다.
+  if (info.preview && info.preview.length && info.ok !== false) {
+    const pv = document.createElement('button');
+    pv.type = 'button';
+    pv.className = 'btn small primary';
+    pv.id = info.previewId || '';
+    if (!pv.id) pv.removeAttribute('id');
+    pv.textContent = info.previewLabel || '🔍 크게 확인';
+    pv.addEventListener('click', () => {
+      openPreviewModal({
+        title: info.title || '결과 미리보기',
+        items: info.preview,
+        note: info.previewNote || '',
+        zipName: info.zipName || '',
+      });
+    });
+    actions.appendChild(pv);
+  }
   for (const act of info.actions || []) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -351,4 +530,238 @@ export function bindPointerReorder(container, { itemSelector, handleSelector, ge
 
   container.addEventListener('pointerup', (e) => finish(e, false));
   container.addEventListener('pointercancel', (e) => finish(e, true));
+}
+
+// ----------------------------- 저장 전 확대 미리보기 모달 -----------------------------
+// 모든 도구가 공통으로 쓰는 결과 확대 확인 뷰어입니다. (이미지는 <img>, PDF는 PDF.js 캔버스)
+// 결과 카드의 '🔍 크게 확인' 버튼이나 도구에서 openPreviewModal()을 호출해 엽니다.
+
+let previewEls = null;
+let previewState = null;
+
+function ensurePreviewModal() {
+  if (previewEls) return previewEls;
+  const root = document.createElement('div');
+  root.className = 'wd-preview';
+  root.id = 'wd-preview';
+  root.hidden = true;
+  root.innerHTML = `
+    <div class="wd-preview-backdrop" data-wd-preview-close></div>
+    <div class="wd-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="wd-preview-title">
+      <div class="wd-preview-head">
+        <strong id="wd-preview-title">결과 미리보기</strong>
+        <span class="badge-subtle" id="wd-preview-count" hidden></span>
+        <span class="tool-spacer"></span>
+        <button type="button" class="icon-btn" id="wd-preview-prev" aria-label="이전 결과" hidden>‹</button>
+        <button type="button" class="icon-btn" id="wd-preview-next" aria-label="다음 결과" hidden>›</button>
+        <button type="button" class="icon-btn" id="wd-preview-close" aria-label="미리보기 닫기">✕</button>
+      </div>
+      <div class="wd-preview-stage" id="wd-preview-stage" tabindex="0"></div>
+      <div class="wd-preview-pager" id="wd-preview-pager" hidden>
+        <button type="button" class="btn ghost small" id="wd-preview-page-prev">‹ 이전 페이지</button>
+        <output id="wd-preview-page" aria-live="polite">1 / 1</output>
+        <button type="button" class="btn ghost small" id="wd-preview-page-next">다음 페이지 ›</button>
+      </div>
+      <div class="wd-preview-bar">
+        <button type="button" class="btn ghost small" id="wd-preview-zoom-out" aria-label="축소">− 축소</button>
+        <output id="wd-preview-zoom" aria-live="polite">맞춤 100%</output>
+        <button type="button" class="btn ghost small" id="wd-preview-zoom-in" aria-label="확대">＋ 확대</button>
+        <span class="wd-preview-name" id="wd-preview-name"></span>
+        <span class="tool-spacer"></span>
+        <button type="button" class="btn primary small" id="wd-preview-save">이 결과 저장</button>
+        <button type="button" class="btn ghost small" id="wd-preview-zip" hidden>ZIP 한 번에 받기</button>
+      </div>
+      <p class="wd-preview-note" id="wd-preview-note"></p>
+    </div>`;
+  document.body.appendChild(root);
+  const $ = (id) => root.querySelector('#' + id);
+  previewEls = {
+    root, title: $('wd-preview-title'), count: $('wd-preview-count'), prev: $('wd-preview-prev'), next: $('wd-preview-next'),
+    close: $('wd-preview-close'), stage: $('wd-preview-stage'), pager: $('wd-preview-pager'), pagePrev: $('wd-preview-page-prev'),
+    pageNext: $('wd-preview-page-next'), pageOut: $('wd-preview-page'), zoomOut: $('wd-preview-zoom-out'), zoomIn: $('wd-preview-zoom-in'),
+    zoom: $('wd-preview-zoom'), name: $('wd-preview-name'), save: $('wd-preview-save'), zip: $('wd-preview-zip'), note: $('wd-preview-note'),
+  };
+  previewEls.close.addEventListener('click', closePreviewModal);
+  previewEls.root.querySelector('.wd-preview-backdrop').addEventListener('click', closePreviewModal);
+  previewEls.prev.addEventListener('click', () => stepPreview(-1));
+  previewEls.next.addEventListener('click', () => stepPreview(1));
+  previewEls.pagePrev.addEventListener('click', () => stepPreviewPage(-1));
+  previewEls.pageNext.addEventListener('click', () => stepPreviewPage(1));
+  previewEls.zoomOut.addEventListener('click', () => setPreviewZoom(-0.25));
+  previewEls.zoomIn.addEventListener('click', () => setPreviewZoom(0.25));
+  previewEls.save.addEventListener('click', () => {
+    if (!previewState) return;
+    const it = previewState.items[previewState.idx];
+    downloadBlob(it.blob, it.name);
+    showToast(`‘${it.name}’ 파일 저장을 시작했습니다.`);
+  });
+  previewEls.zip.addEventListener('click', async () => {
+    if (!previewState) return;
+    try {
+      await downloadZip(previewState.items.map((it) => ({ name: it.name, blob: it.blob })), previewState.zipName || 'workondevice_결과.zip');
+      showToast(`결과 ${previewState.items.length}개를 ZIP 하나로 저장했습니다.`);
+    } catch (err) {
+      showToast(friendlyError(err, 'ZIP 파일을 만들지 못했습니다.'));
+    }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (!previewEls || previewEls.root.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePreviewModal(); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); setPreviewZoom(0.25); }
+    else if (e.key === '-') { e.preventDefault(); setPreviewZoom(-0.25); }
+  });
+  return previewEls;
+}
+
+function releasePreviewResources() {
+  const st = previewState;
+  if (!st) return;
+  if (st.url) { try { URL.revokeObjectURL(st.url); } catch (_) { /* ignore */ } st.url = null; }
+  if (st.pdf) { try { st.pdf.destroy(); } catch (_) { /* ignore */ } st.pdf = null; }
+}
+
+/**
+ * 저장 전 결과를 크게 확인하는 미리보기 모달을 엽니다.
+ * @param {{title?:string, items:{name:string, blob:Blob, type?:string}[], note?:string, zipName?:string}} opts
+ */
+export async function openPreviewModal({ title = '결과 미리보기', items = [], note = '', zipName = '' } = {}) {
+  const els = ensurePreviewModal();
+  const list = (items || []).filter((it) => it && it.blob).map((it) => ({
+    name: it.name || '결과', blob: it.blob, type: it.type || it.blob.type || '',
+  }));
+  if (!list.length) return;
+  releasePreviewResources();
+  previewState = { items: list, idx: 0, zoom: 1, page: 1, pageCount: 1, pdf: null, url: null, zipName, seq: 0, focusBack: document.activeElement };
+  els.title.textContent = title || '결과 미리보기';
+  els.count.hidden = list.length < 2;
+  els.count.textContent = `${list.length}개 결과`;
+  els.prev.hidden = list.length < 2;
+  els.next.hidden = list.length < 2;
+  els.zip.hidden = list.length < 2;
+  els.note.textContent = note || '저장 전에 결과를 확대해 확인하세요. 고칠 부분이 있으면 닫고 설정을 바꾼 뒤 다시 저장하면 됩니다.';
+  els.root.hidden = false;
+  document.body.classList.add('wd-preview-open');
+  els.close.focus();
+  await renderPreviewItem();
+}
+
+export function closePreviewModal() {
+  if (!previewEls || previewEls.root.hidden) return;
+  const fb = previewState?.focusBack;
+  releasePreviewResources();
+  previewState = null;
+  previewEls.root.hidden = true;
+  previewEls.stage.innerHTML = '';
+  document.body.classList.remove('wd-preview-open');
+  if (fb && typeof fb.focus === 'function') { try { fb.focus(); } catch (_) { /* ignore */ } }
+}
+
+function stepPreview(delta) {
+  if (!previewState || previewState.items.length < 2) return;
+  const n = previewState.items.length;
+  previewState.idx = (previewState.idx + delta + n) % n;
+  previewState.zoom = 1;
+  previewState.page = 1;
+  renderPreviewItem();
+}
+
+function stepPreviewPage(delta) {
+  if (!previewState || previewState.pageCount < 2) return;
+  const n = previewState.pageCount;
+  previewState.page = Math.min(n, Math.max(1, previewState.page + delta));
+  renderPreviewItem();
+}
+
+function setPreviewZoom(delta) {
+  if (!previewState) return;
+  previewState.zoom = Math.round(clamp(previewState.zoom + delta, 0.5, 3) * 100) / 100;
+  renderPreviewItem();
+}
+
+async function renderPreviewItem() {
+  const els = previewEls;
+  const st = previewState;
+  if (!els || !st) return;
+  const seq = ++st.seq;
+  const item = st.items[st.idx];
+  if (st.url) { try { URL.revokeObjectURL(st.url); } catch (_) { /* ignore */ } st.url = null; }
+  if (st.pdf) { try { st.pdf.destroy(); } catch (_) { /* ignore */ } st.pdf = null; }
+  st.pageCount = 1;
+  st.page = 1;
+  els.stage.innerHTML = '';
+  els.stage.setAttribute('aria-busy', 'true');
+  els.count.textContent = `${st.idx + 1} / ${st.items.length}`;
+  els.name.textContent = item.name;
+  els.zoom.textContent = st.zoom === 1 ? '맞춤 100%' : `${Math.round(st.zoom * 100)}%`;
+  els.pager.hidden = true;
+
+  const isPdf = /\.pdf$/i.test(item.name) || item.type === 'application/pdf';
+  try {
+    if (isPdf) {
+      const bytes = new Uint8Array(await item.blob.arrayBuffer());
+      const pdf = await openPdf(bytes);
+      if (!previewState || seq !== previewState.seq) { try { pdf.destroy(); } catch (_) { /* ignore */ } return; }
+      st.pdf = pdf;
+      st.pageCount = pdf.numPages;
+      els.pager.hidden = st.pageCount < 2;
+      await renderPreviewPdfPage(seq);
+    } else {
+      const url = URL.createObjectURL(item.blob);
+      st.url = url;
+      const img = document.createElement('img');
+      img.className = 'wd-preview-img';
+      img.alt = `${item.name} 미리보기`;
+      img.decoding = 'async';
+      await new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = url;
+      });
+      if (!previewState || seq !== previewState.seq) return;
+      const stageW = Math.max(240, els.stage.clientWidth - 28);
+      const natW = img.naturalWidth || 800;
+      const fit = Math.min(1, stageW / natW);
+      img.style.width = `${Math.round(natW * fit * st.zoom)}px`;
+      els.stage.appendChild(img);
+    }
+  } catch (err) {
+    if (!previewState || seq !== previewState.seq) return;
+    const msg = document.createElement('p');
+    msg.className = 'wd-preview-error';
+    msg.textContent = `미리보기를 표시하지 못했습니다: ${friendlyError(err)}`;
+    els.stage.appendChild(msg);
+  } finally {
+    if (previewState && seq === previewState.seq) els.stage.removeAttribute('aria-busy');
+  }
+}
+
+async function renderPreviewPdfPage(seq) {
+  const els = previewEls;
+  const st = previewState;
+  if (!st?.pdf) return;
+  els.pageOut.textContent = `${st.page} / ${st.pageCount}`;
+  els.pagePrev.disabled = st.page <= 1;
+  els.pageNext.disabled = st.page >= st.pageCount;
+  const page = await st.pdf.getPage(st.page);
+  if (!previewState || seq !== previewState.seq) return;
+  const base = page.getViewport({ scale: 1 });
+  const stageW = Math.max(240, els.stage.clientWidth - 28);
+  const fit = Math.min(1.25, stageW / base.width);
+  let scale = Math.max(0.3, fit * st.zoom);
+  const maxDim = 4200;
+  scale = Math.min(scale, maxDim / Math.max(base.width, base.height));
+  const vp = page.getViewport({ scale });
+  const canvas = document.createElement('canvas');
+  canvas.className = 'wd-preview-canvas';
+  canvas.width = Math.max(1, Math.ceil(vp.width));
+  canvas.height = Math.max(1, Math.ceil(vp.height));
+  canvas.setAttribute('aria-label', `${st.items[st.idx].name} ${st.page}페이지 미리보기`);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  if (!previewState || seq !== previewState.seq) return;
+  els.stage.innerHTML = '';
+  els.stage.appendChild(canvas);
+  els.zoom.textContent = st.zoom === 1 ? '맞춤 100%' : `${Math.round(st.zoom * 100)}%`;
 }

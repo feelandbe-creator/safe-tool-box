@@ -7,21 +7,21 @@
   <meta name="description" content="흐린 사진과 어두운 문서 스캔을 브라우저 안에서만 선명하게 보정합니다. 문서·스캔 보정, 사진 선명화(Unsharp Mask), 2배 확대 보정, 직접 조절과 전후 비교 미리보기를 제공하는 무료 이미지 화질 보정 도구.">
   <link rel="canonical" href="https://workondevice.com/image-enhance.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261222f">
+  <link rel="manifest" href="manifest.webmanifest?v=20261224a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261222f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261224a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이미지 선명화 · 화질 보정 — 흐린 사진·문서 스캔 또렷하게 | WorkOnDevice">
   <meta property="og:description" content="흐린 사진과 어두운 문서 스캔을 브라우저 안에서만 선명하게 보정합니다. 문서·스캔 보정, 사진 선명화(Unsharp Mask), 2배 확대 보정, 직접 조절과 전후 비교 미리보기를 제공하는 무료 이미지 화질 보정 도구.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261222f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261224a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261222f">
+  <link rel="stylesheet" href="assets/styles.css?v=20261224a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,7 +92,23 @@
           "name": "파일이 서버로 전송되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 모든 보정은 브라우저의 Canvas와 순수 JavaScript로 이 탭 안에서만 처리됩니다. 서버로 보내는 요청은 0건이며, 인터넷 연결을 끊고도 동작합니다."
+            "text": "아니요. 모든 보정은 브라우저의 Canvas와 순수 JavaScript로 이 탭 안에서만 처리됩니다. 서버로 보내는 요청은 0건이며, 한 번 방문해 페이지가 캐시된 뒤에는 인터넷 연결을 끊고도 동작합니다. (최초 1회는 온라인 방문이 필요합니다.)"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 아이폰 Safari에서도 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘이미지 선택’을 누르면 나타나는 메뉴에서 ‘사진 보관함’·‘사진 찍기’·‘파일 앱’ 중에서 고릅니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. 사진 앱에 넣고 싶으면 ‘파일’ 앱에서 결과 이미지를 열어 공유(⬆) → ‘이미지 저장’을 누르세요. ③ 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "목표 용량(예: 500KB 이하)에 맞춰 저장할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. ‘목표 용량 (KB, 선택)’에 500처럼 입력하면 결과가 그 용량 이하가 될 때까지 JPG·WebP는 품질을 50~100%에서 자동으로 낮추고, 그래도 넘으면 크기를 줄여 맞춥니다. PNG는 품질 조절이 없어 크기만 줄입니다. 품질을 가장 낮춰도 목표에 닿지 않으면 ‘목표에 맞추지 못했습니다’ 안내와 함께 가능한 가장 가까운 결과를 보여 주며, 그때는 JPG·WebP를 고르거나 배율을 낮추면 해결됩니다."
           }
         }
       ]
@@ -214,6 +230,10 @@
           <span class="btn primary dz-cta">이미지 선택</span>
           <input type="file" id="ie-input" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*" hidden>
         </div>
+        <div class="sample-row">
+          <button type="button" class="btn ghost small" id="ie-sample">샘플 스캔 이미지로 시험하기</button>
+          <span class="sample-note">어둡고 흐릿한 가상 고지서(개인정보 없음)로 화질 보정을 시험해 봅니다.</span>
+        </div>
 
         <div class="enh-limit" id="ie-limit" role="note">
           <span class="enh-limit-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.2h.01"/></svg></span>
@@ -295,6 +315,16 @@
                 <input type="range" id="ie-quality" min="50" max="100" step="1" value="92">
               </div>
 
+              <div class="field-block">
+                <label class="field-label" for="ie-target">목표 용량 (KB, 선택)</label>
+                <div class="target-size-row">
+                  <input type="number" id="ie-target" min="10" max="51200" step="10" inputmode="numeric" placeholder="예: 500" aria-describedby="ie-target-note">
+                  <span>KB 이하로 맞추기</span>
+                  <button type="button" class="btn ghost small" id="ie-target-clear">해제</button>
+                </div>
+                <p class="check-note target-note" id="ie-target-note">비워 두면 품질 슬라이더 값 그대로 저장합니다. 입력하면 목표 용량 이하가 되도록 품질(필요하면 크기)을 자동으로 맞춥니다. PNG는 크기만 줄입니다.</p>
+              </div>
+
               <button type="button" class="btn primary big full" id="ie-run">보정 · 다운로드</button>
               <div id="ie-result" class="result-card" hidden></div>
             </aside>
@@ -341,7 +371,7 @@
               <li>보정할 <b>이미지(JPG · PNG · WebP · GIF · BMP)</b>를 선택합니다. 원본과 보정 결과가 전후 비교 미리보기에 나란히 나타납니다.</li>
               <li><b>보정 프리셋</b>을 고릅니다 — <b>문서 · 스캔 보정</b>, <b>사진 선명화(언샵 마스크 · Unsharp Mask)</b>, <b>2배 확대 보정</b>, <b>직접 조절</b>. 프리셋을 누르면 아래 슬라이더 값이 함께 바뀝니다.</li>
               <li>필요하면 <b>선명도(0~100) · 밝기 · 대비 · 채도(-40~+40) · 배율(1x / 1.5x / 2x)</b>를 직접 조절하고, <b>나란히 · 원본 · 보정 후</b> 보기로 원본과 결과를 비교합니다.</li>
-              <li><b>저장 형식(PNG · JPG · WebP)</b>을 고른 뒤 <b>‘보정 · 다운로드’</b>를 누릅니다.</li>
+              <li><b>저장 형식(PNG · JPG · WebP)</b>을 고르고, 제출 용량에 맞춰야 하면 <b>‘목표 용량 (KB, 선택)’</b>에 500처럼 입력한 뒤 <b>‘보정 · 다운로드’</b>를 누릅니다. 결과 카드의 <b>‘🔍 크게 확인’</b>으로 저장 전에 확대해 볼 수 있습니다.</li>
             </ol>
             <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
           </section>
@@ -359,10 +389,12 @@
             <ul class="tip-list caution">
               <li>선명도·대비를 너무 높이면 윤곽 주변에 밝고 어두운 테두리(할로)나 노이즈가 생길 수 있습니다. 40~60 사이부터 조금씩 올려 보세요.</li>
               <li>2배 확대 보정은 고품질 리샘플링과 샤프닝으로 윤곽을 살리는 것이며, 없던 정보를 새로 만드는 것은 아닙니다.</li>
+              <li><b>목표 용량</b>을 입력하면 JPG·WebP는 품질을 50~100%에서 자동 조절하고, 그래도 넘으면 크기를 단계적으로 줄입니다. PNG는 품질 조절이 없어 크기만 줄입니다. 목표가 너무 작으면 글자가 흐려질 수 있고, 맞추지 못하면 결과 카드에 ‘목표에 맞추지 못했습니다’라고 표시됩니다.</li>
               <li>원본이 아주 큰 경우 처리 안정성을 위해 최대 1,200만 픽셀 · 긴 변 6,000px에 맞춰 배율을 자동 조정합니다.</li>
               <li>저장할 때 이미지를 캔버스에 다시 그려 새로 인코딩하므로 EXIF · GPS 위치정보는 자동으로 제거됩니다.</li>
             </ul>
           </section>
+          <p class="ad-disclosure">이 페이지에는 사이트 운영 비용을 위한 Google AdSense 광고가 자동으로 게재될 수 있으며, 광고 영역은 도구의 파일 선택·처리 영역과 분리되어 있습니다. 광고는 Google이 자동으로 게재하며, 운영자는 선택한 파일이나 입력 내용을 광고에 제공하지 않습니다.</p>
         </div>
 
         <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
@@ -391,7 +423,15 @@
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. 모든 보정은 브라우저의 <b>Canvas</b>와 순수 JavaScript로 이 탭 안에서만 처리됩니다. 서버로 보내는 요청은 0건이며, 인터넷 연결을 끊고도 동작합니다.</p></div>
+              <div class="faq-a"><p>아니요. 모든 보정은 브라우저의 <b>Canvas</b>와 순수 JavaScript로 이 탭 안에서만 처리됩니다. 서버로 보내는 요청은 0건이며, 한 번 방문해 페이지가 캐시된 뒤에는 인터넷 연결을 끊고도 동작합니다. (최초 1회는 온라인 방문이 필요합니다.)</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 아이폰 Safari에서도 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘이미지 선택’을 누르면 나타나는 메뉴에서 ‘사진 보관함’·‘사진 찍기’·‘파일 앱’ 중에서 고릅니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. 사진 앱에 넣고 싶으면 ‘파일’ 앱에서 결과 이미지를 열어 공유(⬆) → ‘이미지 저장’을 누르세요. ③ 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>목표 용량(예: 500KB 이하)에 맞춰 저장할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. ‘목표 용량 (KB, 선택)’에 500처럼 입력하면 결과가 그 용량 이하가 될 때까지 JPG·WebP는 품질을 50~100%에서 자동으로 낮추고, 그래도 넘으면 크기를 줄여 맞춥니다. PNG는 품질 조절이 없어 크기만 줄입니다. 품질을 가장 낮춰도 목표에 닿지 않으면 ‘목표에 맞추지 못했습니다’ 안내와 함께 가능한 가장 가까운 결과를 보여 주며, 그때는 JPG·WebP를 고르거나 배율을 낮추면 해결됩니다.</p></div>
             </details>
             </div>
           </section>
@@ -439,10 +479,11 @@
       <div class="busy-title" id="busy-title">처리 중…</div>
       <div class="busy-detail" id="busy-detail"></div>
       <div class="progress"><div class="progress-bar" id="busy-bar"></div></div>
+      <button type="button" class="btn ghost small busy-cancel" id="busy-cancel" hidden>취소</button>
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261222f" defer></script>
-  <script type="module" src="js/image-enhance.js?v=20261222f"></script>
+  <script src="assets/site.js?v=20261224a" defer></script>
+  <script type="module" src="js/image-enhance.js?v=20261224a"></script>
 </body>
 </html>
