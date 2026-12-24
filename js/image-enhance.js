@@ -13,7 +13,7 @@ import {
   formatBytes, baseName, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261224a';
+} from './core.js?v=20261224b';
 
 const PRESETS = {
   doc: {

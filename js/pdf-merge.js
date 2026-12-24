@@ -9,7 +9,7 @@ import {
   readFileAsBytes, downloadBlob, canvasToBlob, showToast,
   showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError, throwIfBusyCancelled,
-} from './core.js?v=20261224a';
+} from './core.js?v=20261224b';
 
 const A4_W = 595.28;
 const A4_H = 841.89;

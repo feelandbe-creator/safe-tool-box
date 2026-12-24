@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261224a';
+const VERSION = '20261224b';
 const CACHE_PREFIX = 'workondevice-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -218,8 +218,13 @@ const PRECACHE = [
   'lib/cmaps/WP-Symbol.bcmap',
   'lib/iccs/CGATS001Compat-v2-micro.icc',
   'lib/iccs/LICENSE',
+  'lib/licenses/LiberationSans-SOURCE.md',
+  'lib/licenses/pako-LICENSE.txt',
   'lib/licenses/pdf-lib-LICENSE.md',
+  'lib/licenses/pdf-lib-standard-fonts-LICENSE.txt',
+  'lib/licenses/pdf-lib-upng-LICENSE.txt',
   'lib/licenses/pdfjs-dist-LICENSE.txt',
+  'lib/licenses/tslib-LICENSE.txt',
   'lib/pdf-lib.esm.min.js',
   'lib/pdf.min.js',
   'lib/pdf.worker.min.js',

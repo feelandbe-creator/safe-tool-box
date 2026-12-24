@@ -5,7 +5,7 @@
 //  - 입력한 내용은 어디에도 전송되지 않으며 이 브라우저 안에서만 처리됩니다.
 // =========================================================================
 
-import { showToast } from './core.js?v=20261224a';
+import { showToast } from './core.js?v=20261224b';
 
 const MAX_DIFF_CELLS = 4_000_000;   // LCS 표 크기 상한 (약 2000줄 × 2000줄)
 const MAX_RENDER_ROWS = 2500;

@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-24 (캐시 버스팅 `20261224a`)
+최종 대조: 2026-12-24 (캐시 버스팅 `20261224b`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -18,17 +18,44 @@
 
 | 하위 구성요소 | 포함 위치 | 라이선스 | 확인 근거 |
 |---|---|---|---|
-| tslib | `lib/pdf-lib.esm.min.js` 내 번들 | Apache-2.0 | 파일 머리말 "Copyright (c) Microsoft Corporation… Apache License, Version 2.0" |
-| pako (zlib inflate/deflate) | `lib/pdf-lib.esm.min.js` 내 번들 | MIT | 번들 내 `pako`·`inflate` 식별자 |
-| @pdf-lib/standard-fonts (Helvetica 등 표준 글꼴 메트릭) | `lib/pdf-lib.esm.min.js` 내 번들 | MIT | npm `pdf-lib@1.17.1` 의존성 · 번들 내 `StandardFonts`·`Helvetica` |
-| @pdf-lib/upng | `lib/pdf-lib.esm.min.js` 내 번들 | MIT | npm `pdf-lib@1.17.1` 의존성 (`@pdf-lib/upng` 1.0.x) |
+| tslib **1.11.1** | `lib/pdf-lib.esm.min.js` 내 번들 | Apache-2.0 (© Microsoft Corporation) | `lib/licenses/tslib-LICENSE.txt` · 파일 머리말 "Copyright (c) Microsoft Corporation… Apache License, Version 2.0" |
+| pako **1.0.11** (zlib inflate/deflate) | `lib/pdf-lib.esm.min.js` 내 번들 | **(MIT AND Zlib)** — 일반 코드 MIT(© 2014–2017 Vitaly Puzrin·Andrei Tuputcyn), `/lib/zlib` 포팅 코드 Zlib(© 1995–2013 Jean-loup Gailly·Mark Adler, © 2014–2017 Vitaly Puzrin·Andrey Tupitsin; zlib 1.2.8 기반) | `lib/licenses/pako-LICENSE.txt` · npm `pako@1.0.11` `"license": "(MIT AND Zlib)"` · 번들 내 `pako deflate/inflate (from Nodeca project)` |
+| @pdf-lib/standard-fonts **1.0.0** (Helvetica 등 표준 글꼴 메트릭) | `lib/pdf-lib.esm.min.js` 내 번들 | MIT (© 2018 Andrew Dillon) | `lib/licenses/pdf-lib-standard-fonts-LICENSE.txt` · npm `pdf-lib@1.17.1` 의존성 `^1.0.0` · 번들 내 `StandardFonts`·`Helvetica` |
+| @pdf-lib/upng **1.0.1** (PNG/APNG 디코더·인코더) | `lib/pdf-lib.esm.min.js` 내 번들 | MIT (© 2017 Photopea — UPNG.js 포크) | `lib/licenses/pdf-lib-upng-LICENSE.txt` · npm `pdf-lib@1.17.1` 의존성 `^1.0.1` |
 | Adobe CMap 리소스 | `lib/cmaps/` (169개 파일) | BSD 계열 (Adobe Systems Incorporated, 1990–2009) | `lib/cmaps/LICENSE` |
 | Foxit 표준 글꼴 (`FoxitFixed*`, `FoxitSerif*`, `FoxitSymbol`, `FoxitDingbats`) | `lib/standard_fonts/` (10개 `.pfb`) | BSD-3-Clause (PDFium Authors) | `lib/standard_fonts/LICENSE_FOXIT` |
-| Liberation 표준 글꼴 (`LiberationSans-*`) | `lib/standard_fonts/` (4개 `.ttf`) | GPL v2 + 글꼴 예외(Embedding Exception) | `lib/standard_fonts/LICENSE_LIBERATION` |
+| Liberation Sans **1.07.4** (`LiberationSans-*`) | `lib/standard_fonts/` (4개 `.ttf`, 135~162 KB) | GPL v2 + Liberation 글꼴 예외 (© 2007 Red Hat, Inc.) | `lib/standard_fonts/LICENSE_LIBERATION` · 버전·원본 소스 경로 `lib/licenses/LiberationSans-SOURCE.md` |
 | WASM 디코더: jbig2 (PDFium), openjpeg (BSD-2), qcms (MIT) | `lib/wasm/` (`jbig2.wasm` · `openjpeg.wasm` · `qcms_bg.wasm` 및 `*_nowasm_fallback.js`) | 각 파일 머리말 라이선스 | `lib/wasm/LICENSE_JBIG2`, `LICENSE_OPENJPEG`, `LICENSE_QCMS`, `LICENSE_PDFJS_*` |
 | ICC 프로파일 (`CGATS001Compat-v2-micro.icc`) | `lib/iccs/` | CC0 1.0 | `lib/iccs/LICENSE` |
 
-> `about.html`의 라이선스 표(7행)는 위 표의 주 항목(pdf-lib 1.17.1 · PDF.js 6.5.438 · 자체 구현 HWPX·Canvas·QR·Diff·JSON 파서·ZIP·로고·아이콘·샘플)과 문구·버전이 일치하며, 각주에 하위 구성요소(tslib, @pdf-lib/standard-fonts·upng, Adobe CMap, Foxit·Liberation, WASM 디코더, ICC 프로파일)의 라이선스 파일 경로를 명시했습니다.
+> `about.html`의 라이선스 표는 위 표의 주 항목(pdf-lib 1.17.1 · PDF.js 6.5.438 · pako 1.0.11 · 자체 구현 HWPX·Canvas·QR·Diff·JSON 파서·ZIP·로고·아이콘·샘플)과 문구·버전이 일치하며, 각주에 하위 구성요소(tslib, @pdf-lib/standard-fonts·upng, pako, Adobe CMap, Foxit·Liberation, WASM 디코더, ICC 프로파일)의 라이선스 파일 경로와 사운드 미사용을 명시했습니다.
+
+### pdf-lib 번들 하위 구성요소 라이선스 원문 (`lib/licenses/`)
+
+pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 LICENSE 원문을 각각의 npm 패키지에서 확인해 개별 파일로 포함했습니다.
+
+| 파일 | 대상 | 라이선스 | 저작권자 | 원문 출처 |
+|---|---|---|---|---|
+| `lib/licenses/pako-LICENSE.txt` | pako 1.0.11 | (MIT AND Zlib) | MIT: © 2014–2017 Vitaly Puzrin, Andrei Tuputcyn / Zlib(`lib/zlib`): © 1995–2013 Jean-loup Gailly, Mark Adler · © 2014–2017 Vitaly Puzrin, Andrey Tupitsin | npm `pako@1.0.11` `LICENSE` + `lib/zlib/README` (github.com/nodeca/pako) |
+| `lib/licenses/pdf-lib-upng-LICENSE.txt` | @pdf-lib/upng 1.0.1 | MIT | © 2017 Photopea | npm `@pdf-lib/upng@1.0.1` `LICENSE` (github.com/Hopding/upng — UPNG.js 포크) |
+| `lib/licenses/pdf-lib-standard-fonts-LICENSE.txt` | @pdf-lib/standard-fonts 1.0.0 | MIT | © 2018 Andrew Dillon | npm `@pdf-lib/standard-fonts@1.0.0` `LICENSE.md` (github.com/Hopding/standard-fonts) |
+| `lib/licenses/tslib-LICENSE.txt` | tslib 1.11.1 | Apache-2.0 | © Microsoft Corporation | npm `tslib@1.11.1` `LICENSE.txt`·`CopyrightNotice.txt` (github.com/Microsoft/tslib) |
+
+- **`pako` 라이선스 표기 정정**: pako 1.0.11은 npm 메타데이터의 라이선스가 **`(MIT AND Zlib)`**입니다. 일반 코드는 MIT(© 2014–2017 Vitaly Puzrin, Andrei Tuputcyn), `lib/zlib` 폴더(zlib 1.2.8을 JavaScript로 포팅한 부분)는 Zlib 라이선스(© 1995–2013 Jean-loup Gailly, Mark Adler · © 2014–2017 Vitaly Puzrin, Andrey Tupitsin, 조건 3개: 출처 미허위 표시·변경본 표시·고지 유지)입니다. 이 문서와 `about.html`의 표기도 `MIT` 단독이 아니라 **`(MIT AND Zlib)`**으로 적고 원저작자와 Zlib 조건을 함께 밝힙니다.
+- 위 4개 라이선스 파일은 `sw.js` `PRECACHE`에도 포함되어 오프라인에서도 함께 제공됩니다.
+
+### Liberation Sans 1.07.4 — 버전·원본 소스 제공 경로·글꼴 예외
+
+- **배포 파일**: `lib/standard_fonts/LiberationSans-{Regular,Bold,Italic,BoldItalic}.ttf` (139,512 / 137,052 / 162,036 / 135,124 B) — pdfjs-dist 6.5.438 `standard_fonts/`의 파일과 SHA-256까지 바이트 단위로 동일하며, name 테이블은 4개 모두 **Version 1.07.4**, 저작권은 `Copyright (c) 2007 Red Hat, Inc. All rights reserved. LIBERATION is a trademark of Red Hat, Inc.`입니다.
+- **라이선스**: **GNU GPL v2 + Liberation 글꼴 예외(Liberation Font Exception)** — 전문 `lib/standard_fonts/LICENSE_LIBERATION` (1.07.4 소스 배포본의 `License.txt` + `COPYING` 원문 그대로). Liberation 2.00 이상의 SIL OFL 1.1이 아닙니다.
+- **버전 확인 경로**: PDF.js 6.5.438 `external/standard_fonts/README.md`가 "the unmodified upstream release of Liberation Sans 1.07.4"로 명시하며, 글꼴 name 테이블의 `Version 1.07.4`와 일치합니다.
+- **원본 소스 제공 경로 (GPL v2 제3조)**: 수정하지 않은 1.07.4 업스트림 바이너리이므로 대응 소스는 1.07.4 원본 소스 배포본 그대로입니다.
+  - `liberation-fonts-1.07.4.tar.gz` (FontForge `.sfd` 소스 + 빌드 스크립트, 2,937,949 B, SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`) — Debian 소스 아카이브: https://deb.debian.org/debian/pool/main/f/fonts-liberation/fonts-liberation_1.07.4.orig.tar.gz
+  - 업스트림 저장소(1.07 계열): https://github.com/liberationfonts/liberation-1.7-fonts · 1.07.4 릴리스 커밋 `dbeb786b4ede1eaec2ec5cb8d3b75d21641e2a35` (저장소 기본 브랜치는 이후 1.07.5로 갱신됨)
+  - PDF.js 6.5.438 배포본: https://github.com/mozilla/pdf.js/tree/0a4153349dc473ba950fc17941c5ca7eda43c1de/external/standard_fonts
+  - 라이선스 안내: https://fedoraproject.org/wiki/Licensing:LiberationFontLicense
+  - 상세 안내문: `lib/licenses/LiberationSans-SOURCE.md`
+- **문서 삽입 예외와 재배포의 구분**: 글꼴 예외 (a)는 이 글꼴을 사용해 만든 문서에 글꼴을 삽입해도 그 문서가 GPL v2 적용 대상이 되지 않는다는 뜻이며(사용자가 이 도구로 만든 PDF는 글꼴 때문에 GPL이 되지 않음), 사이트가 글꼴 파일 자체를 `lib/standard_fonts/`에 두고 **재배포**하는 것까지 면제하지는 않습니다. 그래서 라이선스 전문·저작권 고지·원본 소스 경로를 함께 제공하며, WorkOnDevice는 글꼴 파일을 수정하지 않았습니다.
 
 ---
 
@@ -59,6 +86,7 @@
 | PDF 워터마크 글자 | 저장 시에만 방문 기기의 시스템 한글 글꼴로 캔버스에 그림 | 별도 폰트 파일 배포 없음 |
 | 가상 샘플 파일 | `samples/sample-application.pdf`, `sample-notice.pdf`, `sample-id-card.png`, `sample-photo.jpg`, `sample-scan.jpg`, `sample-logo.png`, `sample.hwpx` | WorkOnDevice 자체 제작. 모든 이름·번호·금액·기관은 **가상**이며 실제 개인정보·실제 기관과 무관. (`work/make_site_samples.py`로 생성) |
 | 미리보기 스크린샷 | `preview-*.png` (저장소 루트, 사이트 배포에는 직접 쓰이지 않는 기록용) | WorkOnDevice 화면 캡처 |
+| 사운드(오디오) | 없음 | **사용 안 함** — 외부 음원·배경음악·효과음·오디오 라이브러리 0건 (5절 참고) |
 
 ---
 
@@ -71,14 +99,23 @@
 
 ---
 
-## 5. 대조·검증 명령
+## 5. 사운드(오디오) — 사용 안 함
+
+- WorkOnDevice는 **별도 외부 음원·오디오 자산을 사용하지 않습니다(사운드 미사용)**. 배경음악·효과음·알림음·음성 파일이 없고, 외부 음원 서비스나 오디오 라이브러리도 불러오지 않습니다.
+- 배포 HTML·CSS·JS(`js/*.js`·`assets/site.js`)에 `<audio>` 요소, `new Audio()`, `AudioContext`, `.mp3`·`.wav`·`.ogg`·`.m4a` 자산이 0건임을 확인했습니다. (도구의 알림은 화면 문구·토스트로만 합니다.)
+
+---
+
+## 6. 대조·검증 명령
 
 ```bash
 # 버전 문자열 확인
 grep -o "pdfjsVersion = [0-9.]*" lib/pdf.min.js
 grep -o "pdfjsBuild = [0-9a-f]*" lib/pdf.min.js
-# 라이선스 전문 존재 확인
+# 라이선스 전문 존재 확인 (lib/licenses/ — pdf-lib 1.17.1 · PDF.js 6.5.438 · pako 1.0.11 · @pdf-lib/upng 1.0.1 · @pdf-lib/standard-fonts 1.0.0 · tslib 1.11.1 · LiberationSans 1.07.4 원본 소스 안내)
 ls lib/licenses lib/cmaps/LICENSE lib/standard_fonts/LICENSE_* lib/wasm/LICENSE_* lib/iccs/LICENSE
+# pako (MIT AND Zlib)·LiberationSans 원본 소스·사운드 미사용 표기 확인
+grep -n "MIT AND Zlib\|1.07.4\|사용 안 함" CREDITS_AND_RIGHTS.md about.html | head -20
 # 자체 검증(18개 페이지 + 14종 도구 + 오프라인 + 라이선스/문구 검사)
 python3 test/verify.py
 ```
