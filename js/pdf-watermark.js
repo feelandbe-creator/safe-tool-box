@@ -11,7 +11,7 @@ import {
   readFileAsBytes, downloadBlob, showToast, showBusy, updateBusy, hideBusy,
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
-} from './core.js?v=20261225a';
+} from './core.js?v=20261225b';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
