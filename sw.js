@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261225b';
+const VERSION = '20261225c';
 const CACHE_PREFIX = 'workondevice-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 

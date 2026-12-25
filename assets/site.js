@@ -390,7 +390,7 @@
     });
   }
 
-  // ---- PWA: '홈 화면에 앱처럼 설치' 안내 (홈) ----
+  // ---- PWA: '홈 화면에서 앱처럼 열기(웹앱)' 안내 (홈) ----
   // · beforeinstallprompt 지원 브라우저: 원클릭 설치 버튼
   // · iOS Safari 등: 공유 → 홈 화면에 추가 1줄 팁
   var installCard = document.getElementById('install-card');
@@ -442,7 +442,7 @@
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstall = e;
-      showInstallCard('한 번 설치하면 홈 화면에서 앱처럼 열고, 오프라인에서도 열립니다.', true);
+      showInstallCard('클릭 한 번으로 홈 화면에 아이콘을 만들면, 이후에는 브라우저 없이 홈 화면에서 바로 열 수 있습니다.(Progressive Web App)', true);
     });
 
     window.addEventListener('appinstalled', function () {
@@ -455,7 +455,7 @@
       || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
     if (isIOS) {
       // iOS는 beforeinstallprompt가 없으므로 공유 메뉴 안내 한 줄을 보여 줍니다.
-      showInstallCard('Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 앱처럼 설치됩니다.', false);
+      showInstallCard('Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 홈 화면에서 앱처럼 열 수 있습니다.', false);
     }
   }
 
