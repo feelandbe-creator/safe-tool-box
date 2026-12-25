@@ -8,7 +8,7 @@
 import {
   formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob, clamp,
   showToast, showBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261225c';
+} from './core.js?v=20261225d';
 
 const PREVIEW_ROWS = 8;
 const PREVIEW_COLS = 6;

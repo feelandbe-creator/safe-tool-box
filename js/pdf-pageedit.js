@@ -11,7 +11,7 @@ import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError,
-} from './core.js?v=20261225c';
+} from './core.js?v=20261225d';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 

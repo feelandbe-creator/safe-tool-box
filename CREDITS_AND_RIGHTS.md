@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-24 (캐시 버스팅 `20261225c`)
+최종 대조: 2026-12-25 (캐시 버스팅 `20261225d`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -79,8 +79,9 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 
 | 항목 | 파일 | 출처 · 권리 |
 |---|---|---|
-| 로고(방패 체크) · 파비콘 | `assets/favicon.svg`, HTML 내 인라인 SVG | WorkOnDevice 자체 제작 (외부 아이콘 세트·이미지 사용 없음) |
-| PWA 아이콘 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | 자체 로고 SVG에서 `work/make_pwa_icons.py`로 생성 |
+| 로고(방패 체크) | 18개 HTML 내 인라인 SVG (헤더·푸터) | WorkOnDevice 자체 제작 (외부 아이콘 세트·이미지 사용 없음) |
+| 파비콘 | `assets/favicon.svg` | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠)을 64×64 벡터로 구성 |
+| PWA 아이콘 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | WorkOnDevice 자체 제작 시안 1안(`icon-wod-1.png`, 1024×1024)에서 Pillow `LANCZOS`로 리샘플링 생성 |
 | 도구 카드·사이드바 아이콘 | 18개 HTML 내 인라인 SVG | WorkOnDevice 자체 제작 |
 | 웹사이트 글꼴 | 없음 (외부 웹폰트 미로드) | 방문 기기의 시스템 글꼴 스택(`Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, `Malgun Gothic` 등) 사용 |
 | PDF 워터마크 글자 | 저장 시에만 방문 기기의 시스템 한글 글꼴로 캔버스에 그림 | 별도 폰트 파일 배포 없음 |
