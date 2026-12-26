@@ -1,4 +1,4 @@
-/*! WorkOnDevice styles v20261226c — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
+/*! WorkOnDevice styles v20261226d — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -3626,3 +3626,9 @@ canvas, img { max-width: 100%; }
 @media (max-width: 480px) {
   .csv-pane-head .badge-subtle { margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* =========================================================================
+   20261226d — 이어받기 개인정보 보호 개선(스타일 변경 없음, 안내 문구만 갱신)
+   · ‘다음 단계로’ 패널 안내(HTML .handoff-sub): IndexedDB에 최대 2분 동안만 보관
+   · 이어받기 배너 문구: 전달 직후 임시 저장소에서 삭제됩니다
+   ========================================================================= */

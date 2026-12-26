@@ -769,14 +769,21 @@ async function renderPreviewPdfPage(seq) {
 // ----------------------------- 도구 간 파일 이어받기 (‘다음 단계로 바로 이어가기’) -----------------------------
 // PDF 도구(pdf-merge · pdf-mask · pdf-watermark · pdf-split · pdf-edit)는 결과가 나오면
 // ‘다음 단계로 바로 이어가기’ 버튼을 보여 줍니다. 버튼을 누르면 방금 만든 PDF(Blob)와 파일명을
-// 이 브라우저의 IndexedDB(wod-handoff DB)에 잠깐 저장하고 다음 도구를 ?handoff=1 로 엽니다.
-// 다음 도구는 그 파일을 자동으로 불러와 바로 작업할 수 있게 한 뒤, 1회용 레코드를 곧바로 비웁니다.
+// 이 브라우저의 IndexedDB(wod-handoff DB)에 잠깐(2분) 저장하고 다음 도구를 ?handoff=1 로 엽니다.
+// · 전달마다 암호학적 난수 ID를 새로 만들고, 이 탭의 sessionStorage에는 그 ID만 적어 둡니다.
+//   (PDF 본문·파일명은 sessionStorage에 절대 저장하지 않습니다.)
+// · 다음 도구는 sessionStorage의 ID와 대상 도구가 모두 일치하는 레코드만 1회 꺼내며,
+//   꺼내는 즉시 같은 IndexedDB 트랜잭션 안에서 그 레코드를 삭제합니다.
+// · 만료된 레코드(2분)와 예전 버전의 고정 키('current') 레코드는 모든 페이지 진입(core.js 공통 초기화)·
+//   화면 복귀(visibilitychange·pageshow·focus)·활성 페이지 주기 검사(setInterval)에서 실제로 삭제합니다.
 // 전달은 전부 같은 출처의 브라우저 안(IndexedDB)에서만 일어나며 서버로는 아무것도 보내지 않습니다.
 
 const HANDOFF_DB = 'wod-handoff';
 const HANDOFF_STORE = 'handoff';
-const HANDOFF_KEY = 'current';
-const HANDOFF_TTL_MS = 30 * 60 * 1000;   // 30분이 지난 인계 데이터는 만료로 보고 쓰지 않습니다.
+const HANDOFF_LEGACY_KEY = 'current';          // 20261226b·c 버전의 고정 키 — 더 이상 쓰지 않으며 발견 즉시 정리합니다.
+const HANDOFF_TTL_MS = 2 * 60 * 1000;          // 2분 — 다음 페이지로 이동해 파일을 넘기기에 필요한 시간만 보관합니다.
+const HANDOFF_SESSION_KEY = 'wod:handoff-id';  // 이 탭의 sessionStorage에는 전달 ID 문자열 하나만 저장합니다.
+const HANDOFF_SWEEP_INTERVAL_MS = 4 * 1000;    // 활성 페이지에서 만료된 레코드를 주기적으로 점검합니다(4초).
 
 export const HANDOFF_TOOLS = {
   'pdf-merge': { href: 'pdf-merge.html', short: 'PDF 병합', verb: 'PDF 병합으로 넘기기' },
@@ -834,13 +841,59 @@ function txDone(tx) {
   });
 }
 
-async function saveHandoff({ from, to, blob, filename }) {
+/** 이미 wod-handoff DB가 있을 때만 true — 한 번도 이어받기를 쓰지 않은 브라우저에 빈 DB를 새로 만들지 않습니다. */
+async function handoffDbExists() {
+  try {
+    if (typeof indexedDB !== 'undefined' && typeof indexedDB.databases === 'function') {
+      const list = await indexedDB.databases();
+      return Array.isArray(list) && list.some((d) => d && d.name === HANDOFF_DB);
+    }
+  } catch (_) { /* 확인할 수 없으면 아래에서 직접 열어 봅니다. */ }
+  return true;
+}
+
+/** 레코드가 만료되었는지 — exp(저장한 만료 시각)가 있으면 exp, 없으면 ts + 2분. */
+function isHandoffExpired(rec, now = Date.now()) {
+  if (!rec) return true;
+  const exp = Number(rec.exp) > 0 ? Number(rec.exp) : (Number(rec.ts) > 0 ? Number(rec.ts) + HANDOFF_TTL_MS : 0);
+  return !exp || now >= exp;
+}
+
+/** 전달마다 새로 만드는 암호학적 난수 ID (crypto.randomUUID → 없으면 crypto.getRandomValues). */
+function newHandoffId() {
+  try {
+    if (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  } catch (_) { /* 아래 난수 생성으로 대체합니다. */ }
+  try {
+    if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') {
+      const buf = new Uint8Array(16);
+      crypto.getRandomValues(buf);
+      return Array.from(buf, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (_) { /* 아래에서 안내합니다. */ }
+  throw new Error('이 브라우저에서는 안전한 전달 ID를 만들 수 없습니다. 파일을 직접 선택해 주세요.');
+}
+
+function readHandoffSessionId() {
+  try { return sessionStorage.getItem(HANDOFF_SESSION_KEY) || ''; } catch (_) { return ''; }
+}
+function writeHandoffSessionId(id) {
+  try { sessionStorage.setItem(HANDOFF_SESSION_KEY, id); }
+  catch (_) { throw new Error('이 브라우저에서는 파일을 다음 단계로 넘길 수 없습니다. 파일을 직접 선택해 주세요.'); }
+}
+function clearHandoffSessionId() {
+  try { sessionStorage.removeItem(HANDOFF_SESSION_KEY); } catch (_) { /* ignore */ }
+}
+
+async function saveHandoff({ id, from, to, blob, filename }) {
   const db = await openHandoffDb();
   try {
     const tx = db.transaction(HANDOFF_STORE, 'readwrite');
+    const now = Date.now();
     tx.objectStore(HANDOFF_STORE).put({
-      id: HANDOFF_KEY, from: from || '', to: to || '', blob,
-      name: filename || '이전_단계_결과.pdf', ts: Date.now(),
+      id, from: from || '', to: to || '', blob,
+      name: filename || '이전_단계_결과.pdf',
+      ts: now, exp: now + HANDOFF_TTL_MS,
     });
     await txDone(tx);
   } finally {
@@ -848,24 +901,106 @@ async function saveHandoff({ from, to, blob, filename }) {
   }
 }
 
-/** 저장된 인계 데이터를 읽고 곧바로 지웁니다(1회용). 없거나 30분이 지났으면 null. */
-async function takeHandoff() {
+/** 이 탭의 ID에 해당하는 레코드 하나만 지웁니다. (다른 작업·다른 탭의 레코드는 건드리지 않음) */
+async function deleteHandoffRecord(id) {
+  if (!id) return false;
+  const db = await openHandoffDb();
+  try {
+    const tx = db.transaction(HANDOFF_STORE, 'readwrite');
+    tx.objectStore(HANDOFF_STORE).delete(id);
+    await txDone(tx);
+    return true;
+  } finally {
+    try { db.close(); } catch (_) { /* ignore */ }
+  }
+}
+
+/** 전달이 취소됐거나 실패했을 때 — 이 탭이 만든 대기 중 레코드와 sessionStorage ID만 정리합니다. */
+export async function cancelPendingHandoff() {
+  const id = readHandoffSessionId();
+  if (!id) return false;
+  try { await deleteHandoffRecord(id); } catch (_) { /* 저장소에 접근할 수 없으면 ID만이라도 지웁니다. */ }
+  clearHandoffSessionId();
+  return true;
+}
+
+let handoffSweepBusy = false;
+
+/**
+ * 만료된 인계 레코드와 예전 버전의 고정 키('current') 레코드를 IndexedDB에서 실제로 삭제합니다.
+ * 다른 탭이 아직 넘기고 있는 유효한 레코드는 건드리지 않습니다. 삭제한 레코드 수를 돌려줍니다.
+ */
+export async function sweepExpiredHandoffs() {
+  if (handoffSweepBusy) return 0;
+  if (typeof indexedDB === 'undefined') return 0;
+  if (!(await handoffDbExists())) return 0;
+  handoffSweepBusy = true;
+  let removed = 0;
+  try {
+    const db = await openHandoffDb();
+    try {
+      const sidBefore = readHandoffSessionId();
+      let sidAlive = false;
+      const tx = db.transaction(HANDOFF_STORE, 'readwrite');
+      const store = tx.objectStore(HANDOFF_STORE);
+      await new Promise((resolve, reject) => {
+        const req = store.openCursor();
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const cur = req.result;
+          if (!cur) { resolve(); return; }
+          const rec = cur.value || {};
+          const legacy = rec.id === HANDOFF_LEGACY_KEY;
+          if (legacy || isHandoffExpired(rec)) {
+            cur.delete();               // 같은 트랜잭션 안에서 즉시 삭제
+            removed += 1;
+          } else if (sidBefore && rec.id === sidBefore) {
+            sidAlive = true;
+          }
+          cur.continue();
+        };
+      });
+      await txDone(tx);
+      // 이 탭의 ID가 가리키던 레코드가 이미 없거나 만료로 삭제됐으면 ID만 정리합니다.
+      if (sidBefore && !sidAlive && readHandoffSessionId() === sidBefore) clearHandoffSessionId();
+    } finally {
+      try { db.close(); } catch (_) { /* ignore */ }
+    }
+  } finally {
+    handoffSweepBusy = false;
+  }
+  return removed;
+}
+
+/**
+ * 이 탭의 ID에 해당하는 레코드가 '대상 도구'와 일치하고 만료 전일 때만 꺼내고,
+ * 같은 IndexedDB 트랜잭션 안에서 즉시 삭제합니다(1회용).
+ * ID가 없거나 다르거나 대상 도구가 다르면 그 레코드는 읽지도 지우지도 않습니다.
+ */
+async function takeHandoff(id, targetSlug) {
   const db = await openHandoffDb();
   try {
     const tx = db.transaction(HANDOFF_STORE, 'readwrite');
     const store = tx.objectStore(HANDOFF_STORE);
-    const rec = await new Promise((resolve, reject) => {
-      const g = store.get(HANDOFF_KEY);
-      g.onsuccess = () => {
-        const found = g.result || null;
-        if (found) store.delete(HANDOFF_KEY);   // 1회용 — 불러오는 즉시 비웁니다.
-        resolve(found);
-      };
+    const result = await new Promise((resolve, reject) => {
+      const g = store.get(id);
       g.onerror = () => reject(g.error);
+      g.onsuccess = () => {
+        const rec = g.result || null;
+        if (!rec) { resolve({ status: 'missing' }); return; }
+        // 예전 고정 키('current')나 다른 도구로 넘기는 레코드는 대상이 다르므로 그대로 둡니다.
+        if (rec.id === HANDOFF_LEGACY_KEY || rec.to !== targetSlug) { resolve({ status: 'mismatch', to: rec.to || '' }); return; }
+        if (isHandoffExpired(rec)) {
+          store.delete(id);             // 만료된 이 작업의 레코드를 같은 트랜잭션에서 삭제
+          resolve({ status: 'expired' });
+          return;
+        }
+        store.delete(id);               // 같은 IndexedDB 트랜잭션 안에서 꺼내는 즉시 삭제(1회용)
+        resolve({ status: 'ok', rec });
+      };
     });
     await txDone(tx);
-    if (!rec || !rec.blob || !rec.ts || (Date.now() - rec.ts) > HANDOFF_TTL_MS) return null;
-    return rec;
+    return result;
   } finally {
     try { db.close(); } catch (_) { /* ignore */ }
   }
@@ -900,12 +1035,21 @@ export function showHandoff(hostEl, opts) {
       if (!cur || !cur.blob) return;
       const btns = list.querySelectorAll('button');
       btns.forEach((x) => { x.disabled = true; });
+      let id = '';
       try {
-        await saveHandoff({ from, to: slug, blob: cur.blob, filename: cur.filename });
+        // 이전에 남은 대기 중 인계가 있으면 이 탭의 것만 먼저 정리하고 새 ID로 넘깁니다.
+        if (readHandoffSessionId()) { try { await cancelPendingHandoff(); } catch (_) { /* ignore */ } }
+        id = newHandoffId();
+        writeHandoffSessionId(id);   // 이 탭에는 ID만 저장 — PDF 본문은 sessionStorage에 넣지 않습니다.
+        await saveHandoff({ id, from, to: slug, blob: cur.blob, filename: cur.filename });
         location.href = `${t.href}?handoff=1`;
       } catch (err) {
         console.error(err);
-        showToast(friendlyError(err, '파일을 다음 단계로 넘기지 못했습니다.'));
+        if (id) { try { await deleteHandoffRecord(id); } catch (_) { /* ignore */ } }
+        clearHandoffSessionId();
+        let message = friendlyError(err, '파일을 다음 단계로 넘기지 못했습니다.');
+        if (!message.includes('직접 선택')) message += ' 파일을 직접 선택해 주세요.';
+        showToast(message);
         btns.forEach((x) => { x.disabled = false; });
       }
     });
@@ -951,23 +1095,28 @@ function showHandoffBanner(workspaceEl, rec, name) {
   const fromShort = (HANDOFF_TOOLS[rec.from] && HANDOFF_TOOLS[rec.from].short) || '이전 단계';
   t1.textContent = `${fromShort}에서 넘어온 파일을 이어받았습니다 · ${name}`;
   const t2 = document.createElement('small');
-  t2.textContent = '이 파일은 이 브라우저 안(IndexedDB)에서만 전달되었고 서버로 전송되지 않았습니다.';
+  t2.textContent = '이 파일은 이 브라우저 안(IndexedDB)에서만 전달되었고 서버로 전송되지 않았습니다. 전달 직후 임시 저장소에서 삭제되었습니다.';
   wrap.append(t1, t2);
   b.append(ico, wrap);
   workspaceEl.parentNode.insertBefore(b, workspaceEl);
 }
 
 /**
- * 다음 도구 페이지가 ?handoff=1 로 열렸을 때, IndexedDB에 잠깐 저장된 PDF를 꺼내
- * onFile(file)로 넘기고 레코드를 비웁니다. 받은 파일을 실제로 불러온 뒤 안내 배너를 남깁니다.
+ * 다음 도구 페이지가 ?handoff=1 로 열렸을 때, 이 탭의 sessionStorage ID와 대상 도구가 모두 일치하는
+ * IndexedDB 레코드만 꺼내 onFile(file)로 넘깁니다. 레코드는 꺼내는 즉시 같은 트랜잭션에서 삭제됩니다(1회용).
+ * 만료·불일치·불러오기 실패 시에는 파일을 직접 선택하도록 안내하고, 이 탭의 ID·레코드만 정리합니다.
  * @param {string} targetSlug   현재 도구 slug (예: 'pdf-mask')
  * @param {HTMLElement} workspaceEl  이어받은 파일이 열릴 작업 영역(.workspace) — 배너 위치 기준
- * @param {(file:File, rec:object)=>Promise<any>} onFile
+ * @param {(file:File, rec:object)=>Promise<any>} onFile  파일을 실제로 불러온 뒤 false를 돌려주면 실패로 봅니다.
  */
 export async function initHandoff(targetSlug, workspaceEl, onFile) {
   let params;
   try { params = new URLSearchParams(location.search); } catch (_) { return false; }
-  if (params.get('handoff') !== '1') return false;
+  if (params.get('handoff') !== '1') {
+    // ?handoff=1 없이 들어오면 자동으로 이어받지 않습니다. 이 탭에 남은 대기 중 인계는 '전달 취소'로 보고 정리합니다.
+    if (readHandoffSessionId()) { try { await cancelPendingHandoff(); } catch (_) { /* ignore */ } }
+    return false;
+  }
   // 주소에서 handoff 파라미터를 지워 새로고침해도 다시 시도하지 않게 합니다.
   params.delete('handoff');
   try {
@@ -975,12 +1124,37 @@ export async function initHandoff(targetSlug, workspaceEl, onFile) {
     history.replaceState(null, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
   } catch (_) { /* ignore */ }
 
-  let rec = null;
-  try { rec = await takeHandoff(); } catch (err) { console.warn('[handoff]', err); }
-  if (!rec || !rec.blob) {
+  const id = readHandoffSessionId();
+  if (!id) {
     showToast('이어받을 파일이 없습니다. 파일을 직접 선택해 주세요.');
     return false;
   }
+  let res;
+  try {
+    res = await takeHandoff(id, targetSlug);
+  } catch (err) {
+    console.warn('[handoff]', err);
+    try { await deleteHandoffRecord(id); } catch (_) { /* ignore */ }
+    clearHandoffSessionId();
+    showToast('이어받을 파일을 불러오지 못했습니다. 파일을 직접 선택해 주세요.');
+    return false;
+  }
+  if (res.status === 'mismatch') {
+    // 다른 도구로 넘기는 작업(대상 도구가 다름)의 레코드는 읽지도 지우지도 않고 그대로 둡니다.
+    // 이 탭의 ID도 남겨 두어, 원래 대상 도구로 이동하면 2분 안에 이어받을 수 있게 합니다.
+    showToast('다른 도구로 넘어온 파일이라 여기서는 이어받을 수 없습니다. 파일을 직접 선택해 주세요.');
+    return false;
+  }
+  clearHandoffSessionId();
+  if (res.status === 'expired') {
+    showToast('이어받을 파일의 보관 시간(2분)이 지나 삭제되었습니다. 파일을 직접 선택해 주세요.');
+    return false;
+  }
+  if (res.status !== 'ok' || !res.rec || !res.rec.blob) {
+    showToast('이어받을 파일이 없습니다. 파일을 직접 선택해 주세요.');
+    return false;
+  }
+  const rec = res.rec;
   const name = rec.name || '이전_단계_결과.pdf';
   let file;
   try {
@@ -989,18 +1163,52 @@ export async function initHandoff(targetSlug, workspaceEl, onFile) {
     file = new Blob([rec.blob], { type: 'application/pdf' });
     try { Object.defineProperty(file, 'name', { value: name }); } catch (__) { /* ignore */ }
   }
+  const fromShort = (HANDOFF_TOOLS[rec.from] && HANDOFF_TOOLS[rec.from].short) || '';
+  showToast(fromShort ? `‘${fromShort}’에서 넘어온 PDF를 이어받았습니다…` : '이전 단계에서 넘어온 PDF를 이어받았습니다…');
+  let loaded = false;
+  try {
+    loaded = (await onFile(file, rec)) !== false;
+  } catch (err) {
+    console.error(err);
+    loaded = false;
+  }
+  if (!loaded) {
+    // 파일 로드 실패 — 레코드는 꺼낼 때 이미 삭제했고 sessionStorage ID도 지웠습니다. 혹시 남은 것이 있으면 한 번 더 정리합니다.
+    try { await deleteHandoffRecord(id); } catch (_) { /* ignore */ }
+    clearHandoffSessionId();
+    clearHandoffBanner();
+    showToast('이어받은 PDF를 불러오지 못했습니다. 파일을 직접 선택해 주세요.');
+    return false;
+  }
   document.documentElement.dataset.handoffFrom = rec.from || '';
   document.documentElement.dataset.handoffTarget = targetSlug || '';
   document.documentElement.dataset.handoffName = name;
-  const fromShort = (HANDOFF_TOOLS[rec.from] && HANDOFF_TOOLS[rec.from].short) || '';
-  showToast(fromShort ? `‘${fromShort}’에서 넘어온 PDF를 이어받았습니다…` : '이전 단계에서 넘어온 PDF를 이어받았습니다…');
-  try {
-    await onFile(file, rec);
-  } catch (err) {
-    console.error(err);
-    showToast(friendlyError(err, '이어받은 PDF를 불러오지 못했습니다.'));
-    return false;
-  }
   showHandoffBanner(workspaceEl, rec, name);
   return true;
 }
+
+// ----------------------------- 인계 데이터 자동 정리 (모든 페이지 공통 초기화) -----------------------------
+// 페이지에 들어올 때 · 화면으로 돌아올 때(visibilitychange · pageshow · focus) · 페이지가 열려 있는 동안
+// 주기적으로(setInterval) 만료된 인계 레코드와 예전 고정 키('current') 레코드를 IndexedDB에서 실제로 삭제합니다.
+// core.js를 불러오는 모든 페이지(도구 14종 + 홈·소개·문의·개인정보·404)에서 공통으로 실행됩니다.
+
+let handoffHygieneStarted = false;
+
+export function startHandoffHygiene() {
+  if (handoffHygieneStarted) return;
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  handoffHygieneStarted = true;
+  const run = () => { sweepExpiredHandoffs().catch(() => { /* IndexedDB를 쓸 수 없는 환경은 조용히 건너뜁니다. */ }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
+  else run();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });
+  window.addEventListener('pageshow', (e) => {
+    // 뒤로가기로 되살아난 페이지에 소비되지 않은 인계가 남아 있으면 '전달 취소'로 보고 이 탭의 것만 정리합니다.
+    if (e && e.persisted) cancelPendingHandoff().catch(() => { /* ignore */ });
+    run();
+  });
+  window.addEventListener('focus', run);
+  setInterval(() => { if (document.visibilityState !== 'hidden') run(); }, HANDOFF_SWEEP_INTERVAL_MS);
+}
+
+startHandoffHygiene();

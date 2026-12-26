@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-26 (캐시 버스팅 `20261226c`)
+최종 대조: 2026-12-26 (캐시 버스팅 `20261226d`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 

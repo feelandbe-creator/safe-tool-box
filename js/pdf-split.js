@@ -12,7 +12,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226c';
+} from './core.js?v=20261226d';
 
 const isAbort = () => isBusyCancelled();
 function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }
@@ -132,15 +132,15 @@ function teardown() {
 }
 
 async function loadFile(file) {
-  if (!file) return;
+  if (!file) return false;
   clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
-    return;
+    return false;
   }
   if (!(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
     showToast('PDF 파일만 불러올 수 있습니다.');
-    return;
+    return false;
   }
 
   const myLoad = ++loadSeq;
@@ -151,7 +151,7 @@ async function loadFile(file) {
     const pdf = await openPdf(bytes);
     if (myLoad !== loadSeq) {
       try { await pdf.destroy(); } catch (_) { /* ignore */ }
-      return;
+      return false;
     }
 
     teardown();
@@ -176,17 +176,19 @@ async function loadFile(file) {
     updateUi();
 
     for (let i = 0; i < pages.length; i++) {
-      if (state?.pdf !== pdf || myLoad !== loadSeq) return;
+      if (state?.pdf !== pdf || myLoad !== loadSeq) return false;
       updateBusy(`${i + 1} / ${pages.length}페이지 미리보기 준비 중…`, i / pages.length);
       await renderThumb(pages[i]);
       await raf();
     }
-    if (state?.pdf !== pdf || myLoad !== loadSeq) return;
+    if (state?.pdf !== pdf || myLoad !== loadSeq) return false;
     updateBusy('', 1);
     showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 페이지 카드를 클릭하거나 범위를 입력해 선택하세요.`);
+    return true;
   } catch (err) {
     console.error(err);
     showToast(humanError(err));
+    return false;
   } finally {
     if (myLoad === loadSeq) hideBusy();
   }

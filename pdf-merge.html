@@ -8,22 +8,22 @@
   <link rel="canonical" href="https://workondevice.com/pdf-merge.html">
   <meta property="og:url" content="https://workondevice.com/pdf-merge.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261226c">
+  <link rel="manifest" href="manifest.webmanifest?v=20261226d">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226c">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="PDF 병합 — PDF · JPG · PNG 파일 합치기 | WorkOnDevice">
   <meta property="og:description" content="여러 PDF와 JPG·PNG 이미지를 원하는 순서로 하나의 PDF로 병합합니다. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 PDF 합치기 도구.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226c">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226d">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261226c — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
+/*! WorkOnDevice styles v20261226d — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -3652,6 +3652,12 @@ canvas, img { max-width: 100%; }
   .csv-pane-head .badge-subtle { margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
 }
 
+/* =========================================================================
+   20261226d — 이어받기 개인정보 보호 개선(스타일 변경 없음, 안내 문구만 갱신)
+   · ‘다음 단계로’ 패널 안내(HTML .handoff-sub): IndexedDB에 최대 2분 동안만 보관
+   · 이어받기 배너 문구: 전달 직후 임시 저장소에서 삭제됩니다
+   ========================================================================= */
+
   </style>
   <script type="application/ld+json">
 {
@@ -3740,7 +3746,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226c" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226d" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan">설치·가입·업로드 없이, 내 기기 안에서 바로</span>
@@ -3758,7 +3764,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226c" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226d" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3869,7 +3875,7 @@ canvas, img { max-width: 100%; }
           <div class="handoff-panel" id="merge-handoff" hidden aria-label="다음 단계로 바로 이어가기">
             <div class="handoff-head">
               <strong class="handoff-title">다음 단계로 바로 이어가기</strong>
-              <span class="handoff-sub">방금 만든 PDF를 그대로 넘겨 다음 도구에서 바로 이어서 작업합니다. 파일은 이 브라우저 안(IndexedDB)에만 잠깐 보관되며 서버로 전송되지 않습니다.</span>
+              <span class="handoff-sub">방금 만든 PDF를 그대로 넘겨 다음 도구에서 바로 이어서 작업합니다. 파일은 이 브라우저 안(IndexedDB)에 최대 2분 동안만 잠깐 보관되며 서버로 전송되지 않습니다.</span>
             </div>
             <div class="handoff-actions"></div>
             <p class="handoff-note" hidden></p>
@@ -3974,7 +3980,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226c" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226d" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="index.html#guide">도구별 사용법 · FAQ</a>
@@ -3999,7 +4005,7 @@ canvas, img { max-width: 100%; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261226c" defer></script>
-  <script type="module" src="js/pdf-merge.js?v=20261226c"></script>
+  <script src="assets/site.js?v=20261226d" defer></script>
+  <script type="module" src="js/pdf-merge.js?v=20261226d"></script>
 </body>
 </html>

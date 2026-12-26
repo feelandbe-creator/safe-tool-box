@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226c';
+} from './core.js?v=20261226d';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -117,15 +117,15 @@ function teardown() {
 }
 
 async function loadFile(file) {
-  if (!file) return;
+  if (!file) return false;
   clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
-    return;
+    return false;
   }
   if (!(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
     showToast('PDF 파일만 불러올 수 있습니다.');
-    return;
+    return false;
   }
 
   showBusy('PDF를 불러오는 중입니다…', file.name);
@@ -154,9 +154,11 @@ async function loadFile(file) {
     setupObserver();
     updateGlobalUi();
     showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 가릴 부분을 드래그하세요.`);
+    return true;
   } catch (err) {
     console.error(err);
     showToast(humanError(err));
+    return false;
   } finally {
     hideBusy();
   }

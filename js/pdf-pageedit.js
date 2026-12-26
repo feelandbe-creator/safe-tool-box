@@ -12,7 +12,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226c';
+} from './core.js?v=20261226d';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
@@ -196,15 +196,15 @@ function teardown() {
 }
 
 async function loadFile(file) {
-  if (!file) return;
+  if (!file) return false;
   clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
-    return;
+    return false;
   }
   if (!(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
     showToast('PDF 파일만 불러올 수 있습니다.');
-    return;
+    return false;
   }
 
   const myLoad = ++loadSeq;
@@ -215,7 +215,7 @@ async function loadFile(file) {
     const pdf = await openPdf(bytes);
     if (myLoad !== loadSeq) {
       try { await pdf.destroy(); } catch (_) { /* ignore */ }
-      return;
+      return false;
     }
 
     teardown();
@@ -246,18 +246,20 @@ async function loadFile(file) {
     updateUi();
 
     for (let i = 0; i < all.length; i++) {
-      if (state?.pdf !== pdf || myLoad !== loadSeq) return;
+      if (state?.pdf !== pdf || myLoad !== loadSeq) return false;
       updateBusy(`${i + 1} / ${all.length}페이지 미리보기 준비 중…`, i / all.length);
       await renderThumb(all[i]);
       await new Promise((r) => setTimeout(r, 0));
     }
 
-    if (state?.pdf !== pdf || myLoad !== loadSeq) return;
+    if (state?.pdf !== pdf || myLoad !== loadSeq) return false;
     updateBusy('', 1);
     showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 카드를 끌어 순서를 바꾸거나 회전·삭제해 보세요.`);
+    return true;
   } catch (err) {
     console.error(err);
     showToast(humanError(err));
+    return false;
   } finally {
     if (myLoad === loadSeq) hideBusy();
   }

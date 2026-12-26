@@ -12,7 +12,7 @@ import {
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226c';
+} from './core.js?v=20261226d';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
@@ -150,15 +150,15 @@ function scheduleRedraw(delay = 0) {
 }
 
 async function loadFile(file) {
-  if (!file) return;
+  if (!file) return false;
   clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
-    return;
+    return false;
   }
   if (!(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
     showToast('PDF 파일만 불러올 수 있습니다.');
-    return;
+    return false;
   }
 
   showBusy('PDF를 불러오는 중입니다…', file.name);
@@ -185,9 +185,11 @@ async function loadFile(file) {
 
     await renderPreview();
     showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 오른쪽에서 미리보기를 확인하세요.`);
+    return true;
   } catch (err) {
     console.error(err);
     showToast(humanError(err));
+    return false;
   } finally {
     hideBusy();
   }

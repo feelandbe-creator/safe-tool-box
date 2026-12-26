@@ -10,7 +10,7 @@ import {
   showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff,
-} from './core.js?v=20261226c';
+} from './core.js?v=20261226d';
 
 const A4_W = 595.28;
 const A4_H = 841.89;
