@@ -11,7 +11,7 @@ import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261226a';
+} from './core.js?v=20261226b';
 
 const MAX_PREVIEW_EDGE = 1100;     // 미리보기 캔버스의 긴 변 최대 픽셀
 const STRENGTH_REF = 1000;         // 모자이크/블러 강도 기준(긴 변 1000px 기준 픽셀)
@@ -532,9 +532,9 @@ async function exportImage() {
     renderResult(els.result, {
       ok: true,
       title: `가림 완료 · ${width}×${height}px ${ext.toUpperCase()}`,
-      meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${masks.length}곳 · EXIF·GPS 등 메타데이터 제거됨`,
+      meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${masks.length}곳 · 저장 시 EXIF/GPS 메타데이터 제거됨`,
       preview: [{ name: filename, blob, type: mime }],
-      previewNote: '저장 전에 확대해 가린 곳이 충분한지 확인하세요. 모자이크·블러는 시각적 가림용이며 원본의 시각적 단서가 남을 수 있습니다.',
+      previewNote: '저장 전에 확대해 가린 곳이 충분한지 확인하세요. 모자이크·블러는 시각적 가림(픽셀 변형)이며, 원본의 시각적 단서가 일부 남을 수 있습니다. 저장 시 EXIF/GPS 메타데이터는 제거됩니다.',
       actions: [
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],

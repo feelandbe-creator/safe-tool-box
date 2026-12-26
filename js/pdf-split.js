@@ -11,7 +11,8 @@ import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
-} from './core.js?v=20261226a';
+  showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
+} from './core.js?v=20261226b';
 
 const isAbort = () => isBusyCancelled();
 function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }
@@ -47,6 +48,7 @@ function initPdfSplit() {
     modeNote: document.getElementById('sp-mode-note'),
     pages: document.getElementById('sp-pages'),
     result: document.getElementById('sp-result'),
+    handoff: document.getElementById('sp-handoff'),
     sample: document.getElementById('sp-sample'),
   };
 
@@ -126,10 +128,12 @@ function teardown() {
   state = null;
   if (els?.pages) els.pages.innerHTML = '';
   if (els?.result) hideResult(els.result);
+  if (els?.handoff) hideHandoff(els.handoff);
 }
 
 async function loadFile(file) {
   if (!file) return;
+  clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
     return;
@@ -477,6 +481,8 @@ async function runExport() {
         previewNote: '저장 전에 확대해 추출된 페이지를 확인하세요.',
         actions: [{ label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) }],
       });
+      // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
+      showHandoff(els.handoff, { from: 'pdf-split', blob, filename });
       downloadBlob(blob, filename);
       showToast(`PDF 추출 완료 (${jobs[0].indices.length}페이지) — 다운로드를 시작했습니다.`);
       return;
@@ -514,14 +520,21 @@ async function runExport() {
         { label: '모두 다시 다운로드', onClick: () => redownloadAll(results) },
       ],
     });
+    // 결과가 여러 파일이면 첫 번째 파일을 넘깁니다. (나머지는 다운로드·ZIP으로 받은 파일을 사용)
+    showHandoff(els.handoff, {
+      from: 'pdf-split', blob: results[0].blob, filename: results[0].filename,
+      note: results.length > 1 ? `결과가 ${results.length}개 파일이라 첫 번째 파일(${results[0].filename})을 다음 단계로 넘깁니다.` : '',
+    });
     showToast(`PDF 분할 완료 — ${results.length}개 파일 다운로드를 시작했습니다.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);
+      hideHandoff(els.handoff);
       showToast('분할을 취소했습니다. 결과 파일을 만들지 않았습니다.');
       return;
     }
     console.error(err);
+    hideHandoff(els.handoff);
     renderResult(els.result, {
       ok: false,
       title: 'PDF를 분할하지 못했습니다',
@@ -539,6 +552,8 @@ async function runExport() {
 function boot() {
   blockWindowFileDrop();
   initPdfSplit();
+  // 이전 도구에서 ‘다음 단계로’ 넘어온 PDF(?handoff=1)를 자동으로 불러옵니다. (IndexedDB 1회용 · 서버 전송 없음)
+  initHandoff('pdf-split', els.workspace, (file) => loadFile(file));
   document.documentElement.dataset.appReady = 'true';
   console.log('[WorkOnDevice] PDF 페이지 분할 · 추출 준비 완료 · 100% 로컬 모드');
 }

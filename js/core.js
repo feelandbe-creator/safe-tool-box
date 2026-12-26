@@ -765,3 +765,242 @@ async function renderPreviewPdfPage(seq) {
   els.stage.appendChild(canvas);
   els.zoom.textContent = st.zoom === 1 ? '맞춤 100%' : `${Math.round(st.zoom * 100)}%`;
 }
+
+// ----------------------------- 도구 간 파일 이어받기 (‘다음 단계로 바로 이어가기’) -----------------------------
+// PDF 도구(pdf-merge · pdf-mask · pdf-watermark · pdf-split · pdf-edit)는 결과가 나오면
+// ‘다음 단계로 바로 이어가기’ 버튼을 보여 줍니다. 버튼을 누르면 방금 만든 PDF(Blob)와 파일명을
+// 이 브라우저의 IndexedDB(wod-handoff DB)에 잠깐 저장하고 다음 도구를 ?handoff=1 로 엽니다.
+// 다음 도구는 그 파일을 자동으로 불러와 바로 작업할 수 있게 한 뒤, 1회용 레코드를 곧바로 비웁니다.
+// 전달은 전부 같은 출처의 브라우저 안(IndexedDB)에서만 일어나며 서버로는 아무것도 보내지 않습니다.
+
+const HANDOFF_DB = 'wod-handoff';
+const HANDOFF_STORE = 'handoff';
+const HANDOFF_KEY = 'current';
+const HANDOFF_TTL_MS = 30 * 60 * 1000;   // 30분이 지난 인계 데이터는 만료로 보고 쓰지 않습니다.
+
+export const HANDOFF_TOOLS = {
+  'pdf-merge': { href: 'pdf-merge.html', short: 'PDF 병합', verb: 'PDF 병합으로 넘기기' },
+  'pdf-mask': { href: 'pdf-mask.html', short: '개인정보 마스킹', verb: '개인정보 마스킹으로 넘기기' },
+  'pdf-watermark': { href: 'pdf-watermark.html', short: '한글 워터마크', verb: '한글 워터마크로 넘기기' },
+  'pdf-split': { href: 'pdf-split.html', short: '페이지 분할', verb: '페이지 분할로 넘기기' },
+  'pdf-edit': { href: 'pdf-edit.html', short: '페이지 편집', verb: '페이지 편집으로 넘기기' },
+};
+
+// 각 도구의 결과 화면에 보여 줄 다음 단계 (제출 패키지 흐름 순서)
+export const HANDOFF_NEXT = {
+  'pdf-merge': ['pdf-mask', 'pdf-watermark', 'pdf-split', 'pdf-edit'],
+  'pdf-mask': ['pdf-watermark', 'pdf-split', 'pdf-edit'],
+  'pdf-watermark': ['pdf-mask', 'pdf-split', 'pdf-edit'],
+  'pdf-split': ['pdf-mask', 'pdf-watermark', 'pdf-edit'],
+  'pdf-edit': ['pdf-mask', 'pdf-watermark', 'pdf-split'],
+};
+
+function openHandoffDb() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') { reject(new Error('이 브라우저에서는 IndexedDB를 사용할 수 없습니다.')); return; }
+    let req;
+    try { req = indexedDB.open(HANDOFF_DB, 1); } catch (err) { reject(err); return; }
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(HANDOFF_STORE)) db.createObjectStore(HANDOFF_STORE, { keyPath: 'id' });
+    };
+    req.onerror = () => reject(req.error || new Error('IndexedDB를 열지 못했습니다.'));
+    req.onblocked = () => reject(new Error('IndexedDB가 다른 탭에서 사용 중입니다.'));
+    req.onsuccess = () => {
+      const db = req.result;
+      if (db.objectStoreNames.contains(HANDOFF_STORE)) { resolve(db); return; }
+      // 저장소가 없는 이전 상태라면 버전을 올려 다시 열면서 저장소를 만듭니다.
+      try {
+        const next = db.version + 1;
+        db.close();
+        const r2 = indexedDB.open(HANDOFF_DB, next);
+        r2.onupgradeneeded = () => {
+          const d2 = r2.result;
+          if (!d2.objectStoreNames.contains(HANDOFF_STORE)) d2.createObjectStore(HANDOFF_STORE, { keyPath: 'id' });
+        };
+        r2.onsuccess = () => resolve(r2.result);
+        r2.onerror = () => reject(r2.error || new Error('IndexedDB를 열지 못했습니다.'));
+        r2.onblocked = () => reject(new Error('IndexedDB가 다른 탭에서 사용 중입니다.'));
+      } catch (err) { reject(err); }
+    };
+  });
+}
+
+function txDone(tx) {
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('IndexedDB 저장에 실패했습니다.'));
+    tx.onabort = () => reject(tx.error || new Error('IndexedDB 저장이 취소되었습니다.'));
+  });
+}
+
+async function saveHandoff({ from, to, blob, filename }) {
+  const db = await openHandoffDb();
+  try {
+    const tx = db.transaction(HANDOFF_STORE, 'readwrite');
+    tx.objectStore(HANDOFF_STORE).put({
+      id: HANDOFF_KEY, from: from || '', to: to || '', blob,
+      name: filename || '이전_단계_결과.pdf', ts: Date.now(),
+    });
+    await txDone(tx);
+  } finally {
+    try { db.close(); } catch (_) { /* ignore */ }
+  }
+}
+
+/** 저장된 인계 데이터를 읽고 곧바로 지웁니다(1회용). 없거나 30분이 지났으면 null. */
+async function takeHandoff() {
+  const db = await openHandoffDb();
+  try {
+    const tx = db.transaction(HANDOFF_STORE, 'readwrite');
+    const store = tx.objectStore(HANDOFF_STORE);
+    const rec = await new Promise((resolve, reject) => {
+      const g = store.get(HANDOFF_KEY);
+      g.onsuccess = () => {
+        const found = g.result || null;
+        if (found) store.delete(HANDOFF_KEY);   // 1회용 — 불러오는 즉시 비웁니다.
+        resolve(found);
+      };
+      g.onerror = () => reject(g.error);
+    });
+    await txDone(tx);
+    if (!rec || !rec.blob || !rec.ts || (Date.now() - rec.ts) > HANDOFF_TTL_MS) return null;
+    return rec;
+  } finally {
+    try { db.close(); } catch (_) { /* ignore */ }
+  }
+}
+
+/**
+ * 결과 카드 아래 ‘다음 단계로 바로 이어가기’ 패널을 채우고 보여 줍니다.
+ * @param {HTMLElement} hostEl  .handoff-panel
+ * @param {{from:string, blob:Blob, filename:string, note?:string}} opts
+ */
+export function showHandoff(hostEl, opts) {
+  if (!hostEl) return;
+  const { from, blob, filename, note } = opts || {};
+  if (!blob) { hideHandoff(hostEl); return; }
+  hostEl._handoff = { blob, filename: filename || '결과.pdf' };
+  hostEl.dataset.from = from || '';
+  const list = hostEl.querySelector('.handoff-actions');
+  if (!list) return;
+  list.innerHTML = '';
+  for (const slug of HANDOFF_NEXT[from] || []) {
+    const t = HANDOFF_TOOLS[slug];
+    if (!t) continue;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ghost small handoff-btn';
+    b.dataset.target = slug;
+    b.dataset.href = t.href;
+    b.textContent = `${t.verb} →`;
+    b.setAttribute('aria-label', `${t.verb} — 지금 만든 PDF(${filename})를 그대로 넘깁니다`);
+    b.addEventListener('click', async () => {
+      const cur = hostEl._handoff;
+      if (!cur || !cur.blob) return;
+      const btns = list.querySelectorAll('button');
+      btns.forEach((x) => { x.disabled = true; });
+      try {
+        await saveHandoff({ from, to: slug, blob: cur.blob, filename: cur.filename });
+        location.href = `${t.href}?handoff=1`;
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err, '파일을 다음 단계로 넘기지 못했습니다.'));
+        btns.forEach((x) => { x.disabled = false; });
+      }
+    });
+    list.appendChild(b);
+  }
+  const noteEl = hostEl.querySelector('.handoff-note');
+  if (noteEl) {
+    noteEl.textContent = note || '';
+    noteEl.hidden = !note;
+  }
+  hostEl.hidden = false;
+}
+
+/** ‘다음 단계로’ 패널을 숨기고 넘길 파일 참조를 비웁니다. */
+export function hideHandoff(hostEl) {
+  if (!hostEl) return;
+  hostEl.hidden = true;
+  hostEl._handoff = null;
+  const list = hostEl.querySelector('.handoff-actions');
+  if (list) list.innerHTML = '';
+}
+
+/** 이전 단계에서 넘어온 파일 안내 배너를 지웁니다. (다른 파일을 새로 불러올 때 호출) */
+export function clearHandoffBanner() {
+  const b = document.getElementById('handoff-banner');
+  if (b) b.remove();
+}
+
+function showHandoffBanner(workspaceEl, rec, name) {
+  clearHandoffBanner();
+  if (!workspaceEl || !workspaceEl.parentNode || workspaceEl.hidden) return;
+  const b = document.createElement('div');
+  b.className = 'handoff-banner';
+  b.id = 'handoff-banner';
+  b.setAttribute('role', 'status');
+  const ico = document.createElement('span');
+  ico.className = 'handoff-banner-ico';
+  ico.setAttribute('aria-hidden', 'true');
+  ico.textContent = '↪';
+  const wrap = document.createElement('div');
+  wrap.className = 'handoff-banner-text';
+  const t1 = document.createElement('span');
+  const fromShort = (HANDOFF_TOOLS[rec.from] && HANDOFF_TOOLS[rec.from].short) || '이전 단계';
+  t1.textContent = `${fromShort}에서 넘어온 파일을 이어받았습니다 · ${name}`;
+  const t2 = document.createElement('small');
+  t2.textContent = '이 파일은 이 브라우저 안(IndexedDB)에서만 전달되었고 서버로 전송되지 않았습니다.';
+  wrap.append(t1, t2);
+  b.append(ico, wrap);
+  workspaceEl.parentNode.insertBefore(b, workspaceEl);
+}
+
+/**
+ * 다음 도구 페이지가 ?handoff=1 로 열렸을 때, IndexedDB에 잠깐 저장된 PDF를 꺼내
+ * onFile(file)로 넘기고 레코드를 비웁니다. 받은 파일을 실제로 불러온 뒤 안내 배너를 남깁니다.
+ * @param {string} targetSlug   현재 도구 slug (예: 'pdf-mask')
+ * @param {HTMLElement} workspaceEl  이어받은 파일이 열릴 작업 영역(.workspace) — 배너 위치 기준
+ * @param {(file:File, rec:object)=>Promise<any>} onFile
+ */
+export async function initHandoff(targetSlug, workspaceEl, onFile) {
+  let params;
+  try { params = new URLSearchParams(location.search); } catch (_) { return false; }
+  if (params.get('handoff') !== '1') return false;
+  // 주소에서 handoff 파라미터를 지워 새로고침해도 다시 시도하지 않게 합니다.
+  params.delete('handoff');
+  try {
+    const q = params.toString();
+    history.replaceState(null, '', `${location.pathname}${q ? `?${q}` : ''}${location.hash}`);
+  } catch (_) { /* ignore */ }
+
+  let rec = null;
+  try { rec = await takeHandoff(); } catch (err) { console.warn('[handoff]', err); }
+  if (!rec || !rec.blob) {
+    showToast('이어받을 파일이 없습니다. 파일을 직접 선택해 주세요.');
+    return false;
+  }
+  const name = rec.name || '이전_단계_결과.pdf';
+  let file;
+  try {
+    file = new File([rec.blob], name, { type: 'application/pdf' });
+  } catch (_) {
+    file = new Blob([rec.blob], { type: 'application/pdf' });
+    try { Object.defineProperty(file, 'name', { value: name }); } catch (__) { /* ignore */ }
+  }
+  document.documentElement.dataset.handoffFrom = rec.from || '';
+  document.documentElement.dataset.handoffTarget = targetSlug || '';
+  document.documentElement.dataset.handoffName = name;
+  const fromShort = (HANDOFF_TOOLS[rec.from] && HANDOFF_TOOLS[rec.from].short) || '';
+  showToast(fromShort ? `‘${fromShort}’에서 넘어온 PDF를 이어받았습니다…` : '이전 단계에서 넘어온 PDF를 이어받았습니다…');
+  try {
+    await onFile(file, rec);
+  } catch (err) {
+    console.error(err);
+    showToast(friendlyError(err, '이어받은 PDF를 불러오지 못했습니다.'));
+    return false;
+  }
+  showHandoffBanner(workspaceEl, rec, name);
+  return true;
+}

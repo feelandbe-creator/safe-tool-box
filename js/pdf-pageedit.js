@@ -11,7 +11,8 @@ import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError,
-} from './core.js?v=20261226a';
+  showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
+} from './core.js?v=20261226b';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
@@ -44,6 +45,7 @@ export function initPageEdit() {
     run: document.getElementById('edit-run'),
     pages: document.getElementById('edit-pages'),
     result: document.getElementById('edit-result'),
+    handoff: document.getElementById('edit-handoff'),
     sample: document.getElementById('edit-sample'),
   };
 
@@ -190,10 +192,12 @@ function teardown() {
   state = null;
   if (els?.pages) els.pages.innerHTML = '';
   if (els?.result) hideResult(els.result);
+  if (els?.handoff) hideHandoff(els.handoff);
 }
 
 async function loadFile(file) {
   if (!file) return;
+  clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
     return;
@@ -446,6 +450,7 @@ function updateUi() {
 function markChanged() {
   updateUi();
   hideResult(els.result);
+  hideHandoff(els.handoff);
 }
 
 function movePage(uid, dir) {
@@ -564,11 +569,14 @@ async function runExport() {
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],
     });
+    // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
+    showHandoff(els.handoff, { from: 'pdf-edit', blob, filename });
 
     downloadBlob(blob, filename);
     showToast(`페이지 편집 PDF 저장 완료 (${order.length}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
     console.error(err);
+    hideHandoff(els.handoff);
     renderResult(els.result, {
       ok: false,
       title: '페이지 편집 PDF를 만들지 못했습니다',
@@ -587,6 +595,8 @@ async function runExport() {
 function boot() {
   blockWindowFileDrop();
   initPageEdit();
+  // 이전 도구에서 ‘다음 단계로’ 넘어온 PDF(?handoff=1)를 자동으로 불러옵니다. (IndexedDB 1회용 · 서버 전송 없음)
+  initHandoff('pdf-edit', els.workspace, (file) => loadFile(file));
   document.documentElement.dataset.appReady = 'true';
   console.log('[WorkOnDevice] PDF 페이지 편집 준비 완료 · 100% 로컬 모드');
 }

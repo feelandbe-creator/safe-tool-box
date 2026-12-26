@@ -11,7 +11,8 @@ import {
   readFileAsBytes, downloadBlob, showToast, showBusy, updateBusy, hideBusy,
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
-} from './core.js?v=20261226a';
+  showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
+} from './core.js?v=20261226b';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
@@ -40,6 +41,7 @@ export function initWatermark() {
     rangeInfo: document.getElementById('wm-range-info'),
     run: document.getElementById('wm-run'),
     result: document.getElementById('wm-result'),
+    handoff: document.getElementById('wm-handoff'),
     previewWrap: document.getElementById('wm-preview-wrap'),
     canvas: document.getElementById('wm-canvas'),
     pageBadge: document.getElementById('wm-page-badge'),
@@ -149,6 +151,7 @@ function scheduleRedraw(delay = 0) {
 
 async function loadFile(file) {
   if (!file) return;
+  clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
     return;
@@ -177,6 +180,7 @@ async function loadFile(file) {
     els.fileMeta.textContent = `${pdf.numPages}페이지 · ${formatBytes(file.size)} · 모든 페이지에 워터마크가 적용됩니다`;
     els.rangeInfo.textContent = `모든 페이지(${pdf.numPages}페이지)에 적용됩니다`;
     hideResult(els.result);
+    hideHandoff(els.handoff);
     updatePager();
 
     await renderPreview();
@@ -427,16 +431,20 @@ async function applyWatermark() {
         { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
       ],
     });
+    // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
+    showHandoff(els.handoff, { from: 'pdf-watermark', blob, filename });
 
     downloadBlob(blob, filename);
     showToast(`워터마크 적용 완료 (${pages.length}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);
+      hideHandoff(els.handoff);
       showToast('워터마크 적용을 취소했습니다. 결과 파일을 만들지 않았습니다.');
       return;
     }
     console.error(err);
+    hideHandoff(els.handoff);
     renderResult(els.result, {
       ok: false,
       title: '워터마크 PDF를 만들지 못했습니다',
@@ -465,6 +473,8 @@ export function onWatermarkShown() {
 function boot() {
   blockWindowFileDrop();
   initWatermark();
+  // 이전 도구에서 ‘다음 단계로’ 넘어온 PDF(?handoff=1)를 자동으로 불러옵니다. (IndexedDB 1회용 · 서버 전송 없음)
+  initHandoff('pdf-watermark', els.workspace, (file) => loadFile(file));
   document.documentElement.dataset.appReady = 'true';
   console.log('[WorkOnDevice] PDF 제출용 워터마크 준비 완료 · 100% 로컬 모드');
 }

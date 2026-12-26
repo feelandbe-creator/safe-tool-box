@@ -9,7 +9,8 @@ import {
   readFileAsBytes, downloadBlob, canvasToBlob, showToast,
   showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError, throwIfBusyCancelled,
-} from './core.js?v=20261226a';
+  showHandoff, hideHandoff,
+} from './core.js?v=20261226b';
 
 const A4_W = 595.28;
 const A4_H = 841.89;
@@ -34,6 +35,7 @@ export function initMerge() {
     filename: document.getElementById('merge-filename'),
     run: document.getElementById('merge-run'),
     result: document.getElementById('merge-result'),
+    handoff: document.getElementById('merge-handoff'),
     sample: document.getElementById('merge-sample'),
   };
 
@@ -147,6 +149,7 @@ export function initMerge() {
 function markStale() {
   lastResult = null;
   hideResult(els.result);
+  hideHandoff(els.handoff);
 }
 
 async function addFiles(files) {
@@ -427,16 +430,20 @@ async function runMerge() {
         { label: '다시 다운로드', onClick: () => downloadBlob(lastResult.blob, lastResult.filename) },
       ],
     });
+    // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
+    showHandoff(els.handoff, { from: 'pdf-merge', blob, filename });
 
     downloadBlob(blob, filename);
     showToast(`PDF 병합 완료 (${pages}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);
+      hideHandoff(els.handoff);
       showToast('병합을 취소했습니다. 결과 파일을 만들지 않았습니다.');
       return;
     }
     console.error(err);
+    hideHandoff(els.handoff);
     renderResult(els.result, {
       ok: false,
       title: '병합하지 못했습니다',

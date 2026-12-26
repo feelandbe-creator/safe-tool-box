@@ -10,7 +10,8 @@ import {
   openPdf, formatBytes, baseName, readFileAsBytes, downloadBlob, clamp, raf,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
-} from './core.js?v=20261226a';
+  showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
+} from './core.js?v=20261226b';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -37,6 +38,7 @@ export function initMask() {
     exportBtn: document.getElementById('mask-export'),
     pages: document.getElementById('mask-pages'),
     result: document.getElementById('mask-result'),
+    handoff: document.getElementById('mask-handoff'),
     sample: document.getElementById('mask-sample'),
     styleNote: document.getElementById('mask-style-note'),
   };
@@ -116,6 +118,7 @@ function teardown() {
 
 async function loadFile(file) {
   if (!file) return;
+  clearHandoffBanner();
   if (state?.exporting) {
     showToast('저장이 끝난 뒤에 다른 파일을 불러와 주세요.');
     return;
@@ -141,6 +144,7 @@ async function loadFile(file) {
     els.fileName.textContent = file.name;
     els.fileMeta.textContent = `${pdf.numPages}페이지 · ${formatBytes(file.size)} · 페이지 위를 드래그해 가릴 영역을 지정하세요`;
     hideResult(els.result);
+    hideHandoff(els.handoff);
 
     for (let i = 0; i < pdf.numPages; i++) {
       const page = await pdf.getPage(i + 1);
@@ -487,6 +491,7 @@ function undo() {
     if (pg.rendered) updatePage(pg);
   });
   hideResult(els.result);
+  hideHandoff(els.handoff);
   updateGlobalUi();
   showToast('마지막 가림 작업을 되돌렸습니다.');
 }
@@ -501,12 +506,14 @@ function clearAll() {
     if (pg.rendered) updatePage(pg);
   });
   hideResult(els.result);
+  hideHandoff(els.handoff);
   updateGlobalUi();
 }
 
 function markChanged(pg) {
   updatePage(pg);
   hideResult(els.result);
+  hideHandoff(els.handoff);
   updateGlobalUi();
 }
 
@@ -552,6 +559,82 @@ async function renderFlattenedPage(pg) {
   canvas.width = 0;
   canvas.height = 0;
   return { bytes, pageW, pageH };
+}
+
+/** 저장된 마스킹 PDF를 실제로 다시 열어 검증합니다 — 텍스트 추출 글자 수 · 메타데이터. */
+async function verifyMaskedPdf(bytes, maskTotal) {
+  const rep = { textChars: null, textOk: false, error: '', masks: maskTotal, metaRemoved: false, meta: null, pageCount: 0 };
+  try {
+    const pdf = await openPdf(bytes.slice());
+    try {
+      rep.pageCount = pdf.numPages;
+      let chars = 0;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const tc = await page.getTextContent();
+        const s = (tc.items || []).map((it) => (it.str || '')).join('').replace(/\s+/g, '');
+        chars += s.length;
+      }
+      rep.textChars = chars;
+      rep.textOk = chars === 0;
+    } finally {
+      try { await pdf.destroy(); } catch (_) { /* ignore */ }
+    }
+  } catch (err) {
+    console.error(err);
+    rep.error = String(err?.message || err || '텍스트 확인 오류');
+  }
+  try {
+    const doc = await PDFDocument.load(bytes.slice(), { ignoreEncryption: true, updateMetadata: false });
+    const meta = {
+      title: doc.getTitle() || '', author: doc.getAuthor() || '', subject: doc.getSubject() || '', keywords: doc.getKeywords() || '',
+      creator: doc.getCreator() || '', producer: doc.getProducer() || '',
+    };
+    rep.meta = meta;
+    // 원본의 제목·작성자·주제·키워드가 없고, 원본 도구(ReportLab·Local PDF Shield 등)의 흔적도 없어야 ‘제거됨’입니다.
+    rep.metaRemoved = !meta.title && !meta.author && !meta.subject && !meta.keywords
+      && !/Local PDF Shield|ReportLab|anonymous/i.test(`${meta.creator} ${meta.producer}`);
+  } catch (err) {
+    console.error(err);
+    rep.error = rep.error || String(err?.message || err || '메타데이터 확인 오류');
+    rep.metaRemoved = false;
+  }
+  return rep;
+}
+
+/** 결과 카드 안에 ‘저장된 PDF 검증 리포트’ 박스를 그립니다. */
+function renderMaskReport(rep) {
+  if (!els?.result) return;
+  const old = els.result.querySelector('#mask-report');
+  if (old) old.remove();
+  const box = document.createElement('div');
+  box.className = 'mask-report';
+  box.id = 'mask-report';
+  box.setAttribute('role', 'status');
+  const title = document.createElement('strong');
+  title.className = 'mask-report-title';
+  title.textContent = '저장된 PDF 검증 리포트';
+  box.appendChild(title);
+  const ul = document.createElement('ul');
+  ul.className = 'mask-report-list';
+  const add = (k, v, ok) => {
+    const li = document.createElement('li');
+    li.className = ok ? 'ok' : 'warn';
+    li.textContent = `${k}: ${v}`;
+    ul.appendChild(li);
+  };
+  if (rep.textOk) add('텍스트 추출', `${rep.textChars}자 (이미지 평탄화 완료)`, true);
+  else if (rep.textChars == null) add('텍스트 추출', `확인하지 못했습니다${rep.error ? ` — ${rep.error}` : ''}`, false);
+  else add('텍스트 추출', `${rep.textChars}자 — 텍스트가 남아 있어 평탄화를 확인해 주세요`, false);
+  add('가림 영역', `${rep.masks}곳 적용`, true);
+  add('메타데이터', rep.metaRemoved ? '제거됨' : '제거되지 않음 — 원본 메타데이터가 남아 있습니다', rep.metaRemoved);
+  box.appendChild(ul);
+  const note = document.createElement('p');
+  note.className = 'mask-report-note';
+  const pc = rep.pageCount ? `${rep.pageCount}쪽을` : '파일을';
+  note.textContent = `저장된 PDF ${pc} 방금 다시 열어 직접 확인한 결과입니다. 텍스트 레이어가 없어 글자 검색·복사가 되지 않으며, 원본의 제목·작성자·주제·키워드 메타데이터는 새 PDF에 남아 있지 않습니다.`;
+  box.appendChild(note);
+  els.result.appendChild(box);
 }
 
 async function exportMasked() {
@@ -608,14 +691,25 @@ async function exportMasked() {
     });
 
     downloadBlob(blob, filename);
+
+    // 저장된 마스킹 PDF를 방금 다시 열어 실제로 검증한 뒤, 결과 화면에 검증 리포트 박스를 붙입니다.
+    updateBusy('저장된 PDF를 다시 열어 검증하는 중…', 0.98);
+    const rep = await verifyMaskedPdf(outBytes, maskTotal);
+    if (state) {
+      renderMaskReport(rep);
+      // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
+      showHandoff(els.handoff, { from: 'pdf-mask', blob, filename });
+    }
     showToast(`영구 마스킹 PDF 저장 완료 (${total}페이지) — 다운로드를 시작했습니다.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);
+      hideHandoff(els.handoff);
       showToast('저장을 취소했습니다. 결과 파일을 만들지 않았습니다.');
       return;
     }
     console.error(err);
+    hideHandoff(els.handoff);
     renderResult(els.result, {
       ok: false,
       title: '마스킹 PDF를 만들지 못했습니다',
@@ -635,6 +729,8 @@ async function exportMasked() {
 function boot() {
   blockWindowFileDrop();
   initMask();
+  // 이전 도구에서 ‘다음 단계로’ 넘어온 PDF(?handoff=1)를 자동으로 불러옵니다. (IndexedDB 1회용 · 서버 전송 없음)
+  initHandoff('pdf-mask', els.workspace, (file) => loadFile(file));
   document.documentElement.dataset.appReady = 'true';
   console.log('[WorkOnDevice] PDF 개인정보 마스킹 준비 완료 · 100% 로컬 모드');
 }

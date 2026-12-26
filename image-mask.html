@@ -8,22 +8,22 @@
   <link rel="canonical" href="https://workondevice.com/image-mask.html">
   <meta property="og:url" content="https://workondevice.com/image-mask.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261226a">
+  <link rel="manifest" href="manifest.webmanifest?v=20261226b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226a">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이미지 개인정보 가리기 — 신분증·계약서·사진 모자이크 | WorkOnDevice">
   <meta property="og:description" content="신분증·계약서·사진 속 개인정보를 드래그해 검은 박스·모자이크·블러로 가립니다. 저장 시 EXIF·GPS 메타데이터를 자동 제거하며 서버 전송이 없습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226b">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261226a — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
+/*! WorkOnDevice styles v20261226b — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -3503,6 +3503,76 @@ html[data-install="ios"] #install-desc { display: none; }
   .check-row { min-height: 40px; align-items: center; padding: 4px 0; }
 }
 
+
+/* =========================================================================
+   20261226b 추가 — 도구 간 파일 이어받기(‘다음 단계로’) · 마스킹 검증 리포트 · 평탄화 경고 · 신뢰 문구
+   ========================================================================= */
+
+/* ---- 1) 홈 히어로: 핵심 문구 옆 투명성 한 줄 보충 (배지와 같은 줄 — 데스크톱 높이 변화 0) ---- */
+.hero-trust { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.hero-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); font-weight: 600; }
+:root[data-theme="dark"] .hero-note { color: var(--ink-3); }
+
+/* ---- 2) 마스킹 저장 전 평탄화 경고 강조 ---- */
+.export-note.flatten-warn { background: #fff7ed; border-color: #fdba74; color: #7c2d12; }
+.flatten-warn .flatten-warn-lead { color: #b91c1c; font-weight: 800; }
+:root[data-theme="dark"] .export-note.flatten-warn { background: #3a2410; border-color: #9a5b16; color: #fed7aa; }
+:root[data-theme="dark"] .flatten-warn .flatten-warn-lead { color: #fca5a5; }
+
+/* ---- 3) 마스킹 저장 후 검증 리포트 박스 ---- */
+.result-card .mask-report {
+  flex: 1 1 100%; margin-top: 2px; padding: 12px 14px; border-radius: 12px;
+  background: #ffffff; border: 1px solid #a7f3d0; color: #065f46;
+}
+.mask-report-title { display: block; font-size: 13px; font-weight: 800; color: #065f46; margin-bottom: 6px; }
+.mask-report-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mask-report-list li { font-size: 12.8px; line-height: 1.5; font-weight: 600; color: #047857; }
+.mask-report-list li b { font-weight: 800; }
+.mask-report-list li.warn, .mask-report-list li.warn b { color: #b91c1c; }
+.mask-report-note { margin: 7px 0 0; font-size: 11.8px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+:root[data-theme="dark"] .result-card .mask-report { background: #0b2a22; border-color: var(--green-border); color: #a7f3d0; }
+:root[data-theme="dark"] .mask-report-title { color: #a7f3d0; }
+:root[data-theme="dark"] .mask-report-list li, :root[data-theme="dark"] .mask-report-list li b { color: #6ee7b7; }
+:root[data-theme="dark"] .mask-report-list li.warn, :root[data-theme="dark"] .mask-report-list li.warn b { color: #fca5a5; }
+:root[data-theme="dark"] .mask-report-note { color: #94a3b8; }
+
+/* ---- 4) ‘다음 단계로 바로 이어가기’ 패널 · 이어받기 안내 배너 ---- */
+.handoff-panel {
+  margin-top: 10px; padding: 12px 14px; border-radius: 14px;
+  background: #f5f9ff; border: 1px solid #c7d9fb; color: #1e3a8a;
+}
+.handoff-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.handoff-title { font-size: 13.5px; font-weight: 800; color: #1d4ed8; }
+.handoff-sub { font-size: 12px; line-height: 1.5; color: #475569; font-weight: 600; }
+.handoff-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.handoff-btn { border-color: #9dbcf7; color: #1d4ed8; background: #ffffff; font-weight: 700; }
+.handoff-btn:hover:not([disabled]) { border-color: #2563eb; background: #eff4ff; color: #1e40af; }
+.handoff-note { margin: 8px 0 0; font-size: 11.8px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+:root[data-theme="dark"] .handoff-panel { background: #14233a; border-color: #34517f; color: #bfdbfe; }
+:root[data-theme="dark"] .handoff-title { color: #93c5fd; }
+:root[data-theme="dark"] .handoff-sub { color: #a9b7cc; }
+:root[data-theme="dark"] .handoff-btn { background: #1c3157; border-color: #34517f; color: #bfdbfe; }
+:root[data-theme="dark"] .handoff-btn:hover:not([disabled]) { border-color: #60a5fa; background: #1b2e50; color: #dbeafe; }
+:root[data-theme="dark"] .handoff-note { color: #94a3b8; }
+
+.handoff-banner {
+  display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 0; padding: 10px 13px;
+  border-radius: 12px; background: #eff4ff; border: 1px solid #c7d9fb; color: #1e3a8a;
+}
+.handoff-banner-ico { font-size: 16px; line-height: 1.3; font-weight: 800; color: #2563eb; }
+.handoff-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.handoff-banner-text span { font-size: 12.8px; font-weight: 800; word-break: break-all; }
+.handoff-banner-text small { font-size: 11.6px; color: #475569; font-weight: 600; line-height: 1.5; }
+:root[data-theme="dark"] .handoff-banner { background: #14233a; border-color: #34517f; color: #bfdbfe; }
+:root[data-theme="dark"] .handoff-banner-ico { color: #93c5fd; }
+:root[data-theme="dark"] .handoff-banner-text small { color: #94a3b8; }
+
+@media (max-width: 760px) {
+  .handoff-actions { flex-direction: column; align-items: stretch; }
+  .handoff-btn { width: 100%; }
+  .handoff-btn.btn.small { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+}
+
   </style>
   <script type="application/ld+json">
 {
@@ -3534,7 +3604,7 @@ html[data-install="ios"] #install-desc { display: none; }
           "name": "모자이크와 블러 중 어떤 것이 더 안전한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "둘 다 글자를 읽기 어렵게 만들지만, 모자이크·블러는 시각적 가림용이며 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다. 특히 블러는 반경이 작으면 형태가 남을 여지가 있습니다. 번호·주민등록번호처럼 확실히 가려야 하는 정보는 기본값인 ‘검은 박스’를 권장하고, 모자이크·블러는 강도를 충분히 높여 사용하세요."
+            "text": "둘 다 글자를 읽기 어렵게 만들지만, 모자이크·블러는 픽셀을 변형하는 시각적 가림(픽셀 변형)이며 원본의 시각적 단서가 일부 남을 수 있습니다. 특히 블러는 반경이 작으면 형태가 남을 여지가 있습니다. 번호·주민등록번호처럼 확실히 가려야 하는 정보는 기본값인 ‘검은 박스’를 권장하고, 모자이크·블러는 강도를 충분히 높여 사용하세요. 저장 시 EXIF/GPS 메타데이터는 제거됩니다."
           }
         },
         {
@@ -3550,7 +3620,7 @@ html[data-install="ios"] #install-desc { display: none; }
           "name": "가린 이미지는 복원할 수 없나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "검은 박스로 가린 부분은 불투명 단색으로 덮여 복원할 수 없습니다. 모자이크·블러는 저장한 이미지 파일에 픽셀로 구워져 원본 이미지로 되돌아가지는 않지만, 모자이크·블러 자체는 시각적 가림용이며 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다. 원본 파일은 수정되지 않습니다."
+            "text": "검은 박스로 가린 부분은 불투명 단색으로 덮여 복원할 수 없습니다. 모자이크·블러는 저장한 이미지 파일에 픽셀로 구워져 원본 이미지로 되돌아가지는 않지만, 시각적 가림(픽셀 변형)이며 원본의 시각적 단서가 일부 남을 수 있습니다. 저장 시 EXIF/GPS 메타데이터는 제거됩니다. 원본 파일은 수정되지 않습니다."
           }
         },
         {
@@ -3591,7 +3661,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226a" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan">설치·가입·업로드 없이, 내 기기 안에서 바로</span>
@@ -3609,7 +3679,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226a" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3740,7 +3810,7 @@ html[data-install="ios"] #install-desc { display: none; }
             </div>
           </div>
 
-          <p class="mask-style-note" id="im-style-note" role="note"><b>가림 영역이 0곳일 때는 가리지 않은 원본이 그대로 저장되지 않도록 ‘가림 완료 · 이미지 저장’ 버튼이 잠깁니다</b>(가릴 곳을 그리면 바로 활성화). <b>기본 가림 방식은 검은 박스(불투명 단색)입니다.</b> 모자이크·블러는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다.</p>
+          <p class="mask-style-note" id="im-style-note" role="note"><b>가림 영역이 0곳일 때는 가리지 않은 원본이 그대로 저장되지 않도록 ‘가림 완료 · 이미지 저장’ 버튼이 잠깁니다</b>(가릴 곳을 그리면 바로 활성화). <b>기본 가림 방식은 검은 박스(불투명 단색)입니다.</b> 모자이크·블러는 픽셀을 변형하는 <b>시각적 가림(픽셀 변형)</b>이며, 원본의 시각적 단서가 일부 남을 수 있습니다. 저장 시 <b>EXIF/GPS 제거</b>는 자동으로 처리됩니다.</p>
 
           <div class="hint-bar">
             <span class="hint-icon" aria-hidden="true">✏️</span>
@@ -3766,9 +3836,9 @@ html[data-install="ios"] #install-desc { display: none; }
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
               <li>신분증·계약서·사진 등 가릴 <b>이미지(JPG · PNG · WebP)</b>를 선택합니다. (샘플 이미지로 먼저 시험해 볼 수 있습니다)</li>
-              <li>가림 방식을 고릅니다. 기본값은 가장 확실한 <b>‘검은 박스’(불투명 단색)</b>이며, <b>‘모자이크’ · ‘블러’</b>는 시각적 가림용으로 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다. 모자이크·블러를 고르면 <b>강도 슬라이더</b>로 블록 크기나 반경을 조절합니다.</li>
+              <li>가림 방식을 고릅니다. 기본값은 가장 확실한 <b>‘검은 박스’(불투명 단색)</b>이며, <b>‘모자이크’ · ‘블러’</b>는 픽셀을 변형하는 시각적 가림(픽셀 변형)이며 원본의 시각적 단서가 일부 남을 수 있습니다. 모자이크·블러를 고르면 <b>강도 슬라이더</b>로 블록 크기나 반경을 조절합니다.</li>
               <li>이미지 위에서 개인정보 부분을 <b>드래그</b>합니다. 영역마다 방식을 바꿔 여러 곳을 가릴 수 있습니다.</li>
-              <li>저장 형식(<b>PNG · JPG</b>)을 고르고 <b>‘가림 완료 · 이미지 저장’</b>을 누릅니다. 원본 해상도로 다시 그려 저장하며 <b>EXIF·GPS 정보는 자동으로 제거</b>됩니다.</li>
+              <li>저장 형식(<b>PNG · JPG</b>)을 고르고 <b>‘가림 완료 · 이미지 저장’</b>을 누릅니다. 원본 해상도로 다시 그려 저장하며 <b>EXIF/GPS 제거</b>는 자동으로 처리됩니다.</li>
             </ol>
             <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
           </section>
@@ -3785,8 +3855,8 @@ html[data-install="ios"] #install-desc { display: none; }
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
               <li>번호·주민등록번호처럼 확실히 가려야 하는 정보는 기본값인 <b>검은 박스</b>를 권장합니다.</li>
-              <li><b>모자이크·블러는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다.</b> 강도를 높여도 원본 파일은 수정되지 않으므로, 민감한 정보는 검은 박스로 완전히 덮어 저장하세요.</li>
-              <li>저장할 때 캔버스에 다시 그려 <b>EXIF·GPS·기기 정보가 자동으로 제거</b>됩니다.</li>
+              <li><b>모자이크·블러는 픽셀을 변형하는 시각적 가림(픽셀 변형)이며, 원본의 시각적 단서가 일부 남을 수 있습니다.</b> 강도를 높여도 원본 파일은 수정되지 않으므로, 민감한 정보는 기본값인 검은 박스(불투명 단색)로 덮어 저장하세요.</li>
+              <li>저장할 때 캔버스에 다시 그려 <b>EXIF/GPS·기기 정보가 자동으로 제거</b>됩니다.</li>
               <li>가린 영역은 저장 전까지 <b>↶ 실행취소</b>(또는 Ctrl/⌘ + Z)로 되돌릴 수 있습니다.</li>
               <li>원본 이미지는 수정되지 않고 새 파일로 저장됩니다.</li>
             </ul>
@@ -3800,7 +3870,7 @@ html[data-install="ios"] #install-desc { display: none; }
             <div class="faq-list" data-faq>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>모자이크와 블러 중 어떤 것이 더 안전한가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>둘 다 글자를 읽기 어렵게 만들지만, <b>모자이크·블러는 시각적 가림용이며 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다</b>. 특히 블러는 반경이 작으면 형태가 남을 여지가 있습니다. 번호·주민등록번호처럼 확실히 가려야 하는 정보는 기본값인 <b>‘검은 박스’</b>를 권장하고, 모자이크·블러는 강도를 충분히 높여 사용하세요.</p></div>
+              <div class="faq-a"><p>둘 다 글자를 읽기 어렵게 만들지만, <b>모자이크·블러는 시각적 가림(픽셀 변형)이며 원본의 시각적 단서가 일부 남을 수 있습니다</b>. 특히 블러는 반경이 작으면 형태가 남을 여지가 있습니다. 저장 시 EXIF/GPS 메타데이터는 제거됩니다. 번호·주민등록번호처럼 확실히 가려야 하는 정보는 기본값인 <b>‘검은 박스’</b>를 권장하고, 모자이크·블러는 강도를 충분히 높여 사용하세요.</p></div>
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>EXIF·위치정보가 정말 제거되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
@@ -3808,7 +3878,7 @@ html[data-install="ios"] #install-desc { display: none; }
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>가린 이미지는 복원할 수 없나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>검은 박스로 가린 부분은 불투명 단색으로 덮여 복원할 수 없습니다. 모자이크·블러는 저장한 이미지 파일에 픽셀로 구워져 원본 이미지로 되돌아가지는 않지만, 모자이크·블러 자체는 시각적 가림용이며 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다. 원본 파일은 수정되지 않습니다.</p></div>
+              <div class="faq-a"><p>검은 박스로 가린 부분은 불투명 단색으로 덮여 복원할 수 없습니다. 모자이크·블러는 저장한 이미지 파일에 픽셀로 구워져 원본 이미지로 되돌아가지는 않지만, 모자이크·블러 자체는 시각적 가림(픽셀 변형)이며 원본의 시각적 단서가 일부 남을 수 있습니다. 저장 시 EXIF/GPS 메타데이터는 제거됩니다. 원본 파일은 수정되지 않습니다.</p></div>
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>원본 해상도가 줄어드나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
@@ -3847,7 +3917,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="index.html#guide">도구별 사용법 · FAQ</a>
@@ -3872,7 +3942,7 @@ html[data-install="ios"] #install-desc { display: none; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261226a" defer></script>
-  <script type="module" src="js/image-mask.js?v=20261226a"></script>
+  <script src="assets/site.js?v=20261226b" defer></script>
+  <script type="module" src="js/image-mask.js?v=20261226b"></script>
 </body>
 </html>

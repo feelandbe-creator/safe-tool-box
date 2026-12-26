@@ -8,22 +8,22 @@
   <link rel="canonical" href="https://workondevice.com/image-convert.html">
   <meta property="og:url" content="https://workondevice.com/image-convert.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261226a">
+  <link rel="manifest" href="manifest.webmanifest?v=20261226b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226a">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이미지 포맷 변환기 — WebP · PNG · JPG 일괄 변환 | WorkOnDevice">
   <meta property="og:description" content="JPG·PNG·WebP 이미지를 브라우저에서 바로 WebP·PNG·JPG로 변환합니다. 품질·배경색을 고르고 여러 장을 한 번에 변환·다운로드하며, 파일은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226a">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226b">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261226a — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
+/*! WorkOnDevice styles v20261226b — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -3503,6 +3503,76 @@ html[data-install="ios"] #install-desc { display: none; }
   .check-row { min-height: 40px; align-items: center; padding: 4px 0; }
 }
 
+
+/* =========================================================================
+   20261226b 추가 — 도구 간 파일 이어받기(‘다음 단계로’) · 마스킹 검증 리포트 · 평탄화 경고 · 신뢰 문구
+   ========================================================================= */
+
+/* ---- 1) 홈 히어로: 핵심 문구 옆 투명성 한 줄 보충 (배지와 같은 줄 — 데스크톱 높이 변화 0) ---- */
+.hero-trust { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.hero-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); font-weight: 600; }
+:root[data-theme="dark"] .hero-note { color: var(--ink-3); }
+
+/* ---- 2) 마스킹 저장 전 평탄화 경고 강조 ---- */
+.export-note.flatten-warn { background: #fff7ed; border-color: #fdba74; color: #7c2d12; }
+.flatten-warn .flatten-warn-lead { color: #b91c1c; font-weight: 800; }
+:root[data-theme="dark"] .export-note.flatten-warn { background: #3a2410; border-color: #9a5b16; color: #fed7aa; }
+:root[data-theme="dark"] .flatten-warn .flatten-warn-lead { color: #fca5a5; }
+
+/* ---- 3) 마스킹 저장 후 검증 리포트 박스 ---- */
+.result-card .mask-report {
+  flex: 1 1 100%; margin-top: 2px; padding: 12px 14px; border-radius: 12px;
+  background: #ffffff; border: 1px solid #a7f3d0; color: #065f46;
+}
+.mask-report-title { display: block; font-size: 13px; font-weight: 800; color: #065f46; margin-bottom: 6px; }
+.mask-report-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mask-report-list li { font-size: 12.8px; line-height: 1.5; font-weight: 600; color: #047857; }
+.mask-report-list li b { font-weight: 800; }
+.mask-report-list li.warn, .mask-report-list li.warn b { color: #b91c1c; }
+.mask-report-note { margin: 7px 0 0; font-size: 11.8px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+:root[data-theme="dark"] .result-card .mask-report { background: #0b2a22; border-color: var(--green-border); color: #a7f3d0; }
+:root[data-theme="dark"] .mask-report-title { color: #a7f3d0; }
+:root[data-theme="dark"] .mask-report-list li, :root[data-theme="dark"] .mask-report-list li b { color: #6ee7b7; }
+:root[data-theme="dark"] .mask-report-list li.warn, :root[data-theme="dark"] .mask-report-list li.warn b { color: #fca5a5; }
+:root[data-theme="dark"] .mask-report-note { color: #94a3b8; }
+
+/* ---- 4) ‘다음 단계로 바로 이어가기’ 패널 · 이어받기 안내 배너 ---- */
+.handoff-panel {
+  margin-top: 10px; padding: 12px 14px; border-radius: 14px;
+  background: #f5f9ff; border: 1px solid #c7d9fb; color: #1e3a8a;
+}
+.handoff-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.handoff-title { font-size: 13.5px; font-weight: 800; color: #1d4ed8; }
+.handoff-sub { font-size: 12px; line-height: 1.5; color: #475569; font-weight: 600; }
+.handoff-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.handoff-btn { border-color: #9dbcf7; color: #1d4ed8; background: #ffffff; font-weight: 700; }
+.handoff-btn:hover:not([disabled]) { border-color: #2563eb; background: #eff4ff; color: #1e40af; }
+.handoff-note { margin: 8px 0 0; font-size: 11.8px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+:root[data-theme="dark"] .handoff-panel { background: #14233a; border-color: #34517f; color: #bfdbfe; }
+:root[data-theme="dark"] .handoff-title { color: #93c5fd; }
+:root[data-theme="dark"] .handoff-sub { color: #a9b7cc; }
+:root[data-theme="dark"] .handoff-btn { background: #1c3157; border-color: #34517f; color: #bfdbfe; }
+:root[data-theme="dark"] .handoff-btn:hover:not([disabled]) { border-color: #60a5fa; background: #1b2e50; color: #dbeafe; }
+:root[data-theme="dark"] .handoff-note { color: #94a3b8; }
+
+.handoff-banner {
+  display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 0; padding: 10px 13px;
+  border-radius: 12px; background: #eff4ff; border: 1px solid #c7d9fb; color: #1e3a8a;
+}
+.handoff-banner-ico { font-size: 16px; line-height: 1.3; font-weight: 800; color: #2563eb; }
+.handoff-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.handoff-banner-text span { font-size: 12.8px; font-weight: 800; word-break: break-all; }
+.handoff-banner-text small { font-size: 11.6px; color: #475569; font-weight: 600; line-height: 1.5; }
+:root[data-theme="dark"] .handoff-banner { background: #14233a; border-color: #34517f; color: #bfdbfe; }
+:root[data-theme="dark"] .handoff-banner-ico { color: #93c5fd; }
+:root[data-theme="dark"] .handoff-banner-text small { color: #94a3b8; }
+
+@media (max-width: 760px) {
+  .handoff-actions { flex-direction: column; align-items: stretch; }
+  .handoff-btn { width: 100%; }
+  .handoff-btn.btn.small { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+}
+
   </style>
   <script type="application/ld+json">
 {
@@ -3591,7 +3661,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226a" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan">설치·가입·업로드 없이, 내 기기 안에서 바로</span>
@@ -3609,7 +3679,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226a" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3838,7 +3908,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="index.html#guide">도구별 사용법 · FAQ</a>
@@ -3863,7 +3933,7 @@ html[data-install="ios"] #install-desc { display: none; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261226a" defer></script>
-  <script type="module" src="js/image-convert.js?v=20261226a"></script>
+  <script src="assets/site.js?v=20261226b" defer></script>
+  <script type="module" src="js/image-convert.js?v=20261226b"></script>
 </body>
 </html>
