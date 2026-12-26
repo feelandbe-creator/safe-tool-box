@@ -8,22 +8,22 @@
   <link rel="canonical" href="https://workondevice.com/image-compress.html">
   <meta property="og:url" content="https://workondevice.com/image-compress.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261226b">
+  <link rel="manifest" href="manifest.webmanifest?v=20261226c">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226b">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이미지 용량 줄이기 · 크기 조절 — JPG·PNG·WebP 변환 | WorkOnDevice">
   <meta property="og:description" content="사진·스캔본의 용량을 줄이고 가로·세로 크기를 조절합니다. JPG·PNG·WebP 변환과 EXIF·GPS 위치정보 제거 옵션을 제공하는 무료 이미지 압축 도구.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226b">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226c">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261226b — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
+/*! WorkOnDevice styles v20261226c — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -69,7 +69,14 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  /* 20261226c: 화면 좌우 고정 — 가로 넘침을 잘라내고(스크롤 컨테이너를 만들지 않는 clip) 가로 바운스도 막습니다. */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
 
 body {
   margin: 0;
@@ -85,6 +92,9 @@ body {
   position: relative;
   word-break: keep-all;
   overflow-wrap: anywhere;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 /* 본문이 짧은 페이지(도구 실행 화면 등)에서도 검은 푸터가 항상 뷰포트 바닥에 밀착하도록
@@ -110,7 +120,7 @@ a { color: inherit; }
 
 .skip-link {
   position: absolute;
-  left: -9999px;
+  left: 12px;
   top: 8px;
   z-index: 200;
   background: #0f172a;
@@ -119,8 +129,13 @@ a { color: inherit; }
   border-radius: 10px;
   font-weight: 800;
   text-decoration: none;
+  /* 20261226c: left:-9999px 대신 세로 이동으로 숨깁니다 — 음수 left는 모바일 브라우저에서 가로 스크롤 영역을 넓힙니다. */
+  transform: translateY(-250%);
+  opacity: 0;
+  pointer-events: none;
 }
-.skip-link:focus { left: 12px; }
+.skip-link:focus,
+.skip-link:focus-visible { left: 12px; transform: translateY(0); opacity: 1; pointer-events: auto; }
 
 .wrap {
   position: relative;
@@ -3573,6 +3588,70 @@ html[data-install="ios"] #install-desc { display: none; }
   .handoff-btn.btn.small { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
 }
 
+/* =========================================================================
+   20261226c — 화면 좌우 고정(가로 넘침 0 · 터치 좌우 밀림 0 · iOS 자동 확대 방지)
+   ========================================================================= */
+
+/* ---- 1) 문서·최상위 레이아웃 래퍼에 가로 잘라내기(clip) ----
+   overflow-x: clip은 스크롤 컨테이너를 만들지 않아 position: sticky(헤더·툴바·목차)를 해치지 않고,
+   hidden과 달리 스크롤바·스크롤 체이닝을 만들지 않습니다. */
+.site-header,
+main,
+.site-footer {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* ---- 2) 헤더: 좁은 화면(320px · 아이폰 디스플레이 확대)에서도 가로 넘침 0 · 메뉴 버튼 42px 유지 ----
+   기존에는 로고(146px) + 테마 스위치(137px) + 메뉴 버튼(42px) + 간격·여백 때문에 최소 331px가 필요해
+   320px 화면에서 11px 넘쳤고(레이아웃 뷰포트가 331px로 확대 → 좌우로 흔들림), 335~374px에서는 메뉴 버튼이
+   42px보다 눌렸습니다. 로고 글자·테마 스위치가 줄어들 수 있게 하고, 640px 이하에서는 간격과 테마 버튼 여백을,
+   400px 이하에서는 헤더 좌우 여백을 더 줄이고, 345px 이하에서는 로고 글자만 숨깁니다(로고 마크 36px·메뉴 버튼 42px 유지). */
+.site-header-inner { min-width: 0; }
+.site-header-inner .logo { flex: 0 1 auto; min-width: 0; }
+.site-header-inner .logo-text { min-width: 0; }
+.site-header-inner .logo-text strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-header-inner .theme-switch { flex: 0 1 auto; min-width: 0; }
+.site-header-inner .nav-toggle { flex: none; }
+
+@media (max-width: 640px) {
+  .site-header-inner { gap: 6px; }
+  .site-header-inner .theme-switch-btn { padding: 0 6px; font-size: 11px; }
+}
+@media (max-width: 400px) {
+  .site-header-inner { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .site-header-inner .logo { gap: 6px; }
+  .site-header-inner .theme-switch-btn { padding: 0 5px; font-size: 10.5px; }
+}
+@media (max-width: 345px) {
+  .site-header-inner .logo-text { display: none; }
+}
+
+/* ---- 3) 건너뛰기 링크: left:-9999px 대신 세로 이동으로 숨깁니다(위 .skip-link 본문 참조) ---- */
+
+/* ---- 4) iOS Safari 자동 확대(좌우 밀림) 방지: 모바일·태블릿 입력창 글자 16px 이상 ----
+   iOS Safari는 입력창 글자가 16px 미만이면 그 입력창을 누르는 순간 화면을 확대하고, 입력을 마치면 되돌려
+   화면이 좌우로 흔들리는 것처럼 보입니다. 가로 모드(844px)·태블릿(768px)까지 포함합니다. */
+@media (max-width: 1024px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),
+  select:not([multiple]),
+  textarea:not([hidden]) {
+    font-size: 16px;
+  }
+}
+
+/* ---- 5) 긴 파일명·긴 문자열이 목록·결과 카드·미리보기 박스를 밀고 나가지 않게 ---- */
+.file-item, .file-bar, .file-bar-text, .file-name, .imc-item, .imc-info, .imc-name,
+.result-card, .result-card > *, .stat-tile, .handoff-panel, .handoff-banner, .mask-report,
+.hero-trust, .hero-note { min-width: 0; max-width: 100%; }
+.file-name, .file-bar-text strong, .imc-name, .handoff-banner-text span, .mask-report-list li { overflow-wrap: anywhere; }
+canvas, img { max-width: 100%; }
+
+/* 좁은 화면(320px)에서 CSV 변환 전 배지(.badge-subtle · nowrap)가 카드 밖으로 넘치던 것 */
+@media (max-width: 480px) {
+  .csv-pane-head .badge-subtle { margin-left: 0; white-space: normal; overflow-wrap: anywhere; }
+}
+
   </style>
   <script type="application/ld+json">
 {
@@ -3669,7 +3748,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226c" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan">설치·가입·업로드 없이, 내 기기 안에서 바로</span>
@@ -3687,7 +3766,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226c" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3959,7 +4038,7 @@ html[data-install="ios"] #install-desc { display: none; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226b" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226c" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="index.html#guide">도구별 사용법 · FAQ</a>
@@ -3984,7 +4063,7 @@ html[data-install="ios"] #install-desc { display: none; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261226b" defer></script>
-  <script type="module" src="js/image-compress.js?v=20261226b"></script>
+  <script src="assets/site.js?v=20261226c" defer></script>
+  <script type="module" src="js/image-compress.js?v=20261226c"></script>
 </body>
 </html>

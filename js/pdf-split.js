@@ -12,7 +12,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226b';
+} from './core.js?v=20261226c';
 
 const isAbort = () => isBusyCancelled();
 function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }
