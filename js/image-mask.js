@@ -11,7 +11,7 @@ import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261225e';
+} from './core.js?v=20261226a';
 
 const MAX_PREVIEW_EDGE = 1100;     // 미리보기 캔버스의 긴 변 최대 픽셀
 const STRENGTH_REF = 1000;         // 모자이크/블러 강도 기준(긴 변 1000px 기준 픽셀)
@@ -278,7 +278,7 @@ function bindStageOnce() {
     const y2 = clamp(Math.max(cur.sy, e.clientY), r.top, r.bottom);
     const px = x2 - x1;
     const py = y2 - y1;
-    if (px < 6 || py < 6) return; // 단순 클릭은 무시
+    if (px < 4 || py < 4) return; // 단순 클릭만 무시 — 한 줄짜리 얇은 텍스트(4px 이상)도 가림 영역으로 인정
 
     const m = {
       x: (x1 - r.left) / r.width,
@@ -288,7 +288,7 @@ function bindStageOnce() {
       type: currentStyle,
       strength: Number(els.strength.value) || 14,
     };
-    if (m.w < 0.012 || m.h < 0.012) return;
+    if (m.w <= 0 || m.h <= 0) return;
 
     pushHistory();
     state.masks.push(m);
@@ -478,13 +478,23 @@ function updateGlobalUi() {
   if (els.total) els.total.textContent = `가림 ${total}곳`;
   if (els.undo) els.undo.disabled = !state || state.history.length === 0 || state.exporting;
   if (els.clearAll) els.clearAll.disabled = !state || total === 0 || state.exporting;
-  if (els.exportBtn) els.exportBtn.disabled = !state || state.exporting;
+  // 가림 영역이 0곳이면 저장 버튼을 잠가, 가리지 않은 원본이 그대로 저장·공유되지 않게 합니다.
+  const locked = !!state && total === 0;
+  if (els.exportBtn) {
+    els.exportBtn.disabled = !state || state.exporting || total === 0;
+    els.exportBtn.title = locked ? '가릴 영역을 먼저 지정해 주세요' : '';
+    els.exportBtn.setAttribute('aria-disabled', els.exportBtn.disabled ? 'true' : 'false');
+  }
   if (els.change) els.change.disabled = !!state?.exporting;
 }
 
 async function exportImage() {
   if (!state || state.exporting) return;
   const { bitmap, width, height, masks } = state;
+  if (masks.length === 0) {
+    showToast('가린 영역이 없습니다. 가릴 곳을 먼저 그려 주세요.');
+    return;
+  }
   const format = els.format.querySelector('.seg.active')?.dataset.format === 'jpg' ? 'jpg' : 'png';
 
   state.exporting = true;

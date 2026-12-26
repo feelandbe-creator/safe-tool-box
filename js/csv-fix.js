@@ -8,10 +8,22 @@
 import {
   formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob, clamp,
   showToast, showBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261225e';
+} from './core.js?v=20261226a';
 
 const PREVIEW_ROWS = 8;
 const PREVIEW_COLS = 6;
+
+// '한글 깨짐(EUC-KR/CP949) 샘플 불러오기' 버튼용 가상 CSV (개인정보 없음 · CP949 바이트를 base64로 내장)
+// 내용: 이름,계좌번호,금액,거래일 / 홍길동…정한글 6행. 네트워크 요청 없이 오프라인에서도 동작합니다.
+const SAMPLE_EUCKR_NAME = 'sample-csv-euckr.csv';
+const SAMPLE_EUCKR_B64 = 'wMy4pyyw6MHCufjIoyyx3b7XLLDFt6HAzwrIq7Hmtb8sMTEwLTEyMy00NTY3ODksMTUwMDAwLDIwMjYtMTItMDEKsei8vMG+LDMzMy0wMS0xMjM0NTYsMjgwMDAwLDIwMjYtMTItMDIKudq+yL3JLDExMC0yMjItMzMzMzMzLDk5MDAwLDIwMjYtMTItMDMKw9a1tbG4LDExMC01NTUtNzc3ODg4LDEyNTAwMDAsMjAyNi0xMi0wNArBpMfRsdssMTEwLTk5OS04ODg3NzcsNTQwMDAwLDIwMjYtMTItMDUK';
+
+function buildSampleEuckrFile() {
+  const bin = atob(SAMPLE_EUCKR_B64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new File([bytes], SAMPLE_EUCKR_NAME, { type: 'text/csv' });
+}
 
 let els = null;
 let state = null; // { name, size, bytes, encoding, encodingKey, text, hadBom, bomChars, target, output, result }
@@ -33,11 +45,19 @@ export function initCsvFix() {
     tableBody: document.getElementById('cs-table-body'),
     run: document.getElementById('cs-run'),
     result: document.getElementById('cs-result'),
+    sample: document.getElementById('cs-sample'),
+    beforeText: document.getElementById('cs-before-text'),
+    beforeBadge: document.getElementById('cs-before-badge'),
   };
 
   bindDropzone(els.drop, els.input, (files) => loadFile(files[0]), { single: true });
   els.change.addEventListener('click', () => els.input.click());
   els.run.addEventListener('click', downloadResult);
+  if (els.sample) {
+    els.sample.addEventListener('click', () => {
+      loadFile(buildSampleEuckrFile());
+    });
+  }
 
   els.target.addEventListener('click', (e) => {
     const btn = e.target.closest('.seg');
@@ -267,8 +287,36 @@ function prepareOutput() {
   }
 }
 
+/** 원본 바이트를 UTF-8로 그대로 읽었을 때의 모습(변환 전 미리보기) */
+function renderBeforePreview() {
+  if (!els.beforeText) return;
+  let before;
+  if (state.encodingKey === 'utf-8-bom') {
+    before = new TextDecoder('utf-8').decode(state.bytes.subarray(3));
+  } else if (state.encodingKey === 'utf-16le') {
+    before = new TextDecoder('utf-16le').decode(state.bytes.subarray(2));
+  } else if (state.encodingKey === 'utf-16be') {
+    before = new TextDecoder('utf-16be').decode(state.bytes.subarray(2));
+  } else {
+    before = new TextDecoder('utf-8').decode(state.bytes);
+  }
+  const lines = before.split(/\r\n|\n|\r/).filter((l, i, a) => !(i === a.length - 1 && l === ''));
+  const shown = lines.slice(0, PREVIEW_ROWS);
+  const broken = state.encodingKey === 'euc-kr' || state.encodingKey === 'utf-16le' || state.encodingKey === 'utf-16be' || state.encodingKey === 'unknown';
+  els.beforeText.textContent = shown.join('\n') + (lines.length > PREVIEW_ROWS ? `\n… (총 ${lines.length}행 중 앞 ${PREVIEW_ROWS}행)` : '');
+  els.beforeText.classList.toggle('ok', !broken);
+  if (els.beforeBadge) {
+    if (state.encodingKey === 'euc-kr') els.beforeBadge.textContent = 'EUC-KR(CP949) 원본 — UTF-8로 읽으면 위처럼 깨집니다';
+    else if (state.encodingKey === 'utf-8') els.beforeBadge.textContent = 'UTF-8(BOM 없음) — 글자는 정상, 엑셀에서 BOM이 없어 깨질 수 있음';
+    else if (state.encodingKey === 'utf-8-bom') els.beforeBadge.textContent = 'UTF-8(BOM 있음) — 이미 정상';
+    else if (state.encodingKey === 'utf-16le' || state.encodingKey === 'utf-16be') els.beforeBadge.textContent = 'UTF-16 원본 — UTF-8로 읽으면 깨집니다';
+    else els.beforeBadge.textContent = '인코딩을 알아내지 못한 원본';
+  }
+}
+
 function renderPreview() {
   if (!state) return;
+  renderBeforePreview();
   const rows = parseCsv(state.text).slice(0, PREVIEW_ROWS);
   const cols = rows.reduce((m, r) => Math.max(m, r.length), 0);
   const showCols = Math.min(PREVIEW_COLS, cols);

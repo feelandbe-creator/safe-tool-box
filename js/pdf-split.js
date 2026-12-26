@@ -11,7 +11,7 @@ import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
-} from './core.js?v=20261225e';
+} from './core.js?v=20261226a';
 
 const isAbort = () => isBusyCancelled();
 function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }

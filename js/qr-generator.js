@@ -5,8 +5,8 @@
 //  100% 로컬 처리 · 외부 요청 없음 · 외부 라이브러리 없음
 // =========================================================================
 
-import { encodeQR, EC_LEVELS, maxBytes } from './qr-encoder.js?v=20261225e';
-import { downloadBlob, showToast } from './core.js?v=20261225e';
+import { encodeQR, EC_LEVELS, maxBytes } from './qr-encoder.js?v=20261226a';
+import { downloadBlob, showToast } from './core.js?v=20261226a';
 
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const EC_KEYS = ['L', 'M', 'Q', 'H'];
@@ -15,6 +15,7 @@ let els = null;
 let timer = null;
 let current = null;   // { payload, kind, qr, px, margin, fg, bg, svg }
 let kind = 'url';
+let pwVisible = false; // Wi-Fi 비밀번호 보기/숨기기 (기본 숨김)
 
 const SAMPLES = {
   url: { url: 'https://workondevice.com' },
@@ -32,6 +33,8 @@ function initQr() {
     text: document.getElementById('qr-text'),
     ssid: document.getElementById('qr-ssid'),
     password: document.getElementById('qr-password'),
+    pwToggle: document.getElementById('qr-password-toggle'),
+    pwToggleLabel: document.getElementById('qr-password-toggle-label'),
     wifiSec: document.getElementById('qr-wifi-sec'),
     wifiHidden: document.getElementById('qr-wifi-hidden'),
     size: document.getElementById('qr-size'),
@@ -58,6 +61,13 @@ function initQr() {
   [els.url, els.text, els.ssid, els.password].forEach((el) => el.addEventListener('input', schedule));
   els.wifiHidden.addEventListener('change', schedule);
   els.wifiSec.addEventListener('change', () => { syncWifiPassword(); schedule(); });
+  if (els.pwToggle) {
+    els.pwToggle.addEventListener('click', () => {
+      pwVisible = !pwVisible;
+      syncWifiPassword();
+      update();
+    });
+  }
   [els.size, els.margin, els.ec].forEach((el) => el.addEventListener('change', schedule));
   [els.fg, els.bg].forEach((el) => el.addEventListener('input', schedule));
 
@@ -70,8 +80,9 @@ function initQr() {
       els.password.value = s.password;
       els.wifiSec.value = 'WPA';
       els.wifiHidden.checked = false;
+      pwVisible = false;
     }
-    syncWifiPassword();
+    syncWifiPassword(kind === 'wifi');
     update();
     showToast('예시 내용을 넣었습니다.');
   });
@@ -94,14 +105,31 @@ function setKind(next) {
   els.panelUrl.hidden = kind !== 'url';
   els.panelText.hidden = kind !== 'text';
   els.panelWifi.hidden = kind !== 'wifi';
+  if (kind !== 'wifi') pwVisible = false; // 다른 유형으로 바꾸면 비밀번호는 다시 가립니다.
+  syncWifiPassword(true);
   update();
 }
 
-function syncWifiPassword() {
+function syncWifiPassword(syncToggle) {
   const open = els.wifiSec.value === 'nopass';
   els.password.disabled = open;
+  els.password.type = (!open && pwVisible) ? 'text' : 'password';
   if (open) els.password.placeholder = '개방형(비밀번호 없음) 네트워크입니다';
   else els.password.placeholder = '네트워크 비밀번호';
+  if (els.pwToggle) {
+    els.pwToggle.hidden = kind !== 'wifi';
+    els.pwToggle.disabled = open;
+    els.pwToggle.setAttribute('aria-pressed', pwVisible ? 'true' : 'false');
+    els.pwToggle.setAttribute('aria-label', pwVisible ? '비밀번호 숨기기' : '비밀번호 보기');
+    els.pwToggle.title = pwVisible ? '비밀번호 숨기기' : '비밀번호 보기';
+    if (els.pwToggleLabel) els.pwToggleLabel.textContent = pwVisible ? '숨기기' : '보기';
+  }
+  if (syncToggle === false) syncToggle = true;
+}
+
+/** 화면에 보여 주는 Wi-Fi 페이로드 문자열에서 비밀번호를 '•'로 가립니다(QR에 들어가는 실제 값은 그대로). */
+function maskWifiPassword(payload) {
+  return String(payload || '').replace(/P:(?:\\[\s\S]|[^;\\])*;/, (m) => 'P:' + '•'.repeat(Math.max(4, m.length - 3)) + ';');
 }
 
 function schedule() {
@@ -221,7 +249,8 @@ function update() {
   els.preview.innerHTML = svg;
   els.badge.textContent = `${qr.size}×${qr.size} 모듈`;
   els.meta.textContent = `버전 ${qr.version} · 오류 정정 ${ecKey} (${EC_LEVELS[ecKey].label}) · PNG ${px}×${px}px · 여백 ${margin}모듈`;
-  els.payload.textContent = info.payload;
+  const masked = info.kind === 'wifi' && !pwVisible && els.wifiSec.value !== 'nopass';
+  els.payload.textContent = masked ? maskWifiPassword(info.payload) : info.payload;
   els.payload.hidden = false;
   setDownloads(true);
 

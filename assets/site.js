@@ -391,13 +391,14 @@
   }
 
   // ---- PWA: '홈 화면에서 앱처럼 열기(웹앱)' 안내 (홈) ----
-  // · beforeinstallprompt 지원 브라우저: 원클릭 설치 버튼
-  // · iOS Safari 등: 공유 → 홈 화면에 추가 1줄 팁
+  // · 첫 페인트 전 상태는 <head> 인라인 스크립트가 html[data-install] 로 미리 정합니다(CLS 방지):
+  //   'off'(숨김) · 'ios'(Safari 공유 팁) · 'android'(Android Chrome 설치 카드·버튼) · 'prompt'(beforeinstallprompt 수신)
+  // · 이 스크립트는 그 상태를 DOM(hidden)과 맞추고, beforeinstallprompt · 설치 버튼 · 닫기를 처리합니다.
   var installCard = document.getElementById('install-card');
   var installBtn = document.getElementById('install-btn');
-  var installDesc = document.getElementById('install-desc');
   var installClose = document.getElementById('install-close');
   var deferredInstall = null;
+  var installClickPending = false;
 
   function isStandaloneApp() {
     var mq = window.matchMedia;
@@ -409,54 +410,65 @@
     try { return window.localStorage.getItem('wod:install-dismissed') === '1'; } catch (e) { return false; }
   }
 
-  function showInstallCard(descText, withButton) {
-    if (!installCard || isStandaloneApp() || installDismissed()) return;
-    if (descText && installDesc) installDesc.textContent = descText;
-    if (installBtn) installBtn.hidden = !withButton;
-    installCard.hidden = false;
+  function hideInstallCard() {
+    if (installCard) installCard.hidden = true;
+    document.documentElement.dataset.install = 'off';
+  }
+
+  function runInstallPrompt() {
+    if (!deferredInstall) return;
+    var promptEvent = deferredInstall;
+    deferredInstall = null;
+    try {
+      promptEvent.prompt();
+      if (promptEvent.userChoice && promptEvent.userChoice.then) {
+        promptEvent.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') hideInstallCard();
+        }).catch(function () { /* ignore */ });
+      }
+    } catch (e) { /* ignore */ }
   }
 
   if (installCard) {
+    // 첫 페인트 자세와 DOM 상태 맞추기 (CSS가 이미 같은 상태로 그립니다 — hidden 속성만 동기화)
+    if (document.documentElement.dataset.install === 'ios' || document.documentElement.dataset.install === 'android') {
+      installCard.hidden = false;
+    }
+    if (document.documentElement.dataset.install === 'android' && installBtn) {
+      installBtn.hidden = false; // Android Chrome은 첫 페인트부터 설치 버튼 표시(클릭하면 beforeinstallprompt 도착 시 자동 실행)
+    }
+
     if (installClose) {
       installClose.addEventListener('click', function () {
-        installCard.hidden = true;
+        hideInstallCard();
         try { window.localStorage.setItem('wod:install-dismissed', '1'); } catch (e) { /* ignore */ }
       });
     }
     if (installBtn) {
       installBtn.addEventListener('click', function () {
-        if (!deferredInstall) return;
-        var promptEvent = deferredInstall;
-        deferredInstall = null;
-        try {
-          promptEvent.prompt();
-          if (promptEvent.userChoice && promptEvent.userChoice.then) {
-            promptEvent.userChoice.then(function (choice) {
-              if (choice && choice.outcome === 'accepted') installCard.hidden = true;
-            }).catch(function () { /* ignore */ });
-          }
-        } catch (e) { /* ignore */ }
+        if (deferredInstall) { runInstallPrompt(); return; }
+        // Android Chrome: 카드가 첫 페인트부터 보이므로, 설치 이벤트가 아직 오지 않았으면 도착하는 대로 바로 띄웁니다.
+        installClickPending = true;
       });
     }
 
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstall = e;
-      showInstallCard('클릭 한 번으로 홈 화면에 아이콘을 만들면, 이후에는 브라우저 없이 홈 화면에서 바로 열 수 있습니다.(Progressive Web App)', true);
+      if (isStandaloneApp() || installDismissed()) { hideInstallCard(); return; }
+      document.documentElement.dataset.install = 'prompt';
+      installCard.hidden = false;
+      if (installBtn) installBtn.hidden = false;
+      if (installClickPending) {
+        installClickPending = false;
+        runInstallPrompt();
+      }
     });
 
     window.addEventListener('appinstalled', function () {
       deferredInstall = null;
-      installCard.hidden = true;
+      hideInstallCard();
     });
-
-    var ua = window.navigator.userAgent || '';
-    var isIOS = /iPad|iPhone|iPod/.test(ua)
-      || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
-    if (isIOS) {
-      // iOS는 beforeinstallprompt가 없으므로 공유 메뉴 안내 한 줄을 보여 줍니다.
-      showInstallCard('Safari 공유 버튼 → ‘홈 화면에 추가’를 누르면 홈 화면에서 앱처럼 열 수 있습니다.', false);
-    }
   }
 
   // ---- 연도 ----

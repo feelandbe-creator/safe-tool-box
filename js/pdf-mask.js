@@ -10,7 +10,7 @@ import {
   openPdf, formatBytes, baseName, readFileAsBytes, downloadBlob, clamp, raf,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
-} from './core.js?v=20261225e';
+} from './core.js?v=20261226a';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -271,7 +271,7 @@ function bindDrawing(pg) {
     const y2 = clamp(Math.max(cur.sy, e.clientY), r.top, r.bottom);
     const px = x2 - x1;
     const py = y2 - y1;
-    if (px < 6 || py < 6) return; // 단순 클릭은 무시
+    if (px < 4 || py < 4) return; // 단순 클릭만 무시 — 한 줄짜리 얇은 텍스트(4px 이상)도 가림 영역으로 인정
 
     const m = {
       x: (x1 - r.left) / r.width,
@@ -280,7 +280,7 @@ function bindDrawing(pg) {
       h: py / r.height,
       type: currentStyle,
     };
-    if (m.w < 0.012 || m.h < 0.012) return;
+    if (m.w <= 0 || m.h <= 0) return;
 
     pushHistory();
     pg.masks.push(m);
@@ -516,7 +516,13 @@ function updateGlobalUi() {
   if (els.total) els.total.textContent = `가림 ${total}곳`;
   if (els.undo) els.undo.disabled = !state || state.history.length === 0 || state.exporting;
   if (els.clearAll) els.clearAll.disabled = !state || total === 0 || state.exporting;
-  if (els.exportBtn) els.exportBtn.disabled = !state || state.exporting;
+  // 가림 영역이 0곳이면 저장(평탄화) 버튼을 잠가, 가리지 않은 원본이 실수로 저장·공유되지 않게 합니다.
+  const locked = !!state && total === 0;
+  if (els.exportBtn) {
+    els.exportBtn.disabled = !state || state.exporting || total === 0;
+    els.exportBtn.title = locked ? '가릴 영역을 먼저 지정해 주세요' : '';
+    els.exportBtn.setAttribute('aria-disabled', els.exportBtn.disabled ? 'true' : 'false');
+  }
 }
 
 async function renderFlattenedPage(pg) {
@@ -553,13 +559,10 @@ async function exportMasked() {
   const total = state.pages.length;
   const maskTotal = state.pages.reduce((s, p) => s + p.masks.length, 0);
 
-  // 가린 영역이 하나도 없으면 실수로 원본을 이미지로 평탄화해 저장하지 않도록 한 번 더 확인합니다.
+  // 가린 영역이 하나도 없으면 원본이 그대로 저장·공유될 수 있으므로 저장하지 않습니다(버튼도 잠김).
   if (maskTotal === 0) {
-    const proceed = window.confirm('가린 영역이 없습니다. 그대로 저장할까요?');
-    if (!proceed) {
-      showToast('저장을 취소했습니다. 가릴 영역을 먼저 지정해 주세요.');
-      return;
-    }
+    showToast('가린 영역이 없습니다. 가릴 곳을 먼저 그려 주세요.');
+    return;
   }
 
   state.exporting = true;
