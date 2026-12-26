@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226d';
+} from './core.js?v=20261226e';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -686,13 +686,13 @@ async function exportMasked() {
       title: `영구 마스킹 완료 · ${total}페이지`,
       meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${maskTotal}곳 · 모든 페이지 이미지 평탄화(텍스트 레이어 제거됨)`,
       preview: [{ name: filename, blob, type: 'application/pdf' }],
-      previewNote: '저장 전에 확대해 가린 곳을 확인하세요. PDF는 페이지 버튼으로 모든 페이지를 넘겨볼 수 있습니다.',
+      previewNote: '‘🔍 크게 확인’으로 모든 페이지의 가린 곳을 확인한 뒤 ‘⬇ .pdf 다운로드’를 누르세요. ‘다음 단계로 바로 이어가기’는 다운로드 없이 바로 다음 도구로 넘깁니다.',
       actions: [
-        { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
+        { label: '⬇ .pdf 다운로드', primary: true, save: true, onClick: () => downloadBlob(blob, filename) },
       ],
     });
 
-    downloadBlob(blob, filename);
+    // 20261226e: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
 
     // 저장된 마스킹 PDF를 방금 다시 열어 실제로 검증한 뒤, 결과 화면에 검증 리포트 박스를 붙입니다.
     updateBusy('저장된 PDF를 다시 열어 검증하는 중…', 0.98);
@@ -702,7 +702,7 @@ async function exportMasked() {
       // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
       showHandoff(els.handoff, { from: 'pdf-mask', blob, filename });
     }
-    showToast(`영구 마스킹 PDF 저장 완료 (${total}페이지) — 다운로드를 시작했습니다.`);
+    showToast(`영구 마스킹 결과가 준비되었습니다 (${total}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);

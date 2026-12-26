@@ -7,11 +7,11 @@
 //    XML 파싱·Markdown 변환은 순수 JavaScript.
 // =========================================================================
 
-import { hwpxToMarkdown } from './hwpx-converter.js?v=20261226d';
+import { hwpxToMarkdown } from './hwpx-converter.js?v=20261226e';
 import {
   downloadBlob, formatBytes, showToast, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261226d';
+} from './core.js?v=20261226e';
 
 let els = null;
 let currentName = 'document';
@@ -33,6 +33,7 @@ export function initHwpxMarkdown() {
     copy: document.getElementById('hw-copy'),
     download: document.getElementById('hw-download'),
     result: document.getElementById('hw-result'),
+    omit: document.getElementById('hw-omit'),
   };
 
   bindDropzone(els.drop, els.input, (files) => handleFile(files[0]), { single: true });
@@ -68,6 +69,7 @@ async function handleFile(file) {
   if (els.guide) els.guide.hidden = true;
   if (els.workspace) els.workspace.hidden = true;
   hideResult(els.result);
+  renderOmission(null);
 
   if (!/\.(hwpx|hwp)$/i.test(file.name)) {
     setStatus('⚠️ .hwpx (한글 문서) 파일만 변환할 수 있습니다.');
@@ -97,6 +99,7 @@ async function handleFile(file) {
     els.md.value = markdown;
     els.preview.innerHTML = renderPreview(markdown);
     els.stats.textContent = `${file.name} · ${formatBytes(file.size)} · 문단 ${stats.paragraphs}개 · 표 ${stats.tables}개 · ${markdown.length.toLocaleString()}자`;
+    renderOmission(stats.omitted);
     els.workspace.hidden = false;
     els.result.hidden = true;
     setStatus('✅ 변환 완료 — 파일은 이 브라우저 밖으로 나가지 않았습니다.');
@@ -106,6 +109,26 @@ async function handleFile(file) {
     setStatus(`⚠️ ${err.message}`);
     showToast(err.message || '변환하지 못했습니다.');
   }
+}
+
+// 빠지거나 단순화된 표·이미지·개체를 건수와 이유로 요약해 안내합니다. (인스팅트 점검 반영)
+function omissionParts(o) {
+  const parts = [];
+  if (!o) return parts;
+  if (o.missingImages) parts.push(`이미지 ${o.missingImages}건(연결된 이미지 데이터를 찾지 못해 자리 표시자 ![이미지]로만 표시)`);
+  if (o.simplifiedTables) parts.push(`표 ${o.simplifiedTables}건(세로 병합 셀 단순화 — 병합 표는 변환 후 확인 필요)`);
+  if (o.objects) parts.push(`도형·수식 등 개체 ${o.objects}건(변환하지 않아 빠짐)`);
+  if (o.headers) parts.push(`머리말·꼬리말 ${o.headers}건(빠짐)`);
+  if (o.columns) parts.push(`다단 ${o.columns}건(한 단으로 단순화)`);
+  return parts;
+}
+
+function renderOmission(o) {
+  if (!els || !els.omit) return;
+  const parts = omissionParts(o);
+  if (!parts.length) { els.omit.hidden = true; els.omit.textContent = ''; return; }
+  els.omit.hidden = false;
+  els.omit.textContent = `⚠️ 빠지거나 단순화된 항목: ${parts.join(' · ')} — 결과를 꼭 확인해 주세요.`;
 }
 
 async function copyMarkdown() {

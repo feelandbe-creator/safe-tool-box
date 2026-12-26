@@ -8,22 +8,22 @@
   <link rel="canonical" href="https://workondevice.com/qr-generator.html">
   <meta property="og:url" content="https://workondevice.com/qr-generator.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261226d">
+  <link rel="manifest" href="manifest.webmanifest?v=20261226e">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226d">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261226e">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="QR 코드 생성기 — URL · 텍스트 · Wi-Fi (100% 브라우저) | WorkOnDevice">
   <meta property="og:description" content="URL, 글자, Wi-Fi 접속 정보를 입력해 QR 코드를 만듭니다. 크기·여백·색상을 고르고 PNG·SVG로 저장하세요. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226d">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261226e">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261226d — 이 파일은 배포 시 19개 HTML(index·about·contact·privacy·404·도구 14종)의
+/*! WorkOnDevice styles v20261226e — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -253,7 +253,7 @@ a { color: inherit; }
    홈 — 히어로
    ========================================================================= */
 
-/* 컴팩트 히어로 — 첫 화면(1440×900)에 도구 검색·14종 카드가 바로 보이도록 압축 */
+/* 컴팩트 히어로 — 첫 화면(1440×900)에 도구 검색·제출 패키지 흐름·15종 카드가 바로 보이도록 압축 */
 .hero { padding: 12px 0 8px; }
 
 .hero-inner {
@@ -2295,8 +2295,8 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 31px;
-  padding: 5px 10px;
+  min-height: 29px; /* 20261226e: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
   font-size: 13.5px;
@@ -2330,7 +2330,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 6px 0 2px;
+  padding: 4px 0 2px; /* 20261226e: 15종 수납을 위해 그룹 위 여백 6 → 4px */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -3658,6 +3658,93 @@ canvas, img { max-width: 100%; }
    · 이어받기 배너 문구: 전달 직후 임시 저장소에서 삭제됩니다
    ========================================================================= */
 
+
+/* =========================================================================
+   20261226e — 15번째 도구(HWP·HWPX → DOCX 변환) · 첫 화면 제출 패키지 핵심 흐름 ·
+               모바일 첫 화면 순서(설치 권유 카드보다 도구 목록 먼저) · 마스킹 페이지 광고 스크립트 제외
+   ========================================================================= */
+
+/* ---- 1) 도구 15: HWP·HWPX → DOCX 변환 — 변환 결과 요약 카드 · 미리보기 ---- */
+.hd-summary { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.hd-sum-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.hd-sum-head strong { font-size: 15px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+.hd-sum-head span { font-size: 12.5px; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
+.hd-counts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hd-counts li { display: inline-flex; align-items: baseline; gap: 4px; padding: 6px 12px; border-radius: 999px;
+  background: #f1f5f9; border: 1px solid #e2e8f0; font-size: 12.5px; font-weight: 700; color: #334155; }
+.hd-counts li span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.hd-counts li b { font-size: 15px; font-weight: 800; color: #0f172a; }
+.hd-omit { border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.hd-omit.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-weight: 700; }
+.hd-omit.warn { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+.hd-omit.warn strong { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+.hd-omit ul { margin: 0; padding-left: 18px; }
+.hd-omit li { font-size: 12.8px; font-weight: 600; }
+.hd-omit li b { font-weight: 800; }
+.hd-preview-pane { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hd-preview-pane .md-preview { height: auto; max-height: 520px; overflow: auto; }
+.hd-pv-img { margin: 8px 0; text-align: center; }
+.hd-pv-img img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e2e8f0; }
+.hd-pv-empty { min-height: 0.9em; }
+.hd-pv-more { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+:root[data-theme="dark"] .hd-sum-head strong,
+:root[data-theme="dark"] .hd-counts li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .hd-counts li { background: var(--surface-3); border-color: var(--line-strong); color: var(--ink); }
+:root[data-theme="dark"] .hd-omit.ok { background: #0b2a22; border-color: var(--green-border, #1f6b56); color: #a7f3d0; }
+:root[data-theme="dark"] .hd-omit.warn { background: #33260c; border-color: var(--amber-border, #6b4d17); color: #fde68a; }
+:root[data-theme="dark"] .hd-pv-img img { border-color: var(--line-strong); }
+
+/* ---- 2) 홈 첫 화면 — 제출 패키지 핵심 흐름(병합 → 가리기 → 워터마크 → 결과 확인) ---- */
+.submit-flow { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.sf-label { flex: none; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand-dark); white-space: nowrap; }
+.sf-steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.sf-steps li { display: inline-flex; align-items: center; }
+.sf-steps a { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 5px; border-radius: 999px;
+  border: 1px solid #dbe6fb; background: #f4f8ff; color: #1e3a8a; font-size: 12px; font-weight: 800; text-decoration: none; line-height: 1.3; white-space: nowrap; }
+.sf-steps a:hover, .sf-steps a:focus-visible { background: #e0edff; border-color: #93c5fd; }
+.sf-steps a i { flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--brand, #2563eb); color: #fff;
+  font-style: normal; font-size: 10.5px; font-weight: 800; display: grid; place-items: center; }
+.sf-arrow { color: #93a4bd; font-size: 11px; font-weight: 800; padding: 0 1px; }
+:root[data-theme="dark"] .sf-label { color: #93c5fd; }
+:root[data-theme="dark"] .sf-steps a { background: #16264a; border-color: #34517f; color: #dbeafe; }
+:root[data-theme="dark"] .sf-steps a:hover, :root[data-theme="dark"] .sf-steps a:focus-visible { background: #1d335f; border-color: #60a5fa; }
+:root[data-theme="dark"] .sf-arrow { color: #5b78a8; }
+
+@media (max-width: 640px) {
+  /* 20261226e: 모바일 첫 화면 — 웹앱 설치 권유 카드보다 핵심 제출 패키지(흐름·도구 목록)가 먼저 보이도록 순서를 바꿉니다.
+     .tools-top을 display:contents로 풀어 section-head → 검색 → 도구 그룹 → 설치 카드 순으로 흐르게 합니다. */
+  .tools-section > .wrap { display: flex; flex-direction: column; }
+  .tools-section .tools-top { display: contents; }
+  .tools-section .tools-top .section-head { order: 1; margin-bottom: 10px; }
+  .tools-section .tools-top .home-tools-bar { order: 2; margin-bottom: 12px; }
+  .tools-section .tool-group-block { order: 3; }
+  .tools-section .tool-search-empty { order: 4; }
+  .tools-section .install-card { order: 5; margin-top: 16px; }
+  .submit-flow { margin-left: 0; width: 100%; }
+  .sf-label { display: none; }
+}
+
+/* ---- 2b) hwpx-markdown.html — 빠지거나 단순화된 표·이미지·개체 알림 ---- */
+.hw-omit { margin: 0 0 14px; border-radius: 12px; padding: 10px 12px; background: #fffbeb; border: 1px solid #fcd34d;
+  color: #78350f; font-size: 13px; font-weight: 700; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+:root[data-theme="dark"] .hw-omit { background: #33260c; border-color: var(--amber-border, #6b4d17); color: #fde68a; }
+
+/* ---- 2c) text-clean.html — 글자 수 기준 보완(보이는 글자 수 · 유니코드 코드포인트 · UTF-16 단위) ---- */
+.tc-count-note { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+.tc-count-note b { color: #334155; font-weight: 800; }
+.tc-count-note.differs { padding: 8px 10px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; }
+.tc-count-note.differs b { color: #78350f; }
+.tc-count-basis { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); font-weight: 600; }
+:root[data-theme="dark"] .tc-count-note b { color: #e2e8f0; }
+:root[data-theme="dark"] .tc-count-note.differs { background: #33260c; border-color: var(--amber-border, #6b4d17); color: #fde68a; }
+:root[data-theme="dark"] .tc-count-note.differs b { color: #fde68a; }
+/* 결과 카드의 명시적 저장 버튼(20261226e) — 자동 다운로드 대신 사용자가 누를 때만 저장 */
+.result-actions .result-save { font-weight: 800; }
+
+/* ---- 3) 민감 파일 마스킹 페이지(pdf-mask · image-mask) — 광고 스크립트 미포함 안내 ---- */
+.ad-disclosure.sensitive-no-ads { border-top-style: solid; color: #334155; }
+:root[data-theme="dark"] .ad-disclosure.sensitive-no-ads { color: var(--ink-3); }
+
   </style>
   <script type="application/ld+json">
 {
@@ -3746,7 +3833,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226d" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226e" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan">설치·가입·업로드 없이, 내 기기 안에서 바로</span>
@@ -3764,7 +3851,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="index.html" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226d" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261226e" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3788,8 +3875,8 @@ canvas, img { max-width: 100%; }
         <div class="side-group-title">문서 변환 · 편집</div>
         <a class="side-link" href="pdf-edit.html">PDF 페이지 편집</a>
         <a class="side-link" href="hwpx-markdown.html">HWPX → Markdown 변환기</a>
+        <a class="side-link" href="hwp-docx.html">HWP·HWPX → DOCX 변환</a>
         <a class="side-link" href="csv-fix.html">엑셀 한글 깨짐 CSV 복구</a>
-        <a class="side-link" href="text-diff.html">텍스트 · JSON 비교·정리</a>
       </div>
       <div class="side-group">
         <div class="side-group-title">이미지 · 텍스트 도구</div>
@@ -3798,6 +3885,7 @@ canvas, img { max-width: 100%; }
         <a class="side-link" href="image-convert.html">이미지 포맷 변환기</a>
         <a class="side-link" href="image-enhance.html">이미지 선명화 · 화질 보정</a>
         <a class="side-link" href="text-clean.html">글자수 세기 · 텍스트 정리</a>
+        <a class="side-link" href="text-diff.html">텍스트 · JSON 비교·정리</a>
         <a class="side-link" href="qr-generator.html" aria-current="page">QR 코드 생성기</a>
       </div>
     </nav>
@@ -4036,7 +4124,7 @@ canvas, img { max-width: 100%; }
                 <span><strong>이미지 포맷 변환기</strong><small>이미지 · 텍스트 도구</small></span>
               </a><a class="related-card" href="text-diff.html">
                 <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 9h7M4 13h5M4 17h5"/><path d="M17.5 5v6M14.5 8h6"/><path d="M14.5 17h6"/></svg></span>
-                <span><strong>텍스트 · JSON 비교·정리</strong><small>문서 변환 · 편집</small></span>
+                <span><strong>텍스트 · JSON 비교·정리</strong><small>이미지 · 텍스트 도구</small></span>
               </a></div>
           </section>
         </div>
@@ -4046,7 +4134,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226d" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261226e" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="index.html#guide">도구별 사용법 · FAQ</a>
@@ -4062,7 +4150,7 @@ canvas, img { max-width: 100%; }
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261226d" defer></script>
-  <script type="module" src="js/qr-generator.js?v=20261226d"></script>
+  <script src="assets/site.js?v=20261226e" defer></script>
+  <script type="module" src="js/qr-generator.js?v=20261226e"></script>
 </body>
 </html>

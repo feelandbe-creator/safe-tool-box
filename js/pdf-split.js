@@ -12,7 +12,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226d';
+} from './core.js?v=20261226e';
 
 const isAbort = () => isBusyCancelled();
 function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }
@@ -480,13 +480,13 @@ async function runExport() {
         title: `PDF 추출 완료 · ${jobs[0].indices.length}페이지`,
         meta: `${filename} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → ${jobs[0].indices.length}페이지 ${formatBytes(blob.size)} · ${jobs[0].label}쪽`,
         preview: [{ name: filename, blob, type: 'application/pdf' }],
-        previewNote: '저장 전에 확대해 추출된 페이지를 확인하세요.',
-        actions: [{ label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) }],
+        previewNote: '‘🔍 크게 확인’으로 추출된 페이지를 확인한 뒤 ‘⬇ .pdf 다운로드’를 누르세요. ‘다음 단계로 바로 이어가기’는 다운로드 없이 바로 다음 도구로 넘깁니다.',
+        actions: [{ label: '⬇ .pdf 다운로드', primary: true, save: true, onClick: () => downloadBlob(blob, filename) }],
       });
       // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
       showHandoff(els.handoff, { from: 'pdf-split', blob, filename });
-      downloadBlob(blob, filename);
-      showToast(`PDF 추출 완료 (${jobs[0].indices.length}페이지) — 다운로드를 시작했습니다.`);
+      // 20261226e: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+      showToast(`PDF 추출 결과가 준비되었습니다 (${jobs[0].indices.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
       return;
     }
 
@@ -501,10 +501,9 @@ async function runExport() {
       const blob = await buildPdf(src, job.indices, `${baseName(state.name)} (${job.label}쪽 분할본)`, `PDF 페이지 분할본 (${job.label}쪽)`);
       results.push({ blob, filename: job.filename, pages: job.indices.length });
       totalBytes += blob.size;
-      await new Promise((r) => setTimeout(r, 140));   // 브라우저가 연속 다운로드를 처리할 시간을 줍니다.
-      if (isAbort()) break;
-      downloadBlob(blob, job.filename);
       await raf();
+      if (isAbort()) break;
+      // 20261226e: 파일을 만들 때마다 자동 다운로드하지 않습니다 — 결과 확인 후 ‘⬇ .pdf 모두 다운로드’/ZIP 버튼으로 저장합니다.
     }
     if (isAbort()) { throw abortedError(); }
     updateBusy('', 1);
@@ -515,11 +514,11 @@ async function runExport() {
       title: `PDF 분할 완료 · ${results.length}개 파일`,
       meta: `${results.map((r) => r.filename).join(', ')} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → 총 ${formatBytes(totalBytes)}`,
       preview: results.map((r) => ({ name: r.filename, blob: r.blob, type: 'application/pdf' })),
-      previewNote: '저장 전에 확대해 각 파일을 확인하세요. 여러 파일은 오른쪽 아래 ‘ZIP 한 번에 받기’로도 저장할 수 있습니다.',
+      previewNote: '‘🔍 크게 확인’으로 각 파일을 확인한 뒤 ‘⬇ .pdf 모두 다운로드’ 또는 ‘📦 ZIP 한 번에 받기’를 누르세요. ‘다음 단계로 바로 이어가기’는 다운로드 없이 바로 다음 도구로 넘깁니다.',
       zipName,
       actions: [
-        { label: '📦 ZIP 한 번에 받기', onClick: () => downloadAllZip(results, zipName), primary: true },
-        { label: '모두 다시 다운로드', onClick: () => redownloadAll(results) },
+        { label: '⬇ .pdf 모두 다운로드', onClick: () => redownloadAll(results), primary: true, save: true },
+        { label: '📦 ZIP 한 번에 받기', onClick: () => downloadAllZip(results, zipName) },
       ],
     });
     // 결과가 여러 파일이면 첫 번째 파일을 넘깁니다. (나머지는 다운로드·ZIP으로 받은 파일을 사용)
@@ -527,7 +526,8 @@ async function runExport() {
       from: 'pdf-split', blob: results[0].blob, filename: results[0].filename,
       note: results.length > 1 ? `결과가 ${results.length}개 파일이라 첫 번째 파일(${results[0].filename})을 다음 단계로 넘깁니다.` : '',
     });
-    showToast(`PDF 분할 완료 — ${results.length}개 파일 다운로드를 시작했습니다.`);
+    // 20261226e: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 모두 다운로드’/‘📦 ZIP 한 번에 받기’ 버튼으로 저장합니다.
+    showToast(`PDF 분할 완료 — ${results.length}개 파일이 준비되었습니다. ‘크게 확인’으로 확인한 뒤 저장 버튼을 눌러 주세요.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);

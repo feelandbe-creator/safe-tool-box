@@ -6,7 +6,7 @@
 
 import {
   downloadBlob, clamp, showToast, blockWindowFileDrop,
-} from './core.js?v=20261226d';
+} from './core.js?v=20261226e';
 
 const MAX_HISTORY = 30;
 
@@ -28,6 +28,10 @@ export function initTextClean() {
     input: document.getElementById('tc-input'),
     chars: document.getElementById('tc-chars'),
     charsNoSpace: document.getElementById('tc-chars-nospace'),
+    codePoints: document.getElementById('tc-codepoints'),
+    utf16: document.getElementById('tc-utf16'),
+    countNote: document.getElementById('tc-count-note'),
+    countBasis: document.getElementById('tc-count-basis'),
     words: document.getElementById('tc-words'),
     lines: document.getElementById('tc-lines'),
     bytes: document.getElementById('tc-bytes'),
@@ -158,11 +162,72 @@ function updateUndoUi() {
 }
 
 // ----------------------------- 글자수 계산 -----------------------------
+// 20261226e: 글자 수 기준을 '보이는 글자 수(그래핌 클러스터)'로 보완합니다.
+//   · '한😀👨‍👩‍👧‍👦' → 보이는 글자 3자(한 · 😀 · 가족 이모지 1개) · 유니코드 코드포인트 9자 · UTF-16 코드 단위 14자.
+//   · Intl.Segmenter(그래핌 분할)를 지원하는 브라우저에서는 표준 분할을 쓰고, 미지원 브라우저에서는 자체 폴백으로 셉니다.
+//   · 유니코드 코드포인트와 UTF-16 코드 단위는 별도 통계로 함께 보여 줍니다.
+const graphemeSegmenter = (() => {
+  try {
+    if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+      return new Intl.Segmenter('ko', { granularity: 'grapheme' });
+    }
+  } catch (_) { /* 아래 폴백을 사용합니다. */ }
+  return null;
+})();
+
+function isGraphemeExtend(cp) {
+  return cp === 0xFE0E || cp === 0xFE0F || cp === 0x20E3
+    || (cp >= 0x1F3FB && cp <= 0x1F3FF)            // 피부색 조합 자모
+    || (cp >= 0xE0020 && cp <= 0xE007F)            // 태그 문자(국기 세분화)
+    || (cp >= 0x0300 && cp <= 0x036F) || (cp >= 0x1AB0 && cp <= 0x1AFF) || (cp >= 0x1DC0 && cp <= 0x1DFF)
+    || (cp >= 0x20D0 && cp <= 0x20FF) || (cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0x3099 && cp <= 0x309A)
+    || (cp >= 0x1160 && cp <= 0x11FF) || (cp >= 0xD7B0 && cp <= 0xD7FF);
+}
+
+/** Intl.Segmenter 미지원 브라우저용 그래핌 클러스터 계산(ZWJ 조합·변형 선택자·피부색·국기·결합 문자를 한 글자로 묶음) */
+function fallbackGraphemeCount(text) {
+  let count = 0;
+  let i = 0;
+  const n = text.length;
+  while (i < n) {
+    const cp = text.codePointAt(i);
+    i += cp > 0xFFFF ? 2 : 1;
+    count += 1;
+    // 국기(지역 표시 문자 2개)는 한 글자
+    if (cp >= 0x1F1E6 && cp <= 0x1F1FF && i < n) {
+      const cp2 = text.codePointAt(i);
+      if (cp2 >= 0x1F1E6 && cp2 <= 0x1F1FF) i += 2;
+    }
+    while (i < n) {
+      const c2 = text.codePointAt(i);
+      if (isGraphemeExtend(c2)) { i += c2 > 0xFFFF ? 2 : 1; continue; }
+      if (c2 === 0x200D) {                          // ZWJ + 이어지는 그림문자를 같은 글자로
+        i += 1;
+        if (i < n) { const c3 = text.codePointAt(i); i += c3 > 0xFFFF ? 2 : 1; }
+        continue;
+      }
+      break;
+    }
+  }
+  return count;
+}
+
+function countGraphemes(text) {
+  if (!text) return 0;
+  if (graphemeSegmenter) {
+    let n = 0;
+    for (const _seg of graphemeSegmenter.segment(text)) n += 1;
+    return n;
+  }
+  return fallbackGraphemeCount(text);
+}
 
 function updateStats() {
   const text = els.input.value;
-  const chars = Array.from(text).length;                       // 서로게이트 문자 포함 실제 글자 수
-  const noSpace = Array.from(text.replace(/\s/g, '')).length;   // 공백 제외
+  const chars = countGraphemes(text);                                 // 보이는 글자 수(그래핌 클러스터 · 공백 포함)
+  const noSpace = countGraphemes(text.replace(/\s/g, ''));            // 공백 제외(같은 기준)
+  const codePoints = Array.from(text).length;                         // 유니코드 코드포인트 수
+  const utf16 = text.length;                                          // UTF-16 코드 단위 수
   const trimmed = text.trim();
   const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
   const lines = text === '' ? 0 : text.split(/\r?\n/).length;
@@ -171,6 +236,17 @@ function updateStats() {
 
   els.chars.textContent = chars.toLocaleString('ko-KR');
   els.charsNoSpace.textContent = noSpace.toLocaleString('ko-KR');
+  if (els.codePoints) els.codePoints.textContent = codePoints.toLocaleString('ko-KR');
+  if (els.utf16) els.utf16.textContent = utf16.toLocaleString('ko-KR');
+  if (els.countBasis) {
+    els.countBasis.textContent = graphemeSegmenter
+      ? '계산 기준: 보이는 글자(그래핌 클러스터) · 브라우저 표준 Intl.Segmenter 사용'
+      : '계산 기준: 보이는 글자(그래핌 클러스터) · 자체 폴백 계산(이 브라우저는 Intl.Segmenter 미지원)';
+  }
+  if (els.countNote) {
+    // 세 기준(보이는 글자 · 코드포인트 · UTF-16)이 달라지는 글(이모지·ZWJ 조합 등)이 있을 때 안내를 강조합니다.
+    els.countNote.classList.toggle('differs', !(chars === codePoints && codePoints === utf16));
+  }
   els.words.textContent = words.toLocaleString('ko-KR');
   els.lines.textContent = lines.toLocaleString('ko-KR');
   els.sentences.textContent = sentences.toLocaleString('ko-KR');
@@ -190,7 +266,7 @@ function updateGoal() {
     return;
   }
   const goal = clamp(parseInt(raw, 10) || 0, 0, 1_000_000);
-  const current = Array.from(els.input.value).length;
+  const current = countGraphemes(els.input.value);   // 표시되는 '보이는 글자 수'와 같은 기준
   const diff = goal - current;
   if (diff > 0) {
     els.goalStatus.textContent = `목표 ${goal.toLocaleString('ko-KR')}자까지 ${diff.toLocaleString('ko-KR')}자 남았습니다.`;

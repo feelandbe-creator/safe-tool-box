@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-26 (캐시 버스팅 `20261226d`)
+최종 대조: 2026-12-26 (캐시 버스팅 `20261226e`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -64,6 +64,7 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 | 구성 요소 | 배포 파일 | 내용 | 권리 |
 |---|---|---|---|
 | HWPX → Markdown 변환기 | `js/hwpx-converter.js`, `js/hwpx-markdown.js` | HWPX(ZIP+XML) 해제는 브라우저 내장 `DecompressionStream`, XML 분석은 `DOMParser`로 직접 구현. 표(colSpan 빈 칸 채움·셀 `<br>`·파이프 이스케이프), 각주(`[^N]`·`[^N]: …`), 제목·굵게·목록 규칙 자체 설계. | WorkOnDevice 자체 제작 |
+| HWP·HWPX → DOCX 변환 엔진 | `js/hwp-docx-engine.js`, `js/hwp-docx.js` | `.hwpx`(KS X 6101 OWPML ZIP+XML)와 `.hwp`(한글 5.0 CFB 복합 파일)를 공개 형식 문서를 바탕으로 직접 파싱해 워드 호환 OOXML(`.docx`)로 변환. ZIP·스트림 압축 해제는 브라우저 내장 `DecompressionStream`(deflate-raw), ZIP 쓰기는 `core.js`의 자체 STORE 구현을 재사용. 외부 라이브러리·복사한 코드 없음. 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없는 독립 도구(상표는 각 사 소유). | WorkOnDevice 자체 제작 |
 | 텍스트 · JSON 비교(Diff) & 정리 | `js/text-diff.js` | LCS 표 기반 줄 단위 비교, JSON 키 정렬, **숫자 원문 토큰을 보존하는 자체 무손실 JSON 파서**(`Number.MAX_SAFE_INTEGER` 초과 정수도 정확히 비교). | WorkOnDevice 자체 제작 |
 | QR 코드 생성기 | `js/qr-encoder.js`, `js/qr-generator.js` | ISO/IEC 18004 표준 규격의 리드–솔로몬 오류 정정·모듈 배치를 직접 구현. 외부 QR 라이브러리·복사한 코드 없음. | WorkOnDevice 자체 제작 |
 | ZIP 묶기(STORE) · CRC-32 | `js/core.js` (`buildZipBlob`, `downloadZip`) | 표준 ZIP(PKZIP) 로컬 헤더·중앙 디렉터리·EOCD를 직접 작성(무압축 STORE, UTF-8 파일명 플래그 0x0800). 외부 ZIP 라이브러리 없음. | WorkOnDevice 자체 제작 |
@@ -79,10 +80,10 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 
 | 항목 | 파일 | 출처 · 권리 |
 |---|---|---|
-| 로고(헤더·사이드바·푸터) | 18개 HTML의 `.logo-mark` 안 `assets/favicon.svg` 이미지(1안 벡터) | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠) — 파비콘과 같은 파일 (외부 아이콘 세트·이미지 사용 없음) |
+| 로고(헤더·사이드바·푸터) | 19개 HTML의 `.logo-mark` 안 `assets/favicon.svg` 이미지(1안 벡터) | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠) — 파비콘과 같은 파일 (외부 아이콘 세트·이미지 사용 없음) |
 | 파비콘 | `assets/favicon.svg` | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠)을 64×64 벡터로 구성 |
 | PWA 아이콘 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | WorkOnDevice 자체 제작 시안 1안(`icon-wod-1.png`, 1024×1024)에서 Pillow `LANCZOS`로 리샘플링 생성 |
-| 도구 카드·사이드바 아이콘 | 18개 HTML 내 인라인 SVG | WorkOnDevice 자체 제작 |
+| 도구 카드·사이드바 아이콘 | 19개 HTML 내 인라인 SVG | WorkOnDevice 자체 제작 |
 | 웹사이트 글꼴 | 없음 (외부 웹폰트 미로드) | 방문 기기의 시스템 글꼴 스택(`Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, `Malgun Gothic` 등) 사용 |
 | PDF 워터마크 글자 | 저장 시에만 방문 기기의 시스템 한글 글꼴로 캔버스에 그림 | 별도 폰트 파일 배포 없음 |
 | 가상 샘플 파일 | `samples/sample-application.pdf`, `sample-notice.pdf`, `sample-id-card.png`, `sample-photo.jpg`, `sample-scan.jpg`, `sample-logo.png`, `sample.hwpx` | WorkOnDevice 자체 제작. 모든 이름·번호·금액·기관은 **가상**이며 실제 개인정보·실제 기관과 무관. (`work/make_site_samples.py`로 생성) |
@@ -126,6 +127,6 @@ grep -o "pdfjsBuild = [0-9a-f]*" lib/pdf.min.js
 ls lib/licenses lib/cmaps/LICENSE lib/standard_fonts/LICENSE_* lib/wasm/LICENSE_* lib/iccs/LICENSE
 # pako (MIT AND Zlib)·LiberationSans 원본 소스·사운드 미사용 표기 확인
 grep -n "MIT AND Zlib\|1.07.4\|사용 안 함" CREDITS_AND_RIGHTS.md about.html | head -20
-# 자체 검증(18개 페이지 + 14종 도구 + 오프라인 + 라이선스/문구 검사)
+# 자체 검증(19개 페이지 + 404 + 15종 도구 + 오프라인 + 라이선스/문구 검사)
 python3 test/verify.py
 ```

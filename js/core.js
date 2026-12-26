@@ -361,11 +361,12 @@ export function renderResult(host, info) {
 
   const actions = document.createElement('div');
   actions.className = 'result-actions';
+  const hasSave = (info.actions || []).some((a) => a && a.save);
   // 저장 전 확대 확인(미리보기 모달) — 결과 카드의 첫 번째 동작으로 제공합니다.
   if (info.preview && info.preview.length && info.ok !== false) {
     const pv = document.createElement('button');
     pv.type = 'button';
-    pv.className = 'btn small primary';
+    pv.className = `btn small ${hasSave ? 'ghost' : 'primary'}`;
     pv.id = info.previewId || '';
     if (!pv.id) pv.removeAttribute('id');
     pv.textContent = info.previewLabel || '🔍 크게 확인';
@@ -383,6 +384,8 @@ export function renderResult(host, info) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `btn small ${act.primary ? 'primary' : 'ghost'}`;
+    // 20261226e: 결과 카드의 명시적 저장 버튼 — 자동 다운로드 대신 이 버튼을 눌렀을 때만 파일을 저장합니다.
+    if (act.save) { b.dataset.save = '1'; b.classList.add('result-save'); }
     b.textContent = act.label;
     b.addEventListener('click', act.onClick);
     actions.appendChild(b);
@@ -686,8 +689,8 @@ async function renderPreviewItem() {
   const item = st.items[st.idx];
   if (st.url) { try { URL.revokeObjectURL(st.url); } catch (_) { /* ignore */ } st.url = null; }
   if (st.pdf) { try { st.pdf.destroy(); } catch (_) { /* ignore */ } st.pdf = null; }
-  st.pageCount = 1;
-  st.page = 1;
+  // 20261226e: renderPreviewItem은 현재 페이지(st.page)를 1로 되돌리지 않습니다.
+  //   → 페이지 이동(이전/다음)·확대 시 현재 페이지를 유지하고, 새 결과를 열 때(openPreviewModal)·다른 결과로 넘길 때(stepPreview)만 1페이지로 초기화합니다.
   els.stage.innerHTML = '';
   els.stage.setAttribute('aria-busy', 'true');
   els.count.textContent = `${st.idx + 1} / ${st.items.length}`;
@@ -703,9 +706,12 @@ async function renderPreviewItem() {
       if (!previewState || seq !== previewState.seq) { try { pdf.destroy(); } catch (_) { /* ignore */ } return; }
       st.pdf = pdf;
       st.pageCount = pdf.numPages;
+      st.page = Math.min(Math.max(1, st.page || 1), st.pageCount);   // 현재 페이지 유지(범위를 벗어나면 마지막 페이지로)
       els.pager.hidden = st.pageCount < 2;
       await renderPreviewPdfPage(seq);
     } else {
+      st.pageCount = 1;
+      st.page = 1;
       const url = URL.createObjectURL(item.blob);
       st.url = url;
       const img = document.createElement('img');
@@ -925,6 +931,8 @@ export async function cancelPendingHandoff() {
 }
 
 let handoffSweepBusy = false;
+// 저장(IndexedDB put)이 진행 중인 인계 ID — 저장이 끝나기 전에 sweepExpiredHandoffs가 이 ID를 '없는 레코드'로 보고 지우지 않게 합니다.
+const handoffSavingIds = new Set();
 
 /**
  * 만료된 인계 레코드와 예전 버전의 고정 키('current') 레코드를 IndexedDB에서 실제로 삭제합니다.
@@ -962,7 +970,8 @@ export async function sweepExpiredHandoffs() {
       });
       await txDone(tx);
       // 이 탭의 ID가 가리키던 레코드가 이미 없거나 만료로 삭제됐으면 ID만 정리합니다.
-      if (sidBefore && !sidAlive && readHandoffSessionId() === sidBefore) clearHandoffSessionId();
+      // (저장 중인 ID는 레코드가 아직 커밋되지 않았을 뿐이므로 지우지 않습니다.)
+      if (sidBefore && !sidAlive && !handoffSavingIds.has(sidBefore) && readHandoffSessionId() === sidBefore) clearHandoffSessionId();
     } finally {
       try { db.close(); } catch (_) { /* ignore */ }
     }
@@ -1040,8 +1049,15 @@ export function showHandoff(hostEl, opts) {
         // 이전에 남은 대기 중 인계가 있으면 이 탭의 것만 먼저 정리하고 새 ID로 넘깁니다.
         if (readHandoffSessionId()) { try { await cancelPendingHandoff(); } catch (_) { /* ignore */ } }
         id = newHandoffId();
+        // 20261226e: IndexedDB 저장이 완전히 성공한 '뒤에' sessionStorage에 ID를 기록합니다.
+        // (먼저 기록하면 저장 중에 주기 정리(sweep)가 레코드를 찾지 못해 ID를 지워 버릴 수 있습니다.)
+        handoffSavingIds.add(id);
+        try {
+          await saveHandoff({ id, from, to: slug, blob: cur.blob, filename: cur.filename });
+        } finally {
+          handoffSavingIds.delete(id);
+        }
         writeHandoffSessionId(id);   // 이 탭에는 ID만 저장 — PDF 본문은 sessionStorage에 넣지 않습니다.
-        await saveHandoff({ id, from, to: slug, blob: cur.blob, filename: cur.filename });
         location.href = `${t.href}?handoff=1`;
       } catch (err) {
         console.error(err);

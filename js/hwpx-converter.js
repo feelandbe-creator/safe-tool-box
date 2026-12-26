@@ -120,6 +120,10 @@ function parseHeader(xml) {
 
 function escapeMd(s) { return s.replace(/([\\`*_{}[\]()#+\-.!|<>])/g, '\\$1'); }
 
+// 빠지거나 단순화되는 요소(알림용): 그림이 아닌 도형·개체
+const SHAPE_TAGS = new Set(['rect', 'line', 'ellipse', 'arc', 'polygon', 'curve', 'connectLine', 'container',
+  'textArt', 'ole', 'chart', 'video', 'object', 'equation', 'eq']);
+
 function runText(run, ctx) {
   let out = '';
   for (const node of run.children) {
@@ -131,8 +135,17 @@ function runText(run, ctx) {
       const img = findAll(node, 'img')[0];
       const ref = img?.attrs['binaryItemIDRef'] || '';
       const file = ctx.binData.get(ref);
-      out += file ? `![이미지](${file})` : '![이미지]';
+      const exists = !!(file && ctx.entries && ctx.entries.has(file));
+      if (exists) { ctx.stats.images += 1; out += `![이미지](${file})`; }
+      else { ctx.omitted.missingImages += 1; out += '![이미지]'; }
     } else if (ln === 'tbl') out += `\n\n${tableMd(node, ctx)}\n\n`;
+    else if (ln === 'ctrl') {
+      for (const c of node.children || []) {
+        const cn = local(c.name);
+        if (cn === 'header' || cn === 'footer') ctx.omitted.headers += 1;
+        else if (cn === 'colPr' && Number(c.attrs.colCount || 1) > 1) ctx.omitted.columns += 1;
+      }
+    } else if (SHAPE_TAGS.has(ln)) { ctx.omitted.objects += 1; }
     else if (ln === 'footNote' || ln === 'endNote') {
       const paras = findAll(node, 'p').map((p) => paragraphText(p, ctx).trim()).filter(Boolean);
       if (paras.length) { ctx.notes.push(paras.join(' ')); out += `[^${ctx.notes.length}]`; }
@@ -162,6 +175,7 @@ function paragraphText(p, ctx) {
 
 function tableMd(tbl, ctx) {
   const rows = [];
+  let merged = 0;
   for (const tr of tbl.children.filter((c) => local(c.name) === 'tr')) {
     const cells = [];
     for (const tc of tr.children.filter((c) => local(c.name) === 'tc')) {
@@ -172,11 +186,15 @@ function tableMd(tbl, ctx) {
         if (t) paras.push(t);
       }
       cells.push(paras.join('<br>').replace(/\|/g, '\\|').replace(/\n/g, ' '));
-      const span = Number(tc.attrs.colSpan || 1);
+      const cs = child(tc, 'cellSpan');
+      const span = Number(tc.attrs.colSpan || cs?.attrs.colSpan || 1);
+      const rspan = Number(tc.attrs.rowSpan || cs?.attrs.rowSpan || 1);
+      if (rspan > 1) merged += 1;
       for (let s = 1; s < span; s++) cells.push('');
     }
     if (cells.length) rows.push(cells);
   }
+  if (merged) ctx.omitted.simplifiedTables += 1;
   if (!rows.length) return '';
   const width = Math.max(...rows.map((r) => r.length));
   const norm = rows.map((r) => [...r, ...Array(width - r.length).fill('')]);
@@ -224,7 +242,9 @@ export async function hwpxToMarkdown(buffer, inflate = browserInflate) {
     for (const m of hpf.matchAll(/<opf:item[^>]*href="([^"]+)"[^>]*id="([^"]+)"/g)) binData.set(m[2], m[1]);
   }
 
-  const ctx = { styles, charPrs, binData, notes: [] };
+  const ctx = { styles, charPrs, binData, notes: [], entries,
+    stats: { images: 0 },
+    omitted: { missingImages: 0, simplifiedTables: 0, objects: 0, headers: 0, columns: 0 } };
   const blocks = [];
   let paragraphCount = 0; let tableCount = 0;
 
@@ -251,7 +271,8 @@ export async function hwpxToMarkdown(buffer, inflate = browserInflate) {
   }
   return {
     markdown: blocks.join('\n\n').replace(/\n{3,}/g, '\n\n').trim() + '\n',
-    stats: { sections: sectionNames.length, paragraphs: paragraphCount, tables: tableCount, notes: ctx.notes.length },
+    stats: { sections: sectionNames.length, paragraphs: paragraphCount, tables: tableCount, images: ctx.stats.images,
+      notes: ctx.notes.length, omitted: ctx.omitted },
   };
 }
 

@@ -12,7 +12,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226d';
+} from './core.js?v=20261226e';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
@@ -566,16 +566,16 @@ async function runExport() {
       title: `페이지 편집 완료 · ${order.length}페이지`,
       meta: `${filename} · 원본 ${state.numPages}페이지 ${formatBytes(state.size)} → ${order.length}페이지 ${formatBytes(blob.size)} · ${describeChanges()}`,
       preview: [{ name: filename, blob, type: 'application/pdf' }],
-      previewNote: '저장 전에 확대해 페이지 순서·회전을 확인하세요. PDF는 페이지 버튼으로 넘겨볼 수 있습니다.',
+      previewNote: '‘🔍 크게 확인’으로 페이지 순서·회전을 확인한 뒤 ‘⬇ .pdf 다운로드’를 누르세요. ‘다음 단계로 바로 이어가기’는 다운로드 없이 바로 다음 도구로 넘깁니다.',
       actions: [
-        { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
+        { label: '⬇ .pdf 다운로드', primary: true, save: true, onClick: () => downloadBlob(blob, filename) },
       ],
     });
     // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
     showHandoff(els.handoff, { from: 'pdf-edit', blob, filename });
 
-    downloadBlob(blob, filename);
-    showToast(`페이지 편집 PDF 저장 완료 (${order.length}페이지) — 다운로드를 시작했습니다.`);
+    // 20261226e: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    showToast(`페이지 편집 결과가 준비되었습니다 (${order.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
     console.error(err);
     hideHandoff(els.handoff);

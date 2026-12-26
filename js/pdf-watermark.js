@@ -12,7 +12,7 @@ import {
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226d';
+} from './core.js?v=20261226e';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
@@ -428,16 +428,16 @@ async function applyWatermark() {
       title: `워터마크 적용 완료 · ${pages.length}페이지 전체`,
       meta: `"${spec.text}" · ${Math.round(spec.opacity * 100)}% · ${layoutLabel} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · ${filename}`,
       preview: [{ name: filename, blob, type: 'application/pdf' }],
-      previewNote: '저장 전에 확대해 워터마크 위치·문구를 확인하세요. PDF는 페이지 버튼으로 넘겨볼 수 있습니다.',
+      previewNote: '‘🔍 크게 확인’으로 워터마크 위치·문구를 확인한 뒤 ‘⬇ .pdf 다운로드’를 누르세요. ‘다음 단계로 바로 이어가기’는 다운로드 없이 바로 다음 도구로 넘깁니다.',
       actions: [
-        { label: '다시 다운로드', onClick: () => downloadBlob(blob, filename) },
+        { label: '⬇ .pdf 다운로드', primary: true, save: true, onClick: () => downloadBlob(blob, filename) },
       ],
     });
     // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
     showHandoff(els.handoff, { from: 'pdf-watermark', blob, filename });
 
-    downloadBlob(blob, filename);
-    showToast(`워터마크 적용 완료 (${pages.length}페이지) — 다운로드를 시작했습니다.`);
+    // 20261226e: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    showToast(`워터마크 결과가 준비되었습니다 (${pages.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);
