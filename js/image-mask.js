@@ -11,7 +11,7 @@ import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261226e';
+} from './core.js?v=20261226f';
 
 const MAX_PREVIEW_EDGE = 1100;     // 미리보기 캔버스의 긴 변 최대 픽셀
 const STRENGTH_REF = 1000;         // 모자이크/블러 강도 기준(긴 변 1000px 기준 픽셀)
@@ -20,6 +20,7 @@ let els = null;
 let state = null;   // { bitmap, name, size, type, width, height, masks, history, style, strength, exporting, preview }
 let currentStyle = 'black';   // 민감정보 삭제 기본값은 불투명 단색(검은 박스)
 let renderSeq = 0;
+let loadSeq = 0;              // 다른 이미지를 연달아 불러올 때 이전 로드 결과를 무시하기 위한 순번
 
 export function initImageMask() {
   els = {
@@ -111,7 +112,9 @@ export function initImageMask() {
     resizeTimer = setTimeout(() => { if (state) { renderPreview(); updateGlobalUi(); } }, 180);
   });
 
-  updateGlobalUi();
+  // 뒤로 가기(bfcache)로 페이지가 되살아났을 때도 가림 0곳 잠금·결과 숨김을 다시 맞춥니다.
+  window.addEventListener('pageshow', () => { if (els) syncMaskState(); });
+  syncMaskState();
   updateStrengthUi();
 }
 
@@ -162,9 +165,11 @@ async function loadImage(file) {
     return;
   }
 
+  const seqLoad = ++loadSeq;
   showBusy('이미지를 불러오는 중입니다…', file.name);
   try {
     const bitmap = await openImageBitmap(file);
+    if (seqLoad !== loadSeq) { try { bitmap.close && bitmap.close(); } catch (_) { /* ignore */ } return; }
     teardown();
     const seq = ++renderSeq;
     state = {
@@ -179,7 +184,8 @@ async function loadImage(file) {
     els.workspace.hidden = false;
     els.fileName.textContent = file.name;
     els.fileMeta.textContent = `${bitmap.width}×${bitmap.height}px · ${formatBytes(file.size)} · 가릴 부분을 드래그하세요`;
-    hideResult(els.result);
+    // 새 이미지는 가림 0곳에서 시작합니다 — 예전 결과 카드를 닫고 저장을 바로 잠급니다.
+    syncMaskState();
 
     if (seq !== renderSeq) return;
     renderPreview();
@@ -187,9 +193,10 @@ async function loadImage(file) {
     showToast(`이미지를 불러왔습니다 (${bitmap.width}×${bitmap.height}). 가릴 부분을 드래그하세요.`);
   } catch (err) {
     console.error(err);
+    if (seqLoad === loadSeq) syncMaskState();
     showToast(humanError(err));
   } finally {
-    hideBusy();
+    if (seqLoad === loadSeq) hideBusy();
   }
 }
 
@@ -239,6 +246,7 @@ function bindStageOnce() {
     if (e.target.closest('.mask-del')) return;
     if (!state || state.exporting) return;
     const rect = wrap.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return;   // 크기가 0인 무대에서는 가림을 만들지 않습니다
     drag = { id: e.pointerId, rect, sx: e.clientX, sy: e.clientY, rubber: null };
     try { wrap.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
     e.preventDefault();
@@ -280,6 +288,7 @@ function bindStageOnce() {
     const py = y2 - y1;
     if (px < 4 || py < 4) return; // 단순 클릭만 무시 — 한 줄짜리 얇은 텍스트(4px 이상)도 가림 영역으로 인정
 
+    if (!(r.width > 0 && r.height > 0)) return;
     const m = {
       x: (x1 - r.left) / r.width,
       y: (y1 - r.top) / r.height,
@@ -288,7 +297,10 @@ function bindStageOnce() {
       type: currentStyle,
       strength: Number(els.strength.value) || 14,
     };
-    if (m.w <= 0 || m.h <= 0) return;
+    // 좌표가 0~1을 벗어나거나 유한한 숫자가 아니면 아무것도 가리지 못하는 ‘빈 가림’이 되므로 넣지 않습니다.
+    m.x = clamp(m.x, 0, 1); m.y = clamp(m.y, 0, 1);
+    m.w = Math.min(clamp(m.w, 0, 1), 1 - m.x); m.h = Math.min(clamp(m.h, 0, 1), 1 - m.y);
+    if (!isValidMask(m)) return;
 
     pushHistory();
     state.masks.push(m);
@@ -450,16 +462,15 @@ function undo() {
   if (!state || state.exporting || state.history.length === 0) return;
   const snap = state.history.pop();
   const masks = JSON.parse(snap);
-  state.masks = Array.isArray(masks) ? masks : [];
+  state.masks = (Array.isArray(masks) ? masks : []).filter(isValidMask);
   redrawPreview();
   renderChips();
-  hideResult(els.result);
-  updateGlobalUi();
+  syncMaskState();
   showToast('마지막 가림 작업을 되돌렸습니다.');
 }
 
 function clearAll() {
-  if (!state || state.exporting || state.masks.length === 0) return;
+  if (!state || state.exporting || countValidMasks() === 0) return;
   pushHistory();
   state.masks = [];
   markChanged();
@@ -468,13 +479,33 @@ function clearAll() {
 function markChanged() {
   redrawPreview();
   renderChips();
-  hideResult(els.result);
+  syncMaskState();
+}
+
+/** 저장 가능한 가림 영역인지 — 좌표가 유한한 숫자이고 실제로 0보다 큰 영역만 셉니다. */
+function isValidMask(m) {
+  return !!m && Number.isFinite(m.x) && Number.isFinite(m.y) && Number.isFinite(m.w) && Number.isFinite(m.h)
+    && m.x >= 0 && m.y >= 0 && m.w > 0 && m.h > 0 && m.x + m.w <= 1.000001 && m.y + m.h <= 1.000001;
+}
+
+/** 유효한 가림 영역 수 — 0곳이면 저장을 잠급니다. */
+function countValidMasks() {
+  if (!state || !Array.isArray(state.masks)) return 0;
+  let n = 0;
+  for (const m of state.masks) if (isValidMask(m)) n += 1;
+  return n;
+}
+
+/** 가림 상태가 바뀐 뒤 화면을 한 곳에서 맞춥니다 — 0곳이면 결과 카드·저장을 모두 닫고 잠급니다. */
+function syncMaskState() {
+  if (!els) return;
+  if (!state || countValidMasks() === 0) hideResult(els.result);
   updateGlobalUi();
 }
 
 function updateGlobalUi() {
   if (!els) return;
-  const total = state ? state.masks.length : 0;
+  const total = countValidMasks();
   if (els.total) els.total.textContent = `가림 ${total}곳`;
   if (els.undo) els.undo.disabled = !state || state.history.length === 0 || state.exporting;
   if (els.clearAll) els.clearAll.disabled = !state || total === 0 || state.exporting;
@@ -490,8 +521,11 @@ function updateGlobalUi() {
 
 async function exportImage() {
   if (!state || state.exporting) return;
+  const myState = state;
   const { bitmap, width, height, masks } = state;
-  if (masks.length === 0) {
+  if (countValidMasks() === 0) {
+    // 버튼의 disabled를 강제로 풀고 호출해도 여기서 막고, 화면(버튼·결과 카드)을 다시 잠근 상태로 되돌립니다.
+    syncMaskState();
     showToast('가린 영역이 없습니다. 가릴 곳을 먼저 그려 주세요.');
     return;
   }
@@ -551,9 +585,9 @@ async function exportImage() {
     });
     showToast('저장 중 오류가 발생했습니다.');
   } finally {
-    if (state) state.exporting = false;
+    if (state === myState) state.exporting = false;
     hideBusy();
-    updateGlobalUi();
+    syncMaskState();
   }
 }
 

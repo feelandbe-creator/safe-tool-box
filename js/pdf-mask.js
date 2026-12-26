@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261226e';
+} from './core.js?v=20261226f';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -21,6 +21,7 @@ let els = null;
 let state = null;                  // { pdf, name, size, pages: Pg[], observer, style, history: [], exporting }
 let currentStyle = 'black';
 let renderQueue = Promise.resolve();
+let loadSeq = 0;                   // 다른 파일을 연달아 불러올 때 이전 로드 결과를 무시하기 위한 순번
 
 export function initMask() {
   els = {
@@ -86,7 +87,9 @@ export function initMask() {
     undo();
   });
 
-  updateGlobalUi();
+  // 뒤로 가기(bfcache)로 페이지가 되살아났을 때도 가림 0곳 잠금·결과 숨김을 다시 맞춥니다.
+  window.addEventListener('pageshow', () => { if (els) syncMaskState(); });
+  syncMaskState();
 }
 
 function humanError(err) {
@@ -128,10 +131,13 @@ async function loadFile(file) {
     return false;
   }
 
+  const seq = ++loadSeq;             // 연달아 불러오면 마지막 로드만 반영합니다
   showBusy('PDF를 불러오는 중입니다…', file.name);
   try {
     const bytes = await readFileAsBytes(file);
+    if (seq !== loadSeq) return false;
     const pdf = await openPdf(bytes);
+    if (seq !== loadSeq) { try { pdf.destroy(); } catch (_) { /* ignore */ } return false; }
 
     teardown();
     state = {
@@ -143,24 +149,26 @@ async function loadFile(file) {
     els.workspace.hidden = false;
     els.fileName.textContent = file.name;
     els.fileMeta.textContent = `${pdf.numPages}페이지 · ${formatBytes(file.size)} · 페이지 위를 드래그해 가릴 영역을 지정하세요`;
-    hideResult(els.result);
-    hideHandoff(els.handoff);
+    // 새 파일은 가림 0곳에서 시작합니다 — 예전 파일의 결과 카드·이어받기를 닫고 저장을 바로 잠급니다.
+    syncMaskState();
 
     for (let i = 0; i < pdf.numPages; i++) {
       const page = await pdf.getPage(i + 1);
+      if (seq !== loadSeq) return false;
       const vp1 = page.getViewport({ scale: 1 });
       state.pages.push(createPageCard(i, vp1.width, vp1.height, pdf.numPages));
     }
     setupObserver();
-    updateGlobalUi();
+    syncMaskState();
     showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 가릴 부분을 드래그하세요.`);
     return true;
   } catch (err) {
     console.error(err);
+    if (seq === loadSeq) syncMaskState();
     showToast(humanError(err));
     return false;
   } finally {
-    hideBusy();
+    if (seq === loadSeq) hideBusy();
   }
 }
 
@@ -238,6 +246,7 @@ function bindDrawing(pg) {
     if (e.target.closest('.mask-del')) return;
     if (!pg.rendered || !state || state.exporting) return;
     const rect = pg.wrap.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return;   // 크기가 0인 캔버스에서는 가림을 만들지 않습니다
     drag = { id: e.pointerId, rect, sx: e.clientX, sy: e.clientY, rubber: null };
     try { pg.wrap.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
     e.preventDefault();
@@ -279,6 +288,7 @@ function bindDrawing(pg) {
     const py = y2 - y1;
     if (px < 4 || py < 4) return; // 단순 클릭만 무시 — 한 줄짜리 얇은 텍스트(4px 이상)도 가림 영역으로 인정
 
+    if (!(r.width > 0 && r.height > 0)) return;
     const m = {
       x: (x1 - r.left) / r.width,
       y: (y1 - r.top) / r.height,
@@ -286,7 +296,10 @@ function bindDrawing(pg) {
       h: py / r.height,
       type: currentStyle,
     };
-    if (m.w <= 0 || m.h <= 0) return;
+    // 좌표가 0~1을 벗어나거나 유한한 숫자가 아니면 아무것도 가리지 못하는 ‘빈 가림’이 되므로 넣지 않습니다.
+    m.x = clamp(m.x, 0, 1); m.y = clamp(m.y, 0, 1);
+    m.w = Math.min(clamp(m.w, 0, 1), 1 - m.x); m.h = Math.min(clamp(m.h, 0, 1), 1 - m.y);
+    if (!isValidMask(m)) return;
 
     pushHistory();
     pg.masks.push(m);
@@ -489,39 +502,56 @@ function undo() {
   const snap = state.history.pop();
   const masks = JSON.parse(snap);
   state.pages.forEach((pg, i) => {
-    pg.masks = Array.isArray(masks[i]) ? masks[i] : [];
+    pg.masks = (Array.isArray(masks[i]) ? masks[i] : []).filter(isValidMask);
     if (pg.rendered) updatePage(pg);
   });
-  hideResult(els.result);
-  hideHandoff(els.handoff);
-  updateGlobalUi();
+  syncMaskState();
   showToast('마지막 가림 작업을 되돌렸습니다.');
 }
 
 function clearAll() {
   if (!state || state.exporting) return;
-  const total = state.pages.reduce((s, p) => s + p.masks.length, 0);
-  if (total === 0) return;
+  if (countValidMasks() === 0) { syncMaskState(); return; }
   pushHistory();
   state.pages.forEach((pg) => {
     pg.masks = [];
     if (pg.rendered) updatePage(pg);
   });
-  hideResult(els.result);
-  hideHandoff(els.handoff);
-  updateGlobalUi();
+  syncMaskState();
 }
 
 function markChanged(pg) {
   updatePage(pg);
-  hideResult(els.result);
-  hideHandoff(els.handoff);
+  syncMaskState();
+}
+
+/** 저장 가능한 가림 영역인지 — 좌표가 유한한 숫자이고 실제로 0보다 큰 영역만 셉니다. */
+function isValidMask(m) {
+  return !!m && Number.isFinite(m.x) && Number.isFinite(m.y) && Number.isFinite(m.w) && Number.isFinite(m.h)
+    && m.x >= 0 && m.y >= 0 && m.w > 0 && m.h > 0 && m.x + m.w <= 1.000001 && m.y + m.h <= 1.000001;
+}
+
+/** 전체 페이지의 유효한 가림 영역 수 — 0곳이면 저장을 잠급니다. */
+function countValidMasks() {
+  if (!state || !Array.isArray(state.pages)) return 0;
+  let n = 0;
+  for (const pg of state.pages) for (const m of (pg.masks || [])) if (isValidMask(m)) n += 1;
+  return n;
+}
+
+/** 가림 상태가 바뀐 뒤 화면을 한 곳에서 맞춥니다 — 0곳이면 결과 카드·이어받기·저장을 모두 닫고 잠급니다. */
+function syncMaskState() {
+  if (!els) return;
+  if (!state || countValidMasks() === 0) {
+    hideResult(els.result);
+    hideHandoff(els.handoff);
+  }
   updateGlobalUi();
 }
 
 function updateGlobalUi() {
   if (!els) return;
-  const total = state ? state.pages.reduce((s, p) => s + p.masks.length, 0) : 0;
+  const total = countValidMasks();
   if (els.total) els.total.textContent = `가림 ${total}곳`;
   if (els.undo) els.undo.disabled = !state || state.history.length === 0 || state.exporting;
   if (els.clearAll) els.clearAll.disabled = !state || total === 0 || state.exporting;
@@ -641,11 +671,14 @@ function renderMaskReport(rep) {
 
 async function exportMasked() {
   if (!state || state.exporting) return;
+  const myState = state;
   const total = state.pages.length;
-  const maskTotal = state.pages.reduce((s, p) => s + p.masks.length, 0);
+  const maskTotal = countValidMasks();
 
   // 가린 영역이 하나도 없으면 원본이 그대로 저장·공유될 수 있으므로 저장하지 않습니다(버튼도 잠김).
+  // 버튼의 disabled를 강제로 풀고 호출해도 여기서 막고, 화면(버튼·결과 카드·이어받기)을 다시 잠근 상태로 되돌립니다.
   if (maskTotal === 0) {
+    syncMaskState();
     showToast('가린 영역이 없습니다. 가릴 곳을 먼저 그려 주세요.');
     return;
   }
@@ -692,15 +725,18 @@ async function exportMasked() {
       ],
     });
 
-    // 20261226e: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    // 20261226f: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
 
     // 저장된 마스킹 PDF를 방금 다시 열어 실제로 검증한 뒤, 결과 화면에 검증 리포트 박스를 붙입니다.
     updateBusy('저장된 PDF를 다시 열어 검증하는 중…', 0.98);
     const rep = await verifyMaskedPdf(outBytes, maskTotal);
-    if (state) {
+    // 검증을 기다리는 동안 가림 영역이 그대로이고 0곳이 아닐 때만 결과 리포트·이어받기를 엽니다.
+    if (state === myState && countValidMasks() === maskTotal && maskTotal > 0) {
       renderMaskReport(rep);
       // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
       showHandoff(els.handoff, { from: 'pdf-mask', blob, filename });
+    } else {
+      syncMaskState();
     }
     showToast(`영구 마스킹 결과가 준비되었습니다 (${total}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
@@ -719,10 +755,10 @@ async function exportMasked() {
     });
     showToast('저장 중 오류가 발생했습니다.');
   } finally {
-    if (state) state.exporting = false;
+    if (state === myState) state.exporting = false;
     els.change.disabled = false;
     hideBusy();
-    updateGlobalUi();
+    syncMaskState();
   }
 }
 

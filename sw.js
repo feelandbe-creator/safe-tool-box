@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261226e';
+const VERSION = '20261226f';
 const CACHE_PREFIX = 'workondevice-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -283,10 +283,22 @@ function scopeUrl(path) {
 
 function cacheKeyFor(request) {
   const u = new URL(request.url);
-  u.search = '';
   u.hash = '';
   const scope = new URL(self.registration.scope);
   if (u.pathname === scope.pathname) u.pathname = scope.pathname + 'index.html';
+  return u.href;
+}
+
+// 20261226f: 정적 자산 캐시 키에 버전 쿼리(?v=)를 그대로 둡니다.
+//   이전에는 쿼리를 떼고 경로만으로 캐시를 찾아서, 새 배포 직후 예전 서비스 워커가
+//   새 HTML이 요청한 새 버전 스크립트(?v=새 버전)에 예전 캐시의 구버전 스크립트를 돌려줄 수 있었습니다.
+//   (예: PDF 마스킹 ‘가림 0곳 저장 잠금’ 이전 스크립트가 계속 실행됨)
+//   미리 캐시(PRECACHE)는 버전 쿼리 없는 경로 키로 저장되므로, 현재 버전(VERSION) 요청에만
+//   경로 키를 대체로 찾아오프라인을 유지하고 다른 버전 요청은 절대 캐시로 답하지 않습니다.
+function plainKeyFor(request) {
+  const u = new URL(request.url);
+  u.search = '';
+  u.hash = '';
   return u.href;
 }
 
@@ -353,6 +365,13 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 정적 자산: cache-first + 백그라운드 갱신 (오프라인이면 fetch 실패를 조용히 무시)
+  // · 요청한 버전 쿼리(?v=)가 이 서비스 워커의 VERSION과 다르면(더 새로운 페이지의 자산) 캐시를 쓰지 않고
+  //   항상 네트워크에서 받습니다 — 새 배포 직후 첫 방문에서도 구버전 스크립트가 실행되지 않습니다.
+  // · 현재 버전 요청(?v=VERSION)은 버전 키 → 없으면 미리 캐시된 경로 키 순서로 찾습니다(오프라인 유지).
+  const reqVer = url.searchParams.get('v') || '';
+  const staleVersion = !!reqVer && reqVer !== VERSION;
+  const plainKey = plainKeyFor(req);
+
   const networkPromise = fetch(req)
     .then((res) => {
       if (res && res.ok && res.type === 'basic') {
@@ -367,10 +386,21 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.match(key))
-      .then((cached) => {
-        if (cached) return cached;
-        return networkPromise.then((net) => net || new Response('', { status: 504, statusText: 'Offline' }));
+      .then(async (cache) => {
+        if (!staleVersion) {
+          const hit = await cache.match(key);
+          if (hit) return hit;
+          if (reqVer) {                       // 현재 버전 요청 → 미리 캐시된 경로 키로 대체(오프라인 유지)
+            const plain = await cache.match(plainKey);
+            if (plain) return plain;
+          }
+        }
+        const net = await networkPromise;
+        if (net) return net;
+        const fallback = await cache.match(key);
+        if (fallback) return fallback;
+        const plainFallback = staleVersion ? null : await cache.match(plainKey);
+        return plainFallback || new Response('', { status: 504, statusText: 'Offline' });
       })
   );
 });
