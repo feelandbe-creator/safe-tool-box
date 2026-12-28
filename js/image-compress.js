@@ -9,8 +9,8 @@
 import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261228a';
+  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError, trackToolUse,
+} from './core.js?v=20261228c';
 
 let els = null;
 let state = null;   // { bitmap, name, size, type, bytes, width, height, exporting }
@@ -515,6 +515,7 @@ async function downloadResult() {
 
     downloadBlob(result.blob, filename);
     showToast(`압축한 이미지를 저장했습니다 — 다운로드를 시작합니다.`);
+    trackToolUse('image-compress');
   } catch (err) {
     console.error(err);
     renderResult(els.result, {

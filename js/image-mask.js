@@ -10,8 +10,8 @@
 import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261228a';
+  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError, trackToolUse,
+} from './core.js?v=20261228c';
 
 const MAX_PREVIEW_EDGE = 1100;     // 미리보기 캔버스의 긴 변 최대 픽셀
 const STRENGTH_REF = 1000;         // 모자이크/블러 강도 기준(긴 변 1000px 기준 픽셀)
@@ -576,6 +576,7 @@ async function exportImage() {
 
     downloadBlob(blob, filename);
     showToast(`가림 처리한 이미지를 저장했습니다 — 다운로드를 시작합니다.`);
+    trackToolUse('image-mask');
   } catch (err) {
     console.error(err);
     renderResult(els.result, {

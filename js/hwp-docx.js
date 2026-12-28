@@ -6,11 +6,11 @@
 //  - 외부 전송 없음: ZIP 해제·압축 해제는 브라우저 내장 DecompressionStream, 나머지는 순수 JS
 // =========================================================================
 
-import { convertToDocx } from './hwp-docx-engine.js?v=20261228a';
+import { convertToDocx } from './hwp-docx-engine.js?v=20261228c';
 import {
   downloadBlob, formatBytes, showToast, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, buildZipBlob, baseName,
-} from './core.js?v=20261228a';
+  bindDropzone, blockWindowFileDrop, buildZipBlob, baseName, trackToolUse,
+} from './core.js?v=20261228c';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -116,6 +116,7 @@ async function handleFile(file) {
     setStatus('✅ 변환 완료 — 파일은 이 브라우저 밖으로 나가지 않았습니다.');
     const warnTotal = res.warnings.reduce((a, w) => a + w.count, 0);
     showToast(`DOCX 변환 완료 (문단 ${res.stats.paragraphs}개 · 표 ${res.stats.tables}개 · 이미지 ${res.stats.images}개${warnTotal ? ` · 누락·단순화 ${warnTotal}건` : ''})`);
+    trackToolUse('hwp-docx');
   } catch (err) {
     console.warn(err);
     setStatus('');

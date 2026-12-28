@@ -1,4 +1,4 @@
-/*! WorkOnDevice styles v20261228a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20261228c — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -2270,7 +2270,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261228a: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 29px; /* 20261228c: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2305,7 +2305,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261228a: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 4px 0 2px; /* 20261228c: 15종 수납을 위해 그룹 위 여백 6 → 4px */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -3635,7 +3635,7 @@ canvas, img { max-width: 100%; }
 
 
 /* =========================================================================
-   20261228a — 15번째 도구(HWP·HWPX → DOCX 변환) · 첫 화면 제출 패키지 핵심 흐름 ·
+   20261228c — 15번째 도구(HWP·HWPX → DOCX 변환) · 첫 화면 제출 패키지 핵심 흐름 ·
                모바일 첫 화면 순서(설치 권유 카드보다 도구 목록 먼저) · 마스킹 페이지 광고 스크립트 제외
    ========================================================================= */
 
@@ -3686,7 +3686,7 @@ canvas, img { max-width: 100%; }
 :root[data-theme="dark"] .sf-arrow { color: #5b78a8; }
 
 @media (max-width: 640px) {
-  /* 20261228a: 모바일 첫 화면 — 웹앱 설치 권유 카드보다 핵심 제출 패키지(흐름·도구 목록)가 먼저 보이도록 순서를 바꿉니다.
+  /* 20261228c: 모바일 첫 화면 — 웹앱 설치 권유 카드보다 핵심 제출 패키지(흐름·도구 목록)가 먼저 보이도록 순서를 바꿉니다.
      .tools-top을 display:contents로 풀어 section-head → 검색 → 도구 그룹 → 설치 카드 순으로 흐르게 합니다. */
   .tools-section > .wrap { display: flex; flex-direction: column; }
   .tools-section .tools-top { display: contents; }
@@ -3713,7 +3713,7 @@ canvas, img { max-width: 100%; }
 :root[data-theme="dark"] .tc-count-note b { color: #e2e8f0; }
 :root[data-theme="dark"] .tc-count-note.differs { background: #33260c; border-color: var(--amber-border, #6b4d17); color: #fde68a; }
 :root[data-theme="dark"] .tc-count-note.differs b { color: #fde68a; }
-/* 결과 카드의 명시적 저장 버튼(20261228a) — 자동 다운로드 대신 사용자가 누를 때만 저장 */
+/* 결과 카드의 명시적 저장 버튼(20261228c) — 자동 다운로드 대신 사용자가 누를 때만 저장 */
 .result-actions .result-save { font-weight: 800; }
 
 /* ---- 3) 민감 파일 마스킹 페이지(pdf-mask · image-mask) — 광고 스크립트 미포함 안내 ---- */

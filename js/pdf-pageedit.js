@@ -11,8 +11,8 @@ import {
   openPdf, formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   bindPointerReorder, fetchSampleFile, friendlyError,
-  showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261228a';
+  showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
+} from './core.js?v=20261228c';
 
 const THUMB_MAX_PX = 420;   // 썸네일 캔버스의 긴 변 최대 픽셀
 
@@ -573,8 +573,9 @@ async function runExport() {
     });
     // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
     showHandoff(els.handoff, { from: 'pdf-edit', blob, filename });
+    trackToolUse('pdf-pageedit');
 
-    // 20261228a: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    // 20261228c: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
     showToast(`페이지 편집 결과가 준비되었습니다 (${order.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
     console.error(err);

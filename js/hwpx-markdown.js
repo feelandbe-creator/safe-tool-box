@@ -7,11 +7,11 @@
 //    XML 파싱·Markdown 변환은 순수 JavaScript.
 // =========================================================================
 
-import { hwpxToMarkdown } from './hwpx-converter.js?v=20261228a';
+import { hwpxToMarkdown } from './hwpx-converter.js?v=20261228c';
 import {
   downloadBlob, formatBytes, showToast, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261228a';
+  bindDropzone, blockWindowFileDrop, trackToolUse,
+} from './core.js?v=20261228c';
 
 let els = null;
 let currentName = 'document';
@@ -104,6 +104,7 @@ async function handleFile(file) {
     els.result.hidden = true;
     setStatus('✅ 변환 완료 — 파일은 이 브라우저 밖으로 나가지 않았습니다.');
     showToast(`HWPX → Markdown 변환 완료 (문단 ${stats.paragraphs}개 · 표 ${stats.tables}개)`);
+    trackToolUse('hwpx-markdown');
   } catch (err) {
     console.error(err);
     setStatus(`⚠️ ${err.message}`);

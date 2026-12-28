@@ -7,8 +7,8 @@
 
 import {
   formatBytes, baseName, sanitizeFilename, readFileAsBytes, downloadBlob, clamp,
-  showToast, showBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
-} from './core.js?v=20261228a';
+  showToast, showBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop, trackToolUse,
+} from './core.js?v=20261228c';
 
 const PREVIEW_ROWS = 8;
 const PREVIEW_COLS = 6;
@@ -235,6 +235,7 @@ async function loadFile(file) {
     prepareOutput();
     renderPreview();
     showToast(`CSV를 불러왔습니다 — ${info.label} 감지`);
+    trackToolUse('csv-fix');
   } catch (err) {
     console.error(err);
     showToast(humanError(err));

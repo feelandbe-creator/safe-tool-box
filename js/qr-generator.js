@@ -5,8 +5,8 @@
 //  100% 로컬 처리 · 외부 요청 없음 · 외부 라이브러리 없음
 // =========================================================================
 
-import { encodeQR, EC_LEVELS, maxBytes } from './qr-encoder.js?v=20261228a';
-import { downloadBlob, showToast } from './core.js?v=20261228a';
+import { encodeQR, EC_LEVELS, maxBytes } from './qr-encoder.js?v=20261228c';
+import { downloadBlob, showToast, trackToolUse } from './core.js?v=20261228c';
 
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const EC_KEYS = ['L', 'M', 'Q', 'H'];
@@ -290,6 +290,7 @@ function downloadPng() {
     }
     downloadBlob(blob, `qr-${k}.png`);
     showToast(`QR 코드 PNG를 저장했습니다 (${px}×${px}px).`);
+    trackToolUse('qr-generator');
   }, 'image/png');
 }
 
@@ -298,6 +299,7 @@ function downloadSvg() {
   const blob = new Blob([current.svg], { type: 'image/svg+xml;charset=utf-8' });
   downloadBlob(blob, `qr-${current.kind}.svg`);
   showToast('QR 코드 SVG를 저장했습니다 — 크기를 줄여도 선명합니다.');
+  trackToolUse('qr-generator');
 }
 
 // ----------------------------- 페이지 진입점 -----------------------------

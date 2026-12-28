@@ -12,8 +12,8 @@
 import {
   formatBytes, baseName, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
-  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError,
-} from './core.js?v=20261228a';
+  bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError, trackToolUse,
+} from './core.js?v=20261228c';
 
 const PRESETS = {
   doc: {
@@ -654,6 +654,7 @@ async function downloadResult() {
 
     downloadBlob(blob, filename);
     showToast('보정한 이미지를 저장했습니다 — 다운로드를 시작합니다.');
+    trackToolUse('image-enhance');
   } catch (err) {
     console.error(err);
     renderResult(els.result, {

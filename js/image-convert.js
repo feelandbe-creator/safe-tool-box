@@ -10,8 +10,8 @@ import {
   formatBytes, baseName, extOf, sanitizeFilename, downloadBlob, canvasToBlob,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, raf,
-  fetchSampleFile, friendlyError, throwIfBusyCancelled, downloadZip,
-} from './core.js?v=20261228a';
+  fetchSampleFile, friendlyError, throwIfBusyCancelled, downloadZip, trackToolUse,
+} from './core.js?v=20261228c';
 
 const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', label: 'WebP' },
@@ -422,6 +422,7 @@ async function runConvert() {
       actions,
     });
     showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드를 시작합니다.`);
+    trackToolUse('image-convert');
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
       hideResult(els.result);

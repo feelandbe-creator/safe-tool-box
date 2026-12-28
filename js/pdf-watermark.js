@@ -11,8 +11,8 @@ import {
   readFileAsBytes, downloadBlob, showToast, showBusy, updateBusy, hideBusy,
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
-  showHandoff, hideHandoff, initHandoff, clearHandoffBanner,
-} from './core.js?v=20261228a';
+  showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
+} from './core.js?v=20261228c';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
@@ -435,8 +435,9 @@ async function applyWatermark() {
     });
     // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
     showHandoff(els.handoff, { from: 'pdf-watermark', blob, filename });
+    trackToolUse('pdf-watermark');
 
-    // 20261228a: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    // 20261228c: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
     showToast(`워터마크 결과가 준비되었습니다 (${pages.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {

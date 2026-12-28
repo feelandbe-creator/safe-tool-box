@@ -5,7 +5,7 @@
 //  - 입력한 내용은 어디에도 전송되지 않으며 이 브라우저 안에서만 처리됩니다.
 // =========================================================================
 
-import { showToast } from './core.js?v=20261228a';
+import { showToast, trackToolUse } from './core.js?v=20261228c';
 
 const MAX_DIFF_CELLS = 4_000_000;   // LCS 표 크기 상한 (약 2000줄 × 2000줄)
 const MAX_RENDER_ROWS = 2500;
@@ -551,6 +551,7 @@ function runCompare() {
     }
     const rows = computeDiff(splitLines(av), splitLines(bv));
     showResult(rows, '');
+    trackToolUse('text-diff');
     return;
   }
 
@@ -574,6 +575,7 @@ function runCompare() {
   const nb = normalizeJson(els.b.value, sortKeys);
   const rows = computeDiff(splitLines(na.text), splitLines(nb.text));
   showResult(rows, sortKeys ? 'JSON(키 정렬 기준) ' : 'JSON ');
+  trackToolUse('text-diff');
 }
 
 // ----------------------------- 페이지 진입점 -----------------------------

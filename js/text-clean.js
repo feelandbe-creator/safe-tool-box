@@ -5,8 +5,8 @@
 // =========================================================================
 
 import {
-  downloadBlob, clamp, showToast, blockWindowFileDrop,
-} from './core.js?v=20261228a';
+  downloadBlob, clamp, showToast, blockWindowFileDrop, trackToolUse,
+} from './core.js?v=20261228c';
 
 const MAX_HISTORY = 30;
 
@@ -147,6 +147,7 @@ function applyTransform(fn, message) {
   updateStats();
   updateUndoUi();
   showToast(message);
+  trackToolUse('text-clean');
 }
 
 function undo() {
@@ -162,7 +163,7 @@ function updateUndoUi() {
 }
 
 // ----------------------------- 글자수 계산 -----------------------------
-// 20261228a: 글자 수 기준을 '보이는 글자 수(그래핌 클러스터)'로 보완합니다.
+// 20261228c: 글자 수 기준을 '보이는 글자 수(그래핌 클러스터)'로 보완합니다.
 //   · '한😀👨‍👩‍👧‍👦' → 보이는 글자 3자(한 · 😀 · 가족 이모지 1개) · 유니코드 코드포인트 9자 · UTF-16 코드 단위 14자.
 //   · Intl.Segmenter(그래핌 분할)를 지원하는 브라우저에서는 표준 분할을 쓰고, 미지원 브라우저에서는 자체 폴백으로 셉니다.
 //   · 유니코드 코드포인트와 UTF-16 코드 단위는 별도 통계로 함께 보여 줍니다.
