@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
-} from './core.js?v=20261229a';
+} from './core.js?v=20261229b';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -831,7 +831,7 @@ async function exportMasked() {
       ],
     });
 
-    // 20261229a: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    // 20261229b: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
 
     // 저장된 마스킹 PDF를 방금 다시 열어 실제로 검증한 뒤, 결과 화면에 검증 리포트 박스를 붙입니다.
     updateBusy('저장된 PDF를 다시 열어 검증하는 중…', 0.98);

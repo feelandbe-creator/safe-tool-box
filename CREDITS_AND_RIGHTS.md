@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-29 (캐시 버스팅 `20261229a`)
+최종 대조: 2026-12-29 (캐시 버스팅 `20261229b`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -167,3 +167,17 @@ QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상�
 이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다.
 
 Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/sources/`에서 직접 제공**하도록 조치했습니다 — `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` (2,937,949 B · SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`, FontForge `.sfd` 원본 소스·`Makefile`·`scripts/`·`License.txt`·`COPYING` 포함). Debian 소스 아카이브·업스트림 저장소 링크는 외부 참고용으로 함께 두며, 라이브 다운로드(HTTP 200·크기·SHA-256 일치)로 확인했습니다(`lib/licenses/LiberationSans-SOURCE.md` §3·§5). 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
+
+## 추가 검토 — 2026-12-29 모방·복제 전수 점검 (캐시 버스팅 `20261229b`)
+
+- **대조 대상**: iLovePDF·Smallpdf·PDF24 Tools·Allinpdf·TinyPNG·Squoosh·iLoveIMG·Convertio·Diffchecker·TextCompare·QR Code Generator(Bitly)와 한국 HWP/CSV/텍스트 도구 사이트(유즈킷·DocMoa·Kitbly·fileplet·hwpx.io·tomdnow·Pyeol·리다 ReadaSoft·HanOpen·데이터공방·다이나믹랩스·칼큐·툴즈·kakaoCalc·CountWords·다플·로베린 등).
+- **문구 대조**: 대형 경쟁사 16개 페이지와 12자 이상 한국어 연속 일치 0건(‘서버로 전송되지 않습니다’ 같은 일반 안내 문구 제외). 한국 도구 사이트와는 ‘UTF-8(BOM 없음)’, ‘한글에서 파일 → 다른 이름으로 저장 → HWPX’, ‘파일은 브라우저 안에서만 처리’ 같은 일반 안내 표현만 겹쳤고 고유 설명문 일치 없음. 다만 이 대조는 웹 검색 시점에 공개된 페이지를 상대로 한 것으로, 작성 이력·독립 창작 여부를 증명하지 않습니다(위 2절 제한과 같음).
+- **화면·색 대조**: iLovePDF(빨강 #e5322d·상단 내비·6열 카드), Smallpdf(흰 배경·#0055ff), PDF24(주황·양 캐릭터), Allinpdf(원형 컬러 그리드), Convertio(체커보드 드롭존·빨강/하늘색), Diffchecker(청록 #12a594·#f7f9f8), TextCompare(#1a4fb0·코드 편집기), QR Code Generator(하늘색 #00bfff), TinyPNG(사진 배경·판다), Squoosh(분홍 블롭)와 WorkOnDevice(좌측 256px 사이드바·#f2f5fa 배경·#2563eb 파랑·자체 선 SVG 아이콘·자체 드롭존)가 겹치지 않음.
+- **아이콘·샘플 대조**: HTML 내 인라인 SVG 기본 도형 92종을 Lucide v1.96.0·Feather 4.29.2 아이콘과 대조해 정확 일치 0건. 로고·PWA 아이콘은 `assets/favicon.svg` 시안을 쓰며, `samples/*`(PDF 2종·이미지 4종·HWPX·HWP)는 모두 ‘가상·샘플’ 표기가 있는 체험용 파일로, 외부 사이트의 예시·이미지와 일치하는 항목을 찾지 못했습니다.
+- **변경 (애매 항목을 우리 문구·표기로 정리)**
+  1. 홈 히어로 헤드라인: `파일은 내 컴퓨터를 떠나지 않습니다.` → `올리지 않고, 내 브라우저에서 끝냅니다.` (같은 문장이 타 사이트들의 소제목·설명에 그대로 쓰이고 있어 교체)
+  2. 헤더 슬로건(21개 페이지): `설치·가입·업로드 없이, 내 기기 안에서 바로` → `파일은 올리지 않고, 일은 이 기기에서` (‘설치·가입·업로드 없이’ 조합이 타 한국 도구 사이트의 안내 문구와 겹침)
+  3. 상표 안내 보강: PDF 도구 5종(`pdf-merge`·`pdf-split`·`pdf-edit`·`pdf-watermark`·`pdf-mask`) ‘알아두면 좋은 점’ 첫 항목에 Adobe·Acrobat·PDF 상표·독립 도구 안내, `csv-fix.html`에 Microsoft·Excel 안내, `hwpx-markdown.html`에 한글과컴퓨터·OpenAI·Anthropic·Notion·Obsidian·GitHub 안내, `about.html` 제휴·보증 고지에 상표 권리자 목록, `third-party-licenses.html`에 일반 상표 고지 추가.
+  4. `test/verify.py`의 헤더 슬로건·홈 헤드라인 검사를 새 문구로 갱신.
+- **유지**: 기능·규격·URL 경로·15종 도구명·색 조합·레이아웃·아이콘·샘플·라이브러리와 라이선스 16종 전문(버전·해시·파일 수는 현재 배포 파일과 일치 확인). `RIGHTS_INVENTORY.csv`는 기준 커밋 `9a074d7` 시점 스냅샷으로 그대로 둠.
+- **한계**: 이 기록은 공개 화면·배포 파일 대조이며 독립 표절 감정·법률 검토가 아닙니다. 웹 검색·열람 시점의 공개 화면을 기준으로 했습니다.
