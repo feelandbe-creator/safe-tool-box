@@ -39,7 +39,7 @@ WorkOnDevice는 `lib/standard_fonts/`에 Liberation Sans 1.07.4 글꼴 파일 4�
 ## 4. 문서 삽입 예외와 글꼴 파일 재배포의 구분
 
 - **문서 삽입 예외 (Liberation Font Exception (a))**: 이 글꼴을 사용해 만든 문서에 글꼴 전체 또는 변형하지 않은 부분을 삽입(embed)해도, 그 글꼴 때문에 문서 자체가 GPL v2 적용 대상이 되지는 않습니다. 즉 사용자가 이 도구로 만든 PDF는 글꼴 저작권 때문에 GPL이 되지 않습니다.
-- **사이트의 글꼴 파일 재배포**: WorkOnDevice는 글꼴 파일 자체를 `lib/standard_fonts/`에 두고 웹사이트로 배포합니다. 문서 삽입 예외는 이 **재배포**를 면제하지 않으므로, GPL v2에 따라 저작권 고지·라이선스 전문(`lib/standard_fonts/LICENSE_LIBERATION`)과 원본 소스 제공 경로(위 3절)를 함께 안내합니다. WorkOnDevice는 글꼴 파일을 수정하지 않았습니다.
+- **사이트의 글꼴 파일 재배포**: WorkOnDevice는 글꼴 파일 자체를 `lib/standard_fonts/`에 두고 웹사이트로 배포합니다. 문서 삽입 예외는 이 **재배포**를 면제하지 않으므로, GPL v2에 따라 저작권 고지·라이선스 전문(`lib/standard_fonts/LICENSE_LIBERATION`)과 외부 원본 소스 참고 경로(위 3절)를 함께 안내합니다. WorkOnDevice는 글꼴 파일을 수정하지 않았습니다.
 
 ## 5. 소스 제공 방식 검토 — 2026-12-29
 
