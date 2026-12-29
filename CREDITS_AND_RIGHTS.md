@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-29 (캐시 버스팅 `20261229b`)
+최종 대조: 2026-12-29 (캐시 버스팅 `20261229c`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -88,9 +88,24 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 | 도구 카드·사이드바 아이콘 | 19개 HTML 내 인라인 SVG | WorkOnDevice 자체 제작 |
 | 웹사이트 글꼴 | 없음 (외부 웹폰트 미로드) | 방문 기기의 시스템 글꼴 스택(`Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, `Malgun Gothic` 등) 사용 |
 | PDF 워터마크 글자 | 저장 시에만 방문 기기의 시스템 한글 글꼴로 캔버스에 그림 | 별도 폰트 파일 배포 없음 |
-| 가상 샘플 파일 | `samples/sample-application.pdf`, `sample-notice.pdf`, `sample-id-card.png`, `sample-photo.jpg`, `sample-scan.jpg`, `sample-logo.png`, `sample.hwpx` | WorkOnDevice 자체 제작. 모든 이름·번호·금액·기관은 **가상**이며 실제 개인정보·실제 기관과 무관. (`work/make_site_samples.py`로 생성) |
+| 가상 샘플 파일 | `samples/sample-application.pdf`, `sample-notice.pdf`, `sample-id-card.png`, `sample-photo.jpg`, `sample-scan.jpg`, `sample-logo.png`, `sample.hwpx`, `sample.hwp` | WorkOnDevice 자체 제작. 모든 이름·번호·금액·기관은 **가상**이며 실제 개인정보·실제 기관과 무관. (`work/make_site_samples.py`·`work/hwpd/gen_samples.py`로 생성) |
 | 미리보기 스크린샷 | `preview-*.png` (저장소 루트, 사이트 배포에는 직접 쓰이지 않는 기록용) | WorkOnDevice 화면 캡처 |
 | 사운드(오디오) | 없음 | **사용 안 함** — 외부 음원·배경음악·효과음·오디오 라이브러리 0건 (5절 참고) |
+
+### 제작·확인 기록 위치 (2026-12-29 정리)
+
+로고·파비콘·PWA 아이콘·도구 아이콘·가상 샘플 파일의 제작·확인 기록은 아래에 보존되어 있습니다. `about.html` 라이선스 표의 두 행과 `third-party-licenses.html`의 미해소 출처 표기는 이 기록을 가리키도록 `제작·확인 기록: CREDITS_AND_RIGHTS.md §3`으로 정리했습니다.
+
+| 항목 | 제작·확인 기록 (작업 공간 `/workspace` 기준) |
+|---|---|
+| 로고·파비콘 1안(블루 방패·접힌 문서·자물쇠) | 2026-12-25 작업: 1안 원본 이미지 `attachments/2026-12-25/icon-wod-1.png`(1024×1024, 정준 님 선택·사본 `downloads/icon-wod-1.png`) · `assets/favicon.svg` 64×64 벡터 작성·반영 커밋 `bffbb7e`(12-25d, 라이브 사본 `work/live_1225d/live-favicon.svg`) · 라이브 검증 `work/live_verify_1225d.py`·`work/live_verify_1225d.log` · 페이지 내 로고 적용(12-25e) 라이브 검증·스크린샷 `work/live_1225e_wod/` · `README.md` 12-25d·12-25e 기록 |
+| PWA 아이콘 (`icon-512.png`·`icon-192.png`·`apple-touch-icon.png`) | 위 1안 원본 1024×1024를 Pillow `LANCZOS`로 512·192·180으로 리샘플 — `assets/icon-512.png`가 `icon-wod-1.png` 512 리샘플과 픽셀 평균 차이 0.0으로 대조 확인(2026-12-29) · 초기 생성 스크립트 기록 `work/make_pwa_icons.py` |
+| 도구 카드·사이드바 아이콘 | 각 HTML 내 인라인 SVG(외부 아이콘 세트 미사용). 기본 도형 92종을 Lucide v1.96.0·Feather 4.29.2와 대조해 정확 일치 0건 — 아래 2026-12-29 모방·복제 전수 점검 기록 |
+| 가상 샘플 파일 (PDF 2종·이미지 4종) | `work/make_site_samples.py`(2026-12-24 10:04 생성) — 모든 이름·번호·금액·기관은 가상 |
+| HWPX 샘플 `samples/sample.hwpx` | 원본 `work/hwpx-src/sample/sample.hwpx`와 SHA-256 일치(`8a2555ce…5df1d2`, 2026-12-19 생성분) |
+| HWP 샘플 `samples/sample.hwp` | `work/hwpd/gen_samples.py`로 생성, `work/hwpd/sample.hwp`와 SHA-256 일치(`5e12d0ad…ed1ce`) — 2026-12-29 반영 · 제목·본문·표(가로 병합) 구조의 가상 문서 |
+
+> 위 `work/…` 경로는 이 사이트 제작에 쓴 작업 공간(비공개)의 기록이며 공개 저장소에는 포함되지 않습니다. 2026-12-29 모방·복제 전수 점검에서 로고·아이콘·샘플이 외부 사이트 예시·이미지와 일치하는 항목은 찾지 못했으나, 이는 독립 창작·권리 귀속의 법적 확정이 아닙니다.
 
 ---
 
@@ -105,9 +120,9 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 
 ## 4-1. 제3자 서비스·기관과의 관계 (제휴·보증·공식 앱 아님)
 
-- WorkOnDevice는 개인 운영자가 독립적으로 만든 도구 사이트입니다. 이 사이트에서 이름이 언급되거나 파일 형식·기능이 관련된 **어떤 회사·기관·서비스와도 제휴·보증·공식 앱 관계가 없습니다** — Google(AdSense·Chrome 웹스토어), GitHub, Cloudflare, NAVER(메일), 한글과컴퓨터(HWP·HWPX), Microsoft(Excel), Adobe(PDF), Mozilla(PDF.js), 각국 정부·공공기관 등.
-- 서비스·제품 이름과 상표는 각 권리자의 소유이며 기능 설명을 위해 사실대로 언급할 목적으로만 사용합니다. 크롬 확장프로그램(『로컬 PDF 안심 편집기』·『FocusNote』)은 WorkOnDevice가 직접 제작해 Chrome 웹스토어에 게시하는 독립 앱이며 Google 또는 다른 회사의 공식 앱이 아닙니다.
-- 공개 고지 위치: `about.html`의 `#notice`("제휴·보증 고지 (공식 앱 아님)") 섹션, `contact.html`의 "제휴 여부" 행.
+- WorkOnDevice는 개인 운영자가 만든, **어떤 회사·기관·서비스와도 제휴·보증 관계가 없는 독립 도구**입니다. 이 사이트에서 이름이 언급되거나 파일 형식·기능이 관련된 **어떤 회사·기관·서비스와도 제휴·보증·공식 앱 관계가 없습니다** — Google(AdSense·Chrome 웹스토어), GitHub, Cloudflare, NAVER(메일), 한글과컴퓨터(HWP·HWPX), Microsoft(Excel·Word), Adobe(PDF), Mozilla(PDF.js), OpenAI(ChatGPT), Anthropic(Claude), Notion, Obsidian, 각국 정부·공공기관 등.
+- 서비스·제품 이름과 상표는 각 권리자의 소유이며 기능 설명을 위해 사실대로 언급할 목적으로만 사용합니다. ChatGPT는 OpenAI의, Claude는 Anthropic의, Notion은 Notion Labs의, Obsidian은 Obsidian의 상표 또는 등록상표입니다. 크롬 확장프로그램(『로컬 PDF 안심 편집기』·『FocusNote』)은 WorkOnDevice가 직접 제작해 Chrome 웹스토어에 게시하는 독립 앱이며 Google 또는 다른 회사의 공식 앱이 아닙니다.
+- 공개 고지 위치: `about.html`의 `#notice`("제휴·보증 고지 (공식 앱 아님)") 섹션, `index.html`의 `#why`(안심 원리) 섹션 문단, `contact.html`의 "제휴 여부" 행.
 - 개인정보 최소화: `about.html`·`privacy.html`에는 운영자 이름(`박정준`)과 공개 문의 이메일(`j2doc@naver.com`)만 표시하며 주소·전화번호는 싣지 않습니다. `contact.html`에는 2026-12-19에 정한 공개 운영 주소(`세종시 고운서길7 골드프라자`, 상세 호수 없음)만 표시합니다.
 
 ---
@@ -181,3 +196,11 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
   4. `test/verify.py`의 헤더 슬로건·홈 헤드라인 검사를 새 문구로 갱신.
 - **유지**: 기능·규격·URL 경로·15종 도구명·색 조합·레이아웃·아이콘·샘플·라이브러리와 라이선스 16종 전문(버전·해시·파일 수는 현재 배포 파일과 일치 확인). `RIGHTS_INVENTORY.csv`는 기준 커밋 `9a074d7` 시점 스냅샷으로 그대로 둠.
 - **한계**: 이 기록은 공개 화면·배포 파일 대조이며 독립 표절 감정·법률 검토가 아닙니다. 웹 검색·열람 시점의 공개 화면을 기준으로 했습니다.
+
+## 추가 검토 — 2026-12-29c (영어 섹션 라벨 한국어화 · 상표·비제휴 고지 마무리 · 제작 기록 위치)
+
+- **영어 병기 섹션 라벨 한국어화**: 홈(`index.html`)의 섹션 라벨 5개를 한국어만 남겼습니다 — 도구 15종 · WorkOnDevice만의 강점 · 크롬 확장프로그램 · 안심 원리 · 사용법과 자주 묻는 질문. 전 21개 HTML에서 영어 병기 섹션 라벨 0건.
+- **상표·비제휴 고지**: `about.html` `#notice` 목록에 OpenAI(ChatGPT)·Anthropic(Claude)·Notion·Obsidian을 추가하고 ChatGPT·Claude·Notion·Obsidian 상표 문장을 보완했습니다. `index.html` `#why`(안심 원리) 섹션에 "어떤 회사·기관·서비스와도 제휴·보증 관계가 없는 독립 도구" 문단을 추가했고 `about.html` 소개 문단에도 같은 표현을 넣었습니다. `qr-generator.html`의 DENSO WAVE INCORPORATED 등록상표 안내(기존)는 그대로 유지합니다.
+- **제작 기록 위치**: §3에 "제작·확인 기록 위치 (2026-12-29 정리)" 표를 추가하고, `about.html` 라이선스 표의 로고·아이콘·샘플 두 행과 `third-party-licenses.html`의 미해소 출처 표기를 `제작·확인 기록: CREDITS_AND_RIGHTS.md §3`으로 정리했습니다.
+- **조사 항목(변경 없음)**: 확장프로그램 `FocusNote`·`로컬 PDF 안심 편집기(Local PDF Shield)` 동명 확인과 운영자 실명·개인 이메일 노출 축소는 후보만 조사해 보고했고, 사이트·확장프로그램 이름과 운영자 표기는 바꾸지 않았습니다.
+- **유지**: 홈 헤드라인·헤더 슬로건·홈 히어로 `.hero-note`("(광고·방문 통계 스크립트 요청은 별도)")·라이선스 16종·Liberation Sans 대응 소스와 SHA-256·마스킹 페이지 광고 스크립트 제외·모자이크 한계 고지.
