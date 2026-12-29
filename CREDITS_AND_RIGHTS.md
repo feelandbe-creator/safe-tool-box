@@ -24,7 +24,7 @@
 | @pdf-lib/upng **1.0.1** (PNG/APNG 디코더·인코더) | `lib/pdf-lib.esm.min.js` 내 번들 | MIT (© 2017 Photopea — UPNG.js 포크) | `lib/licenses/pdf-lib-upng-LICENSE.txt` · npm `pdf-lib@1.17.1` 의존성 `^1.0.1` |
 | Adobe CMap 리소스 | `lib/cmaps/` (169개 파일) | BSD 계열 (Adobe Systems Incorporated, 1990–2009) | `lib/cmaps/LICENSE` |
 | Foxit 표준 글꼴 (`FoxitFixed*`, `FoxitSerif*`, `FoxitSymbol`, `FoxitDingbats`) | `lib/standard_fonts/` (10개 `.pfb`) | BSD-3-Clause (PDFium Authors) | `lib/standard_fonts/LICENSE_FOXIT` |
-| Liberation Sans **1.07.4** (`LiberationSans-*`) | `lib/standard_fonts/` (4개 `.ttf`, 135~162 KB) | GPL v2 + Liberation 글꼴 예외 (© 2007 Red Hat, Inc.) | `lib/standard_fonts/LICENSE_LIBERATION` · 버전·원본 소스 경로 `lib/licenses/LiberationSans-SOURCE.md` |
+| Liberation Sans **1.07.4** (`LiberationSans-*`) | `lib/standard_fonts/` (4개 `.ttf`, 135~162 KB) | GPL v2 + Liberation 글꼴 예외 (© 2007 Red Hat, Inc.) | `lib/standard_fonts/LICENSE_LIBERATION` · 대응 소스 직접 제공 `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` · 안내 `lib/licenses/LiberationSans-SOURCE.md` |
 | WASM 디코더: jbig2 (PDFium), openjpeg (BSD-2), qcms (MIT) | `lib/wasm/` (`jbig2.wasm` · `openjpeg.wasm` · `qcms_bg.wasm` 및 `*_nowasm_fallback.js`) | 각 파일 머리말 라이선스 | `lib/wasm/LICENSE_JBIG2`, `LICENSE_OPENJPEG`, `LICENSE_QCMS`, `LICENSE_PDFJS_*` |
 | ICC 프로파일 (`CGATS001Compat-v2-micro.icc`) | `lib/iccs/` | CC0 1.0 | `lib/iccs/LICENSE` |
 
@@ -44,16 +44,16 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 - **`pako` 라이선스 표기 정정**: pako 1.0.11은 npm 메타데이터의 라이선스가 **`(MIT AND Zlib)`**입니다. 일반 코드는 MIT(© 2014–2017 Vitaly Puzrin, Andrei Tuputcyn), `lib/zlib` 폴더(zlib 1.2.8을 JavaScript로 포팅한 부분)는 Zlib 라이선스(© 1995–2013 Jean-loup Gailly, Mark Adler · © 2014–2017 Vitaly Puzrin, Andrey Tupitsin, 조건 3개: 출처 미허위 표시·변경본 표시·고지 유지)입니다. 이 문서와 `about.html`의 표기도 `MIT` 단독이 아니라 **`(MIT AND Zlib)`**으로 적고 원저작자와 Zlib 조건을 함께 밝힙니다.
 - 위 4개 라이선스 파일은 `sw.js` `PRECACHE`에도 포함되어 오프라인에서도 함께 제공됩니다.
 
-### Liberation Sans 1.07.4 — 버전·원본 소스 제공 경로·글꼴 예외
+### Liberation Sans 1.07.4 — 버전·대응 소스 직접 제공·글꼴 예외
 
 - **배포 파일**: `lib/standard_fonts/LiberationSans-{Regular,Bold,Italic,BoldItalic}.ttf` (139,512 / 137,052 / 162,036 / 135,124 B) — pdfjs-dist 6.5.438 `standard_fonts/`의 파일과 SHA-256까지 바이트 단위로 동일하며, name 테이블은 4개 모두 **Version 1.07.4**, 저작권은 `Copyright (c) 2007 Red Hat, Inc. All rights reserved. LIBERATION is a trademark of Red Hat, Inc.`입니다.
 - **라이선스**: **GNU GPL v2 + Liberation 글꼴 예외(Liberation Font Exception)** — 전문 `lib/standard_fonts/LICENSE_LIBERATION` (1.07.4 소스 배포본의 `License.txt` + `COPYING` 원문 그대로). Liberation 2.00 이상의 SIL OFL 1.1이 아닙니다.
 - **버전 확인 경로**: PDF.js 6.5.438 `external/standard_fonts/README.md`가 "the unmodified upstream release of Liberation Sans 1.07.4"로 명시하며, 글꼴 name 테이블의 `Version 1.07.4`와 일치합니다.
-- **원본 소스 제공 경로 (GPL v2 제3조)**: 수정하지 않은 1.07.4 업스트림 바이너리이므로 대응 소스는 1.07.4 원본 소스 배포본 그대로입니다.
-  - `liberation-fonts-1.07.4.tar.gz` (FontForge `.sfd` 소스 + 빌드 스크립트, 2,937,949 B, SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`) — Debian 소스 아카이브: https://deb.debian.org/debian/pool/main/f/fonts-liberation/fonts-liberation_1.07.4.orig.tar.gz
-  - 업스트림 저장소(1.07 계열): https://github.com/liberationfonts/liberation-1.7-fonts · 1.07.4 릴리스 커밋 `dbeb786b4ede1eaec2ec5cb8d3b75d21641e2a35` (저장소 기본 브랜치는 이후 1.07.5로 갱신됨)
-  - PDF.js 6.5.438 배포본: https://github.com/mozilla/pdf.js/tree/0a4153349dc473ba950fc17941c5ca7eda43c1de/external/standard_fonts
-  - 라이선스 안내: https://fedoraproject.org/wiki/Licensing:LiberationFontLicense
+- **대응 소스 직접 제공 (GPL v2 제3조 · 2026-12-29 완료)**: 수정하지 않은 1.07.4 업스트림 바이너리이므로 대응 소스는 1.07.4 원본 소스 배포본 그대로입니다. 업스트림에서 새로 내려받아 대조한 아카이브를 **같은 사이트의 `lib/sources/`**에 두고 직접 내려받을 수 있게 제공합니다.
+  - **자체 제공 파일**: `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` — https://workondevice.com/lib/sources/fonts-liberation_1.07.4.orig.tar.gz · **2,937,949 B** · SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406` (= `liberation-fonts-1.07.4.tar.gz` 업스트림 배포본을 그대로 보존한 Debian 소스 아카이브와 바이트 단위로 동일)
+  - **아카이브 내용**(최상위 `liberation-fonts-1.07.4/`): FontForge 원본 소스 `.sfd` 16개(`src/LiberationSans-{Regular,Bold,Italic,BoldItalic}.sfd` — 배포 TTF 4종의 대응 원본, `LiberationSansNarrow-*`·`LiberationSerif-*`·`LiberationMono-*` 포함) · 빌드 파일 `Makefile`(`VER = 1.07.4`)·`scripts/fontexport.pe`·`scripts/sfd2ttf.pe`·`scripts/ttf2sfd.pe` · 라이선스 원문 `License.txt`(Liberation 라이선스·예외)·`COPYING`(GPL v2 전문) · `AUTHORS`·`README`·`ChangeLog`·`TODO`
+  - **검증(2026-12-29)**: Debian 소스 아카이브에서 새로 내려받은 파일과 크기·SHA-256 일치 · `License.txt` + `COPYING`이 `lib/standard_fonts/LICENSE_LIBERATION`과 같은 전문(구분선과 안내 한 줄만 추가) · `.sfd` 4개 헤더 `Version: 1.07.4` · 배포 TTF 4개의 글리프 이름 681개가 모두 대응 `.sfd`에 존재 · 커밋·푸시 후 라이브 URL에서 HTTP 200 · 2,937,949 B · SHA-256 일치 확인. (FontForge가 없는 환경이라 `.sfd`→TTF 재빌드 비교는 하지 않음)
+  - **업스트림 참고 링크**: Debian 소스 아카이브 https://deb.debian.org/debian/pool/main/f/fonts-liberation/fonts-liberation_1.07.4.orig.tar.gz · 업스트림 저장소(1.07 계열) https://github.com/liberationfonts/liberation-1.7-fonts · 1.07.4 릴리스 커밋 `dbeb786b4ede1eaec2ec5cb8d3b75d21641e2a35` (저장소 기본 브랜치는 이후 1.07.5로 갱신됨) · PDF.js 6.5.438 배포본 https://github.com/mozilla/pdf.js/tree/0a4153349dc473ba950fc17941c5ca7eda43c1de/external/standard_fonts · 라이선스 안내 https://fedoraproject.org/wiki/Licensing:LiberationFontLicense
   - 상세 안내문: `lib/licenses/LiberationSans-SOURCE.md`
 - **문서 삽입 예외와 재배포의 구분**: 글꼴 예외 (a)는 이 글꼴을 사용해 만든 문서에 글꼴을 삽입해도 그 문서가 GPL v2 적용 대상이 되지 않는다는 뜻이며(사용자가 이 도구로 만든 PDF는 글꼴 때문에 GPL이 되지 않음), 사이트가 글꼴 파일 자체를 `lib/standard_fonts/`에 두고 **재배포**하는 것까지 면제하지는 않습니다. 그래서 라이선스 전문·저작권 고지·원본 소스 경로를 함께 제공하며, WorkOnDevice는 글꼴 파일을 수정하지 않았습니다.
 
@@ -125,6 +125,9 @@ grep -o "pdfjsVersion = [0-9.]*" lib/pdf.min.js
 grep -o "pdfjsBuild = [0-9a-f]*" lib/pdf.min.js
 # 라이선스 전문 존재 확인 (lib/licenses/ — pdf-lib 1.17.1 · PDF.js 6.5.438 · pako 1.0.11 · @pdf-lib/upng 1.0.1 · @pdf-lib/standard-fonts 1.0.0 · tslib 1.11.1 · LiberationSans 1.07.4 원본 소스 안내)
 ls lib/licenses lib/cmaps/LICENSE lib/standard_fonts/LICENSE_* lib/wasm/LICENSE_* lib/iccs/LICENSE
+# Liberation Sans 1.07.4 대응 소스(같은 사이트 직접 제공) 크기·SHA-256·내부 파일
+tar -tzf lib/sources/fonts-liberation_1.07.4.orig.tar.gz | head -20
+sha256sum lib/sources/fonts-liberation_1.07.4.orig.tar.gz
 # pako (MIT AND Zlib)·LiberationSans 원본 소스·사운드 미사용 표기 확인
 grep -n "MIT AND Zlib\|1.07.4\|사용 안 함" CREDITS_AND_RIGHTS.md about.html | head -20
 # 자체 검증(19개 페이지 + 404 + 15종 도구 + 오프라인 + 라이선스/문구 검사)
@@ -161,4 +164,4 @@ QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상�
 
 이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다.
 
-Liberation Sans의 원본 소스 링크는 외부 참고 경로이며, GPL v2 제3조 이행 완료의 증명이 아닙니다. `lib/licenses/LiberationSans-SOURCE.md` §5의 후속 조치를 확인하십시오. 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
+Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/sources/`에서 직접 제공**하도록 조치했습니다 — `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` (2,937,949 B · SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`, FontForge `.sfd` 원본 소스·`Makefile`·`scripts/`·`License.txt`·`COPYING` 포함). Debian 소스 아카이브·업스트림 저장소 링크는 외부 참고용으로 함께 두며, 라이브 다운로드(HTTP 200·크기·SHA-256 일치)로 확인했습니다(`lib/licenses/LiberationSans-SOURCE.md` §3·§5). 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
