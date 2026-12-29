@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-28 (캐시 버스팅 `20261228c`)
+최종 대조: 2026-12-29 (캐시 버스팅 `20261229a`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -10,7 +10,7 @@
 
 | 구성 요소 | 배포 파일 | 실제 버전 (파일에서 확인) | SHA-256 (앞 16자) | 라이선스 | 출처 | 라이선스 전문 위치 |
 |---|---|---|---|---|---|---|
-| **pdf-lib** | `lib/pdf-lib.esm.min.js` (523,374 B) | **1.17.1** (npm `pdf-lib-1.17.1.tgz`에서 설치한 ESM 브라우저 번들) | `e58dd9b7973ff564` | MIT | https://github.com/Hopding/pdf-lib | `lib/licenses/pdf-lib-LICENSE.md` |
+| **pdf-lib** | `lib/pdf-lib.esm.min.js` (525,149 B · 머리말에 MIT 고지 추가) | **1.17.1** (npm `pdf-lib-1.17.1.tgz`에서 설치한 ESM 브라우저 번들) | `99629f45a2359786` | MIT | https://github.com/Hopding/pdf-lib | `lib/licenses/pdf-lib-LICENSE.md` |
 | **PDF.js (pdfjs-dist)** | `lib/pdf.min.js` (474,284 B) | **6.5.438** · build `0a4153349` (`pdfjsVersion = 6.5.438`, `pdfjsBuild = 0a4153349`) | `3a88402882cfa3e7` | Apache-2.0 | https://github.com/mozilla/pdf.js | `lib/licenses/pdfjs-dist-LICENSE.txt` |
 | **PDF.js 워커** | `lib/pdf.worker.min.js` (1,271,915 B) | **6.5.438** · build `0a4153349` | `1e64c8240e54735e` | Apache-2.0 | https://github.com/mozilla/pdf.js | `lib/licenses/pdfjs-dist-LICENSE.txt` |
 
@@ -129,4 +129,28 @@ ls lib/licenses lib/cmaps/LICENSE lib/standard_fonts/LICENSE_* lib/wasm/LICENSE_
 grep -n "MIT AND Zlib\|1.07.4\|사용 안 함" CREDITS_AND_RIGHTS.md about.html | head -20
 # 자체 검증(19개 페이지 + 404 + 15종 도구 + 오프라인 + 라이선스/문구 검사)
 python3 test/verify.py
+```
+
+---
+
+## 7. 제3자 라이선스 고지 페이지 (2026-12-29, W-02)
+
+- 사용자에게 공개하는 라이선스 고지 페이지: **`/third-party-licenses.html`** (`https://workondevice.com/third-party-licenses.html`) — `sitemap.xml` 포함, `noindex` 없음, 20개 HTML 푸터의 6번째 링크 `오픈소스·제3자 라이선스`로 연결, 서비스 워커 `PRECACHE` 포함(오프라인 열람 가능).
+- 페이지에는 실제로 배포 중인 제3자 구성요소 **13항목**(pdf-lib 1.17.1 · PDF.js 6.5.438 본체/워커 · tslib 1.11.1 · pako 1.0.11 (MIT AND Zlib) · @pdf-lib/standard-fonts 1.0.0 · @pdf-lib/upng 1.0.1 · Adobe CMap · Foxit 표준 글꼴 · Liberation Sans 1.07.4 · JBIG2 WASM · OpenJPEG WASM · qcms WASM · ICC 프로파일)의 **이름·버전·배포 파일·저작권자·출처·라이선스**와 **라이선스 전문 16종**(`lib/licenses/`·`lib/cmaps/`·`lib/standard_fonts/`·`lib/wasm/`·`lib/iccs/` 원문 그대로)을 실었습니다.
+- **자체 구현(제3자 아님)**: ZIP(STORE)·CRC-32(JSZip 등 미사용), HWPX 변환기, HWP·HWPX→DOCX 엔진, QR 인코더, Diff·무손실 JSON 파서, 이미지 도구, 로고·아이콘·가상 샘플. 외부 웹폰트·CDN·아이콘 세트·오디오 없음.
+- **배포 파일 머리말 대조(2026-12-29)**
+  - `lib/pdf-lib.esm.min.js`: 맨 위에 pdf-lib 1.17.1 **MIT 저작권·허가 전문**(`Copyright (c) 2019 Andrew Dillon`)과 번들 내장 구성요소(tslib·pako·@pdf-lib/standard-fonts·@pdf-lib/upng) 목록을 추가했습니다. 바로 아래 기존 tslib의 **Apache-2.0 고지**(`Copyright (c) Microsoft Corporation`)는 원본 그대로 유지됩니다. 번들 코드 본문(`export{…}`)은 변경하지 않았으며 SHA-256·크기가 바뀌었습니다(위 1절 표).
+  - `lib/pdf.min.js`·`lib/pdf.worker.min.js`: 머리말 `@licstart` 블록에 **Apache-2.0 고지 + `Copyright 2024 Mozilla Foundation`**이 원본 그대로 남아 있음을 확인했습니다.
+  - 폴더별 라이선스 원문 파일(`lib/cmaps/LICENSE`, `lib/standard_fonts/LICENSE_FOXIT`·`LICENSE_LIBERATION`, `lib/wasm/LICENSE_*`, `lib/iccs/LICENSE`, `lib/licenses/*`)은 그대로 유지·배포되며 `/third-party-licenses.html`에서도 열람할 수 있습니다.
+- `about.html` 라이선스 섹션과 `README.md`·`sw.js`·`sitemap.xml`을 새 페이지와 맞췄습니다.
+
+## 8. 대조·검증 명령 (2026-12-29 추가)
+
+```bash
+# pdf-lib 머리말 MIT 고지 · PDF.js Apache-2.0 고지 · 번들 코드 본문 유지
+head -c 1200 lib/pdf-lib.esm.min.js
+head -c 400 lib/pdf.min.js; head -c 400 lib/pdf.worker.min.js
+grep -c "export{" lib/pdf-lib.esm.min.js
+# 라이선스 페이지 구성요소·전문
+grep -o '<details class="lic-details">' third-party-licenses.html | wc -l
 ```

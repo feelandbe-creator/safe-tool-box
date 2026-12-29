@@ -9,7 +9,7 @@
 //  · 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101)를 바탕으로 구현한 독립 도구이며
 //    한컴(Hancom) · 마이크로소프트(Microsoft)와 제휴·보증 관계가 없습니다.
 // =========================================================================
-import { parseZipEntries, parseXml, browserInflate } from './hwpx-converter.js?v=20261228c';
+import { parseZipEntries, parseXml, browserInflate } from './hwpx-converter.js?v=20261229a';
 
 export const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -73,6 +73,30 @@ function createReport() {
 }
 
 const DEFAULT_CP = { bold: false, italic: false, underline: false, sz: 0, color: '' };
+
+function cpStyleOf(cp) {
+  const c = cp || DEFAULT_CP;
+  return { b: !!c.bold, i: !!c.italic, u: !!c.underline, sz: c.sz || 0, color: c.color || '' };
+}
+
+/**
+ * 같은 글자 모양이 이어지면 텍스트 런 하나로 합칩니다.
+ * HWP 5.0은 글자 하나마다 글자 모양 위치가 기록되므로 그대로 두면 글자 단위로 런이
+ * 쪼개집니다(미리보기에서 <strong>공</strong><strong>백</strong>처럼 요소가 글자마다 생겨
+ * 복사·화면읽기 프로그램에서 공백이 사라지거나 단어 사이에 공백이 끼어 보임).
+ */
+function pushTextRun(runs, text, cp) {
+  const s = cleanText(text);
+  if (!s) return;
+  const st = cpStyleOf(cp);
+  const last = runs[runs.length - 1];
+  if (last && last.b === st.b && last.i === st.i && last.u === st.u
+      && (last.sz || 0) === st.sz && (last.color || '') === st.color) {
+    last.text += s;
+    return;
+  }
+  runs.push({ text: s, b: st.b, i: st.i, u: st.u, sz: st.sz, color: st.color });
+}
 
 function headingLevelFromStyle(name) {
   const n = cleanText(name || '').replace(/\s+/g, ' ').trim();
@@ -324,12 +348,7 @@ async function parseHwpxModel(bytes, report) {
     const pp = ctx.paraPrs.get(String(p.attrs.paraPrIDRef ?? ''));
     const align = pp ? (HWPX_ALIGN[String(pp.align || '').toUpperCase()] || null) : null;
     const runs = [];
-    const pushText = (text, cp) => {
-      const t = cleanText(text);
-      if (!t) return;
-      const c = cp || DEFAULT_CP;
-      runs.push({ text: t, b: !!c.bold, i: !!c.italic, u: !!c.underline, sz: c.sz || 0, color: c.color || '' });
-    };
+    const pushText = (text, cp) => { pushTextRun(runs, text, cp); };
     const flush = () => {
       while (runs.length && !runs[runs.length - 1].text) runs.pop();
       if (runs.some((r) => r.text)) out.push({ t: 'p', style: level, align, runs: runs.splice(0) });
@@ -759,12 +778,7 @@ async function parseHwpModel(bytes, report) {
     };
 
     const runs = [];
-    const pushRun = (t, pos) => {
-      const s = cleanText(t);
-      if (!s) return;
-      const cp = cpAt(pos);
-      runs.push({ text: s, b: !!cp.bold, i: !!cp.italic, u: !!cp.underline, sz: cp.sz || 0, color: cp.color || '' });
-    };
+    const pushRun = (t, pos) => { pushTextRun(runs, t, cpAt(pos)); };
     const flush = () => {
       while (runs.length && !runs[runs.length - 1].text) runs.pop();
       if (runs.some((r) => r.text)) out.push({ t: 'p', style: level, align: align === 'both' ? null : align, runs: runs.splice(0) });
@@ -1007,7 +1021,7 @@ export function buildDocxParts(model) {
 
   const emitTable = (tbl) => {
     const N = Math.max(1, tbl.cols);
-    const colW = Math.floor(contentW / N);
+    const colW = Math.max(1, Math.floor(contentW / N));
     const borders = '<w:tblBorders>'
       + '<w:top w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:left w:val="single" w:sz="4" w:space="0" w:color="808080"/>'
       + '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:right w:val="single" w:sz="4" w:space="0" w:color="808080"/>'
@@ -1024,7 +1038,7 @@ export function buildDocxParts(model) {
         const rs = cell.rs || 1; const cs = cell.cs || 1;
         for (let rr = r; rr < Math.min(rows.length, r + rs); rr++) {
           for (let cc = cell.c; cc < Math.min(N, cell.c + cs); cc++) {
-            cover.set(`${rr},${cc}`, { cell, start: rr === r && cc === cell.c, rs, cs });
+            cover.set(`${rr},${cc}`, { cell, c: cc, start: rr === r && cc === cell.c, rs, cs });
           }
         }
       }
@@ -1039,10 +1053,10 @@ export function buildDocxParts(model) {
           c++;
           continue;
         }
-        const span = Math.min(cv.cs, N - cv.c);
+        const span = Math.max(1, Math.min(cv.cs, N - cv.c));
         const tw = colW * span;
         let tcPr = `<w:tcW w:w="${tw}" w:type="dxa"/>`;
-        if (cv.cs > 1) tcPr += `<w:gridSpan w:val="${cv.cs}"/>`;
+        if (cv.cs > 1) tcPr += `<w:gridSpan w:val="${span}"/>`;
         if (cv.cell.rs > 1) tcPr += cv.start ? '<w:vMerge w:val="restart"/>' : '<w:vMerge/>';
         let inner = '';
         if (cv.start) {
@@ -1050,7 +1064,7 @@ export function buildDocxParts(model) {
           if (!inner) inner = '<w:p/>';
         } else inner = '<w:p/>';
         xml += `<w:tc><w:tcPr>${tcPr}</w:tcPr>${inner}</w:tc>`;
-        c = cv.cell.c + cv.cs > c ? cv.cell.c + cv.cs : c + 1;
+        c = cv.c + span > c ? cv.c + span : c + 1;
       }
       xml += '</w:tr>';
     }

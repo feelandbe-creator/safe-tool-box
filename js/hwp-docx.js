@@ -6,11 +6,11 @@
 //  - 외부 전송 없음: ZIP 해제·압축 해제는 브라우저 내장 DecompressionStream, 나머지는 순수 JS
 // =========================================================================
 
-import { convertToDocx } from './hwp-docx-engine.js?v=20261228c';
+import { convertToDocx } from './hwp-docx-engine.js?v=20261229a';
 import {
   downloadBlob, formatBytes, showToast, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, buildZipBlob, baseName, trackToolUse,
-} from './core.js?v=20261228c';
+} from './core.js?v=20261229a';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -137,7 +137,7 @@ function renderSummary(res) {
   const st = res.stats;
   const w = res.warnings || [];
   const total = w.reduce((a, x) => a + x.count, 0);
-  const kindLabel = res.kind === 'hwpx' ? 'HWPX (KS X 6101 OWPML)' : 'HWP 5.0 (구형 바이너리)';
+  const kindLabel = res.kind === 'hwpx' ? 'HWPX (KS X 6101 OWPML)' : 'HWP 5.0 (구형 바이너리 · 베타)';
   let html = '';
   html += `<div class="hd-sum-head"><strong>변환 결과 요약</strong><span>${esc(kindLabel)} · ${esc(state.srcName)}</span></div>`;
   html += '<ul class="hd-counts">'
@@ -149,9 +149,12 @@ function renderSummary(res) {
   if (total > 0) {
     html += `<div class="hd-omit warn" id="hd-omit-box"><strong>⚠️ 누락·단순화된 항목 ${total}건 — 결과를 꼭 확인해 주세요</strong><ul>`
       + w.map((x) => `<li><b>${esc(x.label)} ${x.count}건</b> — ${esc(x.reason)}</li>`).join('')
-      + '</ul></div>';
+      + '</ul><p class="hd-omit-foot">도구가 감지한 항목만 센 것입니다. 그 밖에도 원본과 줄바꿈·배치·서식이 다를 수 있으므로 제출 전에 확인해 주세요.</p></div>';
   } else {
-    html += '<div class="hd-omit ok" id="hd-omit-box">누락되거나 단순화된 항목이 없습니다.</div>';
+    html += '<div class="hd-omit ok" id="hd-omit-box">감지된 미지원 항목은 없습니다. 원본과 줄바꿈·배치·서식은 다를 수 있으므로 제출 전에 확인해 주세요.</div>';
+  }
+  if (res.kind === 'hwp') {
+    html += '<div class="hd-beta" id="hd-beta-note"><b>베타 기능</b> — 구형 HWP(5.0 바이너리) 변환은 텍스트·기본 표·그림 위주로만 지원합니다. 감지하지 못한 서식·배치 차이가 있을 수 있으니 제출 전에 결과를 확인해 주세요.</div>';
   }
   els.summary.innerHTML = html;
 }
@@ -172,8 +175,17 @@ function renderPreview(model) {
     for (const b of blocks || []) {
       if (count >= MAX) { hidden.n++; continue; }
       if (b.t === 'p') {
-        const inner = (b.runs || []).map((r) => {
-          let t = esc(r.text).replace(/\n/g, '<br>').replace(/\t/g, '&nbsp;&nbsp;');
+        // 같은 글자 모양이 이어지는 런은 하나로 합칩니다 — 글자마다 <strong> 요소가 생기면 복사·화면읽기에서 공백이 깨져 보입니다.
+        const merged = [];
+        for (const r of b.runs || []) {
+          const t = r.text || '';
+          if (!t) continue;
+          const last = merged[merged.length - 1];
+          if (last && !!last.b === !!r.b && !!last.i === !!r.i && !!last.u === !!r.u) last.text += t;
+          else merged.push({ text: t, b: !!r.b, i: !!r.i, u: !!r.u });
+        }
+        const inner = merged.map((r) => {
+          let t = esc(r.text).replace(/\n/g, '<br>').replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
           if (!t) return '';
           if (r.u) t = `<u>${t}</u>`;
           if (r.i) t = `<em>${t}</em>`;
@@ -242,9 +254,9 @@ function downloadDocx() {
     ok: true,
     title: `Word 문서 저장 준비 완료 · ${state.outName}`,
     meta: `원본 ${formatBytes(state.fileSize)} → DOCX ${formatBytes(state.docxBlob.size)} · 문단 ${state.stats.paragraphs}개 · 표 ${state.stats.tables}개 · 이미지 ${state.stats.images}개`
-      + (warnTotal ? ` · 누락·단순화 ${warnTotal}건(위 요약 참고)` : ' · 누락·단순화 0건')
+      + (warnTotal ? ` · 누락·단순화 ${warnTotal}건(위 요약 참고)` : ' · 감지된 미지원 항목 0건')
       + ' · 서버 전송 없음',
-    note: '워드·한컴오피스·구글 문서에서 열어 확인해 주세요.',
+    note: '워드·한컴오피스·구글 문서에서 열어 확인해 주세요. 감지되지 않은 서식·배치 차이가 있을 수 있습니다.',
     actions: [
       { label: '⬇ .docx 다시 다운로드', primary: true, onClick: () => downloadBlob(state.docxBlob, state.outName) },
     ],

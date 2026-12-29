@@ -5,13 +5,13 @@
 //    pdf-lib로 새 PDF를 만듭니다. → 원본 텍스트 레이어가 남지 않는 '영구 마스킹'.
 // =========================================================================
 
-import { PDFDocument } from '../lib/pdf-lib.esm.min.js';
+import { PDFDocument, PDFName } from '../lib/pdf-lib.esm.min.js';
 import {
   openPdf, formatBytes, baseName, readFileAsBytes, downloadBlob, clamp, raf,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
-} from './core.js?v=20261228c';
+} from './core.js?v=20261229a';
 
 const EXPORT_MAX_SCALE = 2.5;      // 72dpi 기준 2.5배 → 약 180dpi 고해상도
 const EXPORT_MAX_DIM = 4200;       // 큰 페이지(포스터 등)에서도 메모리를 지키기 위한 상한(px)
@@ -593,13 +593,30 @@ async function renderFlattenedPage(pg) {
   return { bytes, pageW, pageH };
 }
 
-/** 저장된 마스킹 PDF를 실제로 다시 열어 검증합니다 — 텍스트 추출 글자 수 · 메타데이터. */
-async function verifyMaskedPdf(bytes, maskTotal) {
-  const rep = { textChars: null, textOk: false, error: '', masks: maskTotal, metaRemoved: false, meta: null, pageCount: 0 };
+/** PDF 이름/필터 값을 문자열로 비교하기 위한 도우미 */
+function pdfNameStr(obj) {
+  if (!obj) return '';
+  try { return obj.asString ? obj.asString() : String(obj); } catch (_) { return String(obj); }
+}
+
+/**
+ * 저장된 마스킹 PDF를 실제로 다시 열어 자동으로 검사할 수 있는 항목만 검사합니다.
+ *  · 검사함: 본문 텍스트 레이어(PDF.js 글자 추출) · 페이지 수 · 페이지마다 임베드 이미지 1개 · 글꼴 0 · 주석 0 · 첨부 0 · 문서 정보 메타데이터
+ *  · 검사하지 않음: 가림 영역이 실제로 화면에서 덮였는지 · 가림 밖 개인정보 · 모자이크·블러의 원본 복원 가능성
+ *    (화면상 검게 보인다는 이유만으로 안전을 판정하지 않습니다)
+ */
+async function verifyMaskedPdf(bytes, maskTotal, expectedPages) {
+  const rep = {
+    textChars: null, textOk: false, error: '',
+    masks: maskTotal, expectedPages: expectedPages || 0,
+    pageCount: 0, pdfjsPages: 0, imagePages: 0, jpgPages: 0, noImagePages: 0, extraImagePages: 0,
+    fontCount: 0, annotCount: 0, attachmentCount: 0,
+    metaRemoved: false, meta: null, creator: '', producer: '', structureError: '',
+  };
   try {
     const pdf = await openPdf(bytes.slice());
     try {
-      rep.pageCount = pdf.numPages;
+      rep.pdfjsPages = pdf.numPages;
       let chars = 0;
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
@@ -618,23 +635,77 @@ async function verifyMaskedPdf(bytes, maskTotal) {
   }
   try {
     const doc = await PDFDocument.load(bytes.slice(), { ignoreEncryption: true, updateMetadata: false });
+    const pages = doc.getPages();
+    rep.pageCount = pages.length;
+    const NAME_SUBTYPE = PDFName.of('Subtype');
+    const NAME_FILTER = PDFName.of('Filter');
+    const NAME_XOBJECT = PDFName.of('XObject');
+    const NAME_FONT = PDFName.of('Font');
+    const NAME_ANNOTS = PDFName.of('Annots');
+    const NAME_NAMES = PDFName.of('Names');
+    const NAME_EMBEDDED = PDFName.of('EmbeddedFiles');
+    const NAME_AF = PDFName.of('AF');
+    for (const page of pages) {
+      const node = page.node;
+      let res = null;
+      try { res = node.Resources() || null; } catch (_) { res = null; }
+      let images = 0; let jpgs = 0;
+      try {
+        const xo = res ? res.lookup(NAME_XOBJECT) : null;
+        if (xo && typeof xo.keys === 'function') {
+          for (const k of xo.keys()) {
+            const obj = xo.lookup(k);
+            const dict = obj && obj.dict ? obj.dict : obj;
+            if (dict && typeof dict.get === 'function' && pdfNameStr(dict.get(NAME_SUBTYPE)) === '/Image') {
+              images += 1;
+              if (pdfNameStr(dict.get(NAME_FILTER)).includes('DCTDecode')) jpgs += 1;
+            }
+          }
+        }
+      } catch (_) { /* 구조를 읽지 못하면 아래 결과에서 미확인으로 표시 */ }
+      if (images === 1) rep.imagePages += 1;
+      else if (images === 0) rep.noImagePages += 1;
+      else rep.extraImagePages += 1;
+      if (jpgs >= 1) rep.jpgPages += 1;
+      try {
+        const fonts = res ? res.lookup(NAME_FONT) : null;
+        if (fonts && typeof fonts.keys === 'function') rep.fontCount += fonts.keys().length;
+      } catch (_) { /* ignore */ }
+      try {
+        const annots = node.lookup(NAME_ANNOTS);
+        if (annots && typeof annots.size === 'function') rep.annotCount += annots.size();
+        else if (Array.isArray(annots)) rep.annotCount += annots.length;
+      } catch (_) { /* ignore */ }
+    }
+    try {
+      const catalog = doc.catalog;
+      const names = catalog.lookup(NAME_NAMES);
+      const emb = names ? names.lookup(NAME_EMBEDDED) : null;
+      const af = catalog.lookup(NAME_AF);
+      if (emb) rep.attachmentCount += 1;
+      if (af && typeof af.size === 'function') rep.attachmentCount += af.size();
+      else if (Array.isArray(af)) rep.attachmentCount += af.length;
+    } catch (_) { /* ignore */ }
     const meta = {
       title: doc.getTitle() || '', author: doc.getAuthor() || '', subject: doc.getSubject() || '', keywords: doc.getKeywords() || '',
       creator: doc.getCreator() || '', producer: doc.getProducer() || '',
     };
     rep.meta = meta;
-    // 원본의 제목·작성자·주제·키워드가 없고, 원본 도구(ReportLab·Local PDF Shield 등)의 흔적도 없어야 ‘제거됨’입니다.
+    rep.creator = meta.creator;
+    rep.producer = meta.producer;
+    // 원본의 제목·작성자·주제·키워드가 없고, 원본 도구(ReportLab·Local PDF Shield 등)의 흔적도 없어야 ‘원본 메타데이터 없음’입니다.
     rep.metaRemoved = !meta.title && !meta.author && !meta.subject && !meta.keywords
       && !/Local PDF Shield|ReportLab|anonymous/i.test(`${meta.creator} ${meta.producer}`);
   } catch (err) {
     console.error(err);
     rep.error = rep.error || String(err?.message || err || '메타데이터 확인 오류');
+    rep.structureError = String(err?.message || err || '구조 확인 오류');
     rep.metaRemoved = false;
   }
   return rep;
 }
 
-/** 결과 카드 안에 ‘저장된 PDF 검증 리포트’ 박스를 그립니다. */
+/** 결과 카드 안에 ‘저장된 PDF 자동 확인 결과’ 박스를 그립니다 — 검사한 항목과 검사하지 않은 항목을 나눠 보여 줍니다. */
 function renderMaskReport(rep) {
   if (!els?.result) return;
   const old = els.result.querySelector('#mask-report');
@@ -645,8 +716,13 @@ function renderMaskReport(rep) {
   box.setAttribute('role', 'status');
   const title = document.createElement('strong');
   title.className = 'mask-report-title';
-  title.textContent = '저장된 PDF 검증 리포트';
+  title.textContent = '저장된 PDF 자동 확인 결과';
   box.appendChild(title);
+
+  const sub1 = document.createElement('span');
+  sub1.className = 'mask-report-sub';
+  sub1.textContent = '✔ 자동으로 확인한 항목';
+  box.appendChild(sub1);
   const ul = document.createElement('ul');
   ul.className = 'mask-report-list';
   const add = (k, v, ok) => {
@@ -655,16 +731,46 @@ function renderMaskReport(rep) {
     li.textContent = `${k}: ${v}`;
     ul.appendChild(li);
   };
-  if (rep.textOk) add('텍스트 추출', `${rep.textChars}자 (이미지 평탄화 완료)`, true);
-  else if (rep.textChars == null) add('텍스트 추출', `확인하지 못했습니다${rep.error ? ` — ${rep.error}` : ''}`, false);
-  else add('텍스트 추출', `${rep.textChars}자 — 텍스트가 남아 있어 평탄화를 확인해 주세요`, false);
-  add('가림 영역', `${rep.masks}곳 적용`, true);
-  add('메타데이터', rep.metaRemoved ? '제거됨' : '제거되지 않음 — 원본 메타데이터가 남아 있습니다', rep.metaRemoved);
+  if (rep.textOk) add('텍스트 레이어', '0자 — PDF.js로 전 페이지 글자 추출 결과 없음 (선택·복사·검색 가능한 본문 텍스트 없음)', true);
+  else if (rep.textChars == null) add('텍스트 레이어', `확인하지 못했습니다${rep.error ? ` — ${rep.error}` : ''}`, false);
+  else add('텍스트 레이어', `${rep.textChars}자 — 글자가 남아 있어 평탄화를 확인해 주세요`, false);
+
+  const pagesSame = rep.pageCount > 0 && rep.pdfjsPages === rep.pageCount
+    && (!rep.expectedPages || rep.pageCount === rep.expectedPages);
+  add('페이지 수', pagesSame
+    ? `원본 ${rep.expectedPages || rep.pageCount}쪽 → 결과 ${rep.pageCount}쪽 (누락 없음)`
+    : `원본 ${rep.expectedPages || '?'}쪽 → 결과 ${rep.pageCount || '?'}쪽 — 쪽 수가 달라 확인이 필요합니다`, pagesSame);
+
+  const flatOk = rep.pageCount > 0 && rep.imagePages === rep.pageCount && rep.noImagePages === 0 && rep.extraImagePages === 0 && rep.fontCount === 0;
+  add('페이지 평탄화', flatOk
+    ? `전 페이지 ${rep.pageCount}쪽에 이미지 1개씩(JPEG ${rep.jpgPages}쪽) · 글꼴 0개`
+    : `이미지 1개인 쪽 ${rep.imagePages}/${rep.pageCount} · 이미지 없음 ${rep.noImagePages}쪽 · 이미지 여러 개 ${rep.extraImagePages}쪽 · 글꼴 ${rep.fontCount}개 — 구조를 다시 확인해 주세요`, flatOk);
+
+  const cleanOk = rep.annotCount === 0 && rep.attachmentCount === 0;
+  add('주석·첨부', `주석 ${rep.annotCount}개 · 첨부 파일 ${rep.attachmentCount}개`, cleanOk);
+  add('가림 영역', `${rep.masks}곳 적용 — 페이지 안(0~1)에 있는 유효한 영역만 반영`, rep.masks > 0);
+  add('문서 정보(메타데이터)', rep.metaRemoved
+    ? '원본 제목·작성자·주제·키워드 없음 (작성 도구 WorkOnDevice만 기록)'
+    : '원본 메타데이터가 남아 있습니다 — 확인이 필요합니다', rep.metaRemoved);
   box.appendChild(ul);
+
+  const sub2 = document.createElement('span');
+  sub2.className = 'mask-report-sub warn';
+  sub2.textContent = '! 자동으로 확인하지 않은 항목 — 직접 확인해 주세요';
+  box.appendChild(sub2);
+  const skip = document.createElement('ul');
+  skip.className = 'mask-report-list skip';
+  const addSkip = (t) => { const li = document.createElement('li'); li.textContent = t; skip.appendChild(li); };
+  addSkip('가린 곳이 실제로 모두 덮였는지와 가림 영역 밖에 개인정보가 더 없는지 — ‘🔍 크게 확인’이나 PDF 뷰어로 눈으로 확인');
+  addSkip('모자이크·블러로 가린 글자의 원본 복원 가능성 — 시각적 가림이며 원본 픽셀 단서가 남을 수 있음');
+  addSkip('가림 영역 밖의 글자·표·도장·서명 — 평탄화는 원본을 통째로 이미지로 굽기 때문에 가리지 않은 내용은 이미지에 그대로 남음');
+  addSkip('이미지 안에 흐릿하게 남은 정보나 외부 복원 도구로 되살릴 수 있는지 여부');
+  box.appendChild(skip);
+
   const note = document.createElement('p');
   note.className = 'mask-report-note';
-  const pc = rep.pageCount ? `${rep.pageCount}쪽을` : '파일을';
-  note.textContent = `저장된 PDF ${pc} 방금 다시 열어 직접 확인한 결과입니다. 텍스트 레이어가 없어 글자 검색·복사가 되지 않으며, 원본의 제목·작성자·주제·키워드 메타데이터는 새 PDF에 남아 있지 않습니다.`;
+  const pc = rep.pageCount ? `${rep.pageCount}쪽` : '파일';
+  note.textContent = `저장된 PDF ${pc}을 방금 다시 열어 PDF.js(본문 글자)와 pdf-lib(페이지·이미지·주석·첨부·문서 정보)로 자동 검사한 결과입니다. 위 ‘자동으로 확인하지 않은 항목’은 보장하지 않으므로 제출 전에 화면에서 가린 곳을 한 번 더 확인해 주세요. 텍스트 레이어가 없어 글자 검색·복사와 스크린리더 접근성 기능은 원본과 달라집니다.`;
   box.appendChild(note);
   els.result.appendChild(box);
 }
@@ -717,7 +823,7 @@ async function exportMasked() {
     renderResult(els.result, {
       ok: true,
       title: `영구 마스킹 완료 · ${total}페이지`,
-      meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${maskTotal}곳 · 모든 페이지 이미지 평탄화(텍스트 레이어 제거됨)`,
+      meta: `${filename} · 원본 ${formatBytes(state.size)} → ${formatBytes(blob.size)} · 가림 ${maskTotal}곳 · 전 페이지 이미지 평탄화(본문 텍스트 레이어 없음 — 원본과 용량·접근성이 달라질 수 있음)`,
       preview: [{ name: filename, blob, type: 'application/pdf' }],
       previewNote: '‘🔍 크게 확인’으로 모든 페이지의 가린 곳을 확인한 뒤 ‘⬇ .pdf 다운로드’를 누르세요. ‘다음 단계로 바로 이어가기’는 다운로드 없이 바로 다음 도구로 넘깁니다.',
       actions: [
@@ -725,11 +831,11 @@ async function exportMasked() {
       ],
     });
 
-    // 20261228c: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    // 20261229a: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
 
     // 저장된 마스킹 PDF를 방금 다시 열어 실제로 검증한 뒤, 결과 화면에 검증 리포트 박스를 붙입니다.
     updateBusy('저장된 PDF를 다시 열어 검증하는 중…', 0.98);
-    const rep = await verifyMaskedPdf(outBytes, maskTotal);
+    const rep = await verifyMaskedPdf(outBytes, maskTotal, total);
     // 검증을 기다리는 동안 가림 영역이 그대로이고 0곳이 아닐 때만 결과 리포트·이어받기를 엽니다.
     if (state === myState && countValidMasks() === maskTotal && maskTotal > 0) {
       renderMaskReport(rep);
