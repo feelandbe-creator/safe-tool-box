@@ -157,8 +157,8 @@ grep -o '<details class="lic-details">' third-party-licenses.html | wc -l
 
 ## 추가 검토 — 2026-12-29
 
-QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내
+QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내: https://www.qrcode.com/ko/faq.html
 
-상표 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. https://www.qrcode.com/ko/faq.html
+이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다.
 
 Liberation Sans의 원본 소스 링크는 외부 참고 경로이며, GPL v2 제3조 이행 완료의 증명이 아닙니다. `lib/licenses/LiberationSans-SOURCE.md` §5의 후속 조치를 확인하십시오. 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
