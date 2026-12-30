@@ -7,11 +7,11 @@
 //    XML 파싱·Markdown 변환은 순수 JavaScript.
 // =========================================================================
 
-import { hwpxToMarkdown } from './hwpx-converter.js?v=20261229c';
+import { hwpxToMarkdown } from './hwpx-converter.js?v=20261230a';
 import {
   downloadBlob, formatBytes, showToast, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, trackToolUse,
-} from './core.js?v=20261229c';
+} from './core.js?v=20261230a';
 
 let els = null;
 let currentName = 'document';

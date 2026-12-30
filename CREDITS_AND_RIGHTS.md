@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-29 (캐시 버스팅 `20261229c`)
+최종 대조: 2026-12-29 (캐시 버스팅 `20261230a`)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -115,13 +115,14 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 - 도구의 기능 아이디어(PDF 병합·마스킹·워터마크 등)는 일반적인 기능이며, 화면·코드·문구·아이콘은 자체 구현입니다.
 - `WorkOnDevice`는 이 사이트의 브랜드명입니다. 상표 출원·충돌 조사는 별도로 진행하지 않았습니다.
 - 이전 브랜드(`세이프 로컬 툴` / `Safe Local Tool` / `safelocaltool.com`)는 2026-12-20에 중단·제거했으며, 현재 배포 파일에 남아 있지 않습니다.
+- 크롬 확장프로그램 이름은 2026-12-30 운영자 결정으로 바꿨습니다(구 이름 → **`FocusOnDevice`(집중 모드 · 웹페이지 메모)**). 같은 이름의 다른 확장프로그램이 이미 웹스토어에 있어 혼동을 피하려는 것입니다. Chrome 웹스토어 확장 ID(`flehcglpifemjioldhfknmldadenkigb`)와 사이트 URL 경로는 그대로 유지하며, 확장 소스·스토어 패키지는 v1.1.0으로 올렸습니다. 저장 키(`fn_*`)도 유지해 기존 사용자의 메모·설정이 그대로 남습니다.
 
 ---
 
 ## 4-1. 제3자 서비스·기관과의 관계 (제휴·보증·공식 앱 아님)
 
 - WorkOnDevice는 개인 운영자가 만든, **어떤 회사·기관·서비스와도 제휴·보증 관계가 없는 독립 도구**입니다. 이 사이트에서 이름이 언급되거나 파일 형식·기능이 관련된 **어떤 회사·기관·서비스와도 제휴·보증·공식 앱 관계가 없습니다** — Google(AdSense·Chrome 웹스토어), GitHub, Cloudflare, NAVER(메일), 한글과컴퓨터(HWP·HWPX), Microsoft(Excel·Word), Adobe(PDF), Mozilla(PDF.js), OpenAI(ChatGPT), Anthropic(Claude), Notion, Obsidian, 각국 정부·공공기관 등.
-- 서비스·제품 이름과 상표는 각 권리자의 소유이며 기능 설명을 위해 사실대로 언급할 목적으로만 사용합니다. ChatGPT는 OpenAI의, Claude는 Anthropic의, Notion은 Notion Labs의, Obsidian은 Obsidian의 상표 또는 등록상표입니다. 크롬 확장프로그램(『로컬 PDF 안심 편집기』·『FocusNote』)은 WorkOnDevice가 직접 제작해 Chrome 웹스토어에 게시하는 독립 앱이며 Google 또는 다른 회사의 공식 앱이 아닙니다.
+- 서비스·제품 이름과 상표는 각 권리자의 소유이며 기능 설명을 위해 사실대로 언급할 목적으로만 사용합니다. ChatGPT는 OpenAI의, Claude는 Anthropic의, Notion은 Notion Labs의, Obsidian은 Obsidian의 상표 또는 등록상표입니다. 크롬 확장프로그램(『로컬 PDF 안심 편집기』·『FocusOnDevice』)은 WorkOnDevice가 직접 제작해 Chrome 웹스토어에 게시하는 독립 앱이며 Google 또는 다른 회사의 공식 앱이 아닙니다.
 - 공개 고지 위치: `about.html`의 `#notice`("제휴·보증 고지 (공식 앱 아님)") 섹션, `index.html`의 `#why`(안심 원리) 섹션 문단, `contact.html`의 "제휴 여부" 행.
 - 개인정보 최소화: `about.html`·`privacy.html`에는 운영자 이름(`박정준`)과 공개 문의 이메일(`j2doc@naver.com`)만 표시하며 주소·전화번호는 싣지 않습니다. `contact.html`에는 2026-12-19에 정한 공개 운영 주소(`세종시 고운서길7 골드프라자`, 상세 호수 없음)만 표시합니다.
 
@@ -202,5 +203,5 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **영어 병기 섹션 라벨 한국어화**: 홈(`index.html`)의 섹션 라벨 5개를 한국어만 남겼습니다 — 도구 15종 · WorkOnDevice만의 강점 · 크롬 확장프로그램 · 안심 원리 · 사용법과 자주 묻는 질문. 전 21개 HTML에서 영어 병기 섹션 라벨 0건.
 - **상표·비제휴 고지**: `about.html` `#notice` 목록에 OpenAI(ChatGPT)·Anthropic(Claude)·Notion·Obsidian을 추가하고 ChatGPT·Claude·Notion·Obsidian 상표 문장을 보완했습니다. `index.html` `#why`(안심 원리) 섹션에 "어떤 회사·기관·서비스와도 제휴·보증 관계가 없는 독립 도구" 문단을 추가했고 `about.html` 소개 문단에도 같은 표현을 넣었습니다. `qr-generator.html`의 DENSO WAVE INCORPORATED 등록상표 안내(기존)는 그대로 유지합니다.
 - **제작 기록 위치**: §3에 "제작·확인 기록 위치 (2026-12-29 정리)" 표를 추가하고, `about.html` 라이선스 표의 로고·아이콘·샘플 두 행과 `third-party-licenses.html`의 미해소 출처 표기를 `제작·확인 기록: CREDITS_AND_RIGHTS.md §3`으로 정리했습니다.
-- **조사 항목(변경 없음)**: 확장프로그램 `FocusNote`·`로컬 PDF 안심 편집기(Local PDF Shield)` 동명 확인과 운영자 실명·개인 이메일 노출 축소는 후보만 조사해 보고했고, 사이트·확장프로그램 이름과 운영자 표기는 바꾸지 않았습니다.
+- **조사 항목(조사 시점 변경 없음 → 2026-12-30 개명)**: 확장프로그램 동명 확인(같은 이름의 다른 Chrome 확장프로그램 존재)과 운영자 실명·개인 이메일 노출 축소는 후보만 조사해 보고했고, 조사 시점에는 사이트·확장프로그램 이름과 운영자 표기를 바꾸지 않았습니다. 이어 2026-12-30 운영자 결정으로 확장프로그램 이름만 `FocusOnDevice (집중 모드 · 웹페이지 메모)`로 변경했습니다(운영자 표기·URL 경로·확장 ID·저장 키는 유지).
 - **유지**: 홈 헤드라인·헤더 슬로건·홈 히어로 `.hero-note`("(광고·방문 통계 스크립트 요청은 별도)")·라이선스 16종·Liberation Sans 대응 소스와 SHA-256·마스킹 페이지 광고 스크립트 제외·모자이크 한계 고지.
