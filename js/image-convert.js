@@ -476,6 +476,8 @@ async function runConvert() {
       zipName,
       actions,
     });
+    // 20261231a: 완료 결과 카드를 화면 가운데로 가져와, 화면 하단 안내바(토스트)가 결과·버튼을 가리지 않게 합니다.
+    try { els.result.scrollIntoView({ block: 'center' }); } catch (_) { /* scrollIntoView 미지원 환경 무시 */ }
     showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드 시작`, 1800);
     trackToolUse('image-convert');
   } catch (err) {
