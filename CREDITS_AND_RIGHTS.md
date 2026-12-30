@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-31 (캐시 버스팅 `20261231a` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
+최종 대조: 2026-12-31 (캐시 버스팅 `20261231b` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -180,7 +180,7 @@ grep -o '<details class="lic-details">' third-party-licenses.html | wc -l
 
 QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내: https://www.qrcode.com/ko/faq.html
 
-이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다. (2026-12-31 `20261231a`: `qr-generator.html` 본문 하단·푸터 바로 위에도 같은 상표 안내를 병기했습니다.)
+이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다. (2026-12-31 `20261231b`: `qr-generator.html` 본문 하단·푸터 바로 위에도 같은 상표 안내를 병기했습니다.)
 
 Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/sources/`에서 직접 제공**하도록 조치했습니다 — `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` (2,937,949 B · SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`, FontForge `.sfd` 원본 소스·`Makefile`·`scripts/`·`License.txt`·`COPYING` 포함). Debian 소스 아카이브·업스트림 저장소 링크는 외부 참고용으로 함께 두며, 라이브 다운로드(HTTP 200·크기·SHA-256 일치)로 확인했습니다(`lib/licenses/LiberationSans-SOURCE.md` §3·§5). 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
 
@@ -206,7 +206,7 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **조사 항목(조사 시점 변경 없음 → 2026-12-30 개명)**: 확장프로그램 동명 확인(같은 이름의 다른 Chrome 확장프로그램 존재)과 운영자 실명·개인 이메일 노출 축소는 후보만 조사해 보고했고, 조사 시점에는 사이트·확장프로그램 이름과 운영자 표기를 바꾸지 않았습니다. 이어 2026-12-30 운영자 결정으로 확장프로그램 이름만 `FocusOnDevice (집중 모드 · 웹페이지 메모)`로 변경했습니다(운영자 표기·URL 경로·확장 ID·저장 키는 유지).
 - **유지**: 홈 헤드라인·헤더 슬로건·홈 히어로 `.hero-note`("(광고·방문 통계 스크립트 요청은 별도)")·라이선스 16종·Liberation Sans 대응 소스와 SHA-256·마스킹 페이지 광고 스크립트 제외·모자이크 한계 고지.
 
-## 추가 검토 — 2026-12-31 (캐시 버스팅 `20261231a` · 모바일 완성도 P0~P2 + 권리 보완)
+## 추가 검토 — 2026-12-31 (캐시 버스팅 `20261231b` · 모바일 완성도 P0~P2 + 권리 보완)
 
 - **문서**: [docs/asset-provenance.md](docs/asset-provenance.md)(로고·아이콘·샘플 제작 기록) · [docs/license-audit-2026-12-31.md](docs/license-audit-2026-12-31.md)(라이선스 최종 대조표) · [docs/trademark-wording-audit-2026-12-31.md](docs/trademark-wording-audit-2026-12-31.md)(상표 사용 문구 점검) · [docs/trademark-registry-check-2026-12-31.md](docs/trademark-registry-check-2026-12-31.md)(KIPRIS·USPTO·WIPO 직접 조회 기록).
 - **자산 제작 기록**: 인라인 SVG 아이콘 151개 인스턴스 · 고유 SVG 34종 · 고유 기본 도형 92종(전부 HTML 안에 직접 작성한 stroke SVG · 출처 불명확 0건) · 로고/파비콘/PWA 아이콘 4파일(2026-12-25 AI 이미지 생성 시안 3종 중 운영자 선택 1안을 바탕으로 파비콘은 자체 SVG로 작성, PNG 3종은 Pillow LANCZOS 리샘플) · 가상 샘플 8종(`work/make_site_samples.py`·`work/hwpx-src`·`work/hwpd/gen_samples.py`). 개별 아이콘 작성 일자만 `기록 없음`.

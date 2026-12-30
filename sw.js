@@ -7,7 +7,7 @@
 // =========================================================================
 'use strict';
 
-const VERSION = '20261231a';
+const VERSION = '20261231b';
 const CACHE_PREFIX = 'workondevice-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -290,7 +290,7 @@ function cacheKeyFor(request) {
   return u.href;
 }
 
-// 20261231a: 정적 자산 캐시 키에 버전 쿼리(?v=)를 그대로 둡니다.
+// 20261231b: 정적 자산 캐시 키에 버전 쿼리(?v=)를 그대로 둡니다.
 //   이전에는 쿼리를 떼고 경로만으로 캐시를 찾아서, 새 배포 직후 예전 서비스 워커가
 //   새 HTML이 요청한 새 버전 스크립트(?v=새 버전)에 예전 캐시의 구버전 스크립트를 돌려줄 수 있었습니다.
 //   (예: PDF 마스킹 ‘가림 0곳 저장 잠금’ 이전 스크립트가 계속 실행됨)

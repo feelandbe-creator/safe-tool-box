@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, raf,
   fetchSampleFile, friendlyError, throwIfBusyCancelled, downloadZip, trackToolUse,
-} from './core.js?v=20261231a';
+} from './core.js?v=20261231b';
 
 const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', label: 'WebP' },
@@ -25,7 +25,7 @@ let els = null;
 let state = null;   // { items: Item[], running: boolean, fmt: 'webp'|'png'|'jpg' }
 let itemSeq = 0;
 
-// 20261231a: 일부 WebKit·사파리·구형 브라우저는 canvas.toBlob(canvas, 'image/webp')를 요청해도
+// 20261231b: 일부 WebKit·사파리·구형 브라우저는 canvas.toBlob(canvas, 'image/webp')를 요청해도
 //  WebP 대신 PNG를 돌려줍니다. 시작할 때 실제로 WebP 저장이 되는지 확인해 지원하지 않으면
 //  기본 출력 형식을 PNG로 자동 전환하고 이유를 안내합니다.
 let webpEncodeOk = true;
@@ -476,7 +476,7 @@ async function runConvert() {
       zipName,
       actions,
     });
-    // 20261231a: 완료 결과 카드를 화면 가운데로 가져와, 화면 하단 안내바(토스트)가 결과·버튼을 가리지 않게 합니다.
+    // 20261231b: 완료 결과 카드를 화면 가운데로 가져와, 화면 하단 안내바(토스트)가 결과·버튼을 가리지 않게 합니다.
     try { els.result.scrollIntoView({ block: 'center' }); } catch (_) { /* scrollIntoView 미지원 환경 무시 */ }
     showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드 시작`, 1800);
     trackToolUse('image-convert');
