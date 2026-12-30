@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-29 (캐시 버스팅 `20261230b`)
+최종 대조: 2026-12-31 (캐시 버스팅 `20261231a` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -85,7 +85,7 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 | 로고(헤더·사이드바·푸터) | 19개 HTML의 `.logo-mark` 안 `assets/favicon.svg` 이미지(1안 벡터) | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠) — 파비콘과 같은 파일 (외부 아이콘 세트·이미지 사용 없음) |
 | 파비콘 | `assets/favicon.svg` | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠)을 64×64 벡터로 구성 |
 | PWA 아이콘 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | WorkOnDevice 자체 제작 시안 1안(`icon-wod-1.png`, 1024×1024)에서 Pillow `LANCZOS`로 리샘플링 생성 |
-| 도구 카드·사이드바 아이콘 | 19개 HTML 내 인라인 SVG | WorkOnDevice 자체 제작 |
+| 도구 카드·사이드바 아이콘 | 21개 HTML 내 인라인 SVG 151개 인스턴스 · 고유 SVG 34종 · 고유 기본 도형 92종 | WorkOnDevice 자체 제작 — 자산별 제작 방식·원본 경로·제작일(개별 일자 기록 없음)은 `docs/asset-provenance.md` |
 | 웹사이트 글꼴 | 없음 (외부 웹폰트 미로드) | 방문 기기의 시스템 글꼴 스택(`Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, `Malgun Gothic` 등) 사용 |
 | PDF 워터마크 글자 | 저장 시에만 방문 기기의 시스템 한글 글꼴로 캔버스에 그림 | 별도 폰트 파일 배포 없음 |
 | 가상 샘플 파일 | `samples/sample-application.pdf`, `sample-notice.pdf`, `sample-id-card.png`, `sample-photo.jpg`, `sample-scan.jpg`, `sample-logo.png`, `sample.hwpx`, `sample.hwp` | WorkOnDevice 자체 제작. 모든 이름·번호·금액·기관은 **가상**이며 실제 개인정보·실제 기관과 무관. (`work/make_site_samples.py`·`work/hwpd/gen_samples.py`로 생성) |
@@ -180,7 +180,7 @@ grep -o '<details class="lic-details">' third-party-licenses.html | wc -l
 
 QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내: https://www.qrcode.com/ko/faq.html
 
-이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다.
+이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다. (2026-12-31 `20261231a`: `qr-generator.html` 본문 하단·푸터 바로 위에도 같은 상표 안내를 병기했습니다.)
 
 Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/sources/`에서 직접 제공**하도록 조치했습니다 — `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` (2,937,949 B · SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`, FontForge `.sfd` 원본 소스·`Makefile`·`scripts/`·`License.txt`·`COPYING` 포함). Debian 소스 아카이브·업스트림 저장소 링크는 외부 참고용으로 함께 두며, 라이브 다운로드(HTTP 200·크기·SHA-256 일치)로 확인했습니다(`lib/licenses/LiberationSans-SOURCE.md` §3·§5). 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
 
@@ -205,3 +205,14 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **제작 기록 위치**: §3에 "제작·확인 기록 위치 (2026-12-29 정리)" 표를 추가하고, `about.html` 라이선스 표의 로고·아이콘·샘플 두 행과 `third-party-licenses.html`의 미해소 출처 표기를 `제작·확인 기록: CREDITS_AND_RIGHTS.md §3`으로 정리했습니다.
 - **조사 항목(조사 시점 변경 없음 → 2026-12-30 개명)**: 확장프로그램 동명 확인(같은 이름의 다른 Chrome 확장프로그램 존재)과 운영자 실명·개인 이메일 노출 축소는 후보만 조사해 보고했고, 조사 시점에는 사이트·확장프로그램 이름과 운영자 표기를 바꾸지 않았습니다. 이어 2026-12-30 운영자 결정으로 확장프로그램 이름만 `FocusOnDevice (집중 모드 · 웹페이지 메모)`로 변경했습니다(운영자 표기·URL 경로·확장 ID·저장 키는 유지).
 - **유지**: 홈 헤드라인·헤더 슬로건·홈 히어로 `.hero-note`("(광고·방문 통계 스크립트 요청은 별도)")·라이선스 16종·Liberation Sans 대응 소스와 SHA-256·마스킹 페이지 광고 스크립트 제외·모자이크 한계 고지.
+
+## 추가 검토 — 2026-12-31 (캐시 버스팅 `20261231a` · 모바일 완성도 P0~P2 + 권리 보완)
+
+- **문서**: [docs/asset-provenance.md](docs/asset-provenance.md)(로고·아이콘·샘플 제작 기록) · [docs/license-audit-2026-12-31.md](docs/license-audit-2026-12-31.md)(라이선스 최종 대조표) · [docs/trademark-wording-audit-2026-12-31.md](docs/trademark-wording-audit-2026-12-31.md)(상표 사용 문구 점검) · [docs/trademark-registry-check-2026-12-31.md](docs/trademark-registry-check-2026-12-31.md)(KIPRIS·USPTO·WIPO 직접 조회 기록).
+- **자산 제작 기록**: 인라인 SVG 아이콘 151개 인스턴스 · 고유 SVG 34종 · 고유 기본 도형 92종(전부 HTML 안에 직접 작성한 stroke SVG · 출처 불명확 0건) · 로고/파비콘/PWA 아이콘 4파일(2026-12-25 AI 이미지 생성 시안 3종 중 운영자 선택 1안을 바탕으로 파비콘은 자체 SVG로 작성, PNG 3종은 Pillow LANCZOS 리샘플) · 가상 샘플 8종(`work/make_site_samples.py`·`work/hwpx-src`·`work/hwpd/gen_samples.py`). 개별 아이콘 작성 일자만 `기록 없음`.
+- **라이선스 대조**: third-party-licenses.html 구성요소 13/13 · 라이선스 전문 16종 · 누락 0건(위 1~7절과 동일, 2026-12-31 재확인).
+- **상표 사용 문구**: 제휴 아님 문구(about `#notice` · index `#why` · contact "제휴 여부")와 도구 페이지 상표 안내(PDF 5종 · csv-fix · hwpx-markdown · hwp-docx · qr-generator) 유지. 새 문구는 `qr-generator.html` 본문 하단 DENSO WAVE 고지뿐.
+- **상표 등록부 직접 조회(2026-12-31)**: KIPRIS 국내 상표 — WORKONDEVICE 0건 · FOCUSONDEVICE 0건 · LOCAL PDF SHIELD 3건(동일 명칭 없음) / USPTO — WORKONDEVICE·FOCUSONDEVICE "No results found" · LOCAL PDF SHIELD는 단어 포함 14,474건(구문 일치 분리 불가) / WIPO Global Brand Database "Match exact expression" — 세 명칭 모두 "No results found!". 화면 없이 보낸 요청(영문 KIPRIS 502 · KIPRIS Plus API 인증키 필요 · USPTO AWS WAF · WIPO altcha)은 막힌 사실을 문서에 분리 기록. **법적 판단·등록 가능성 의견 아님.**
+- **확장프로그램 표기 순서 통일(운영자 승인 지시)**: 영문 이름 우선 `<영문 이름> (<한글 설명>)` 형식으로 홈 카드·PDF 도구 5종 배너·about·README를 통일 — `Local PDF Shield (로컬 PDF 안심 편집기)` · `FocusOnDevice (집중 모드 · 웹페이지 메모)`. 확장 ID·스토어 링크·`data-ext` 값은 그대로. (크롬 웹스토어에 제출된 확장 이름 자체는 바꾸지 않았습니다 — PDF 확장 manifest 이름은 `로컬 PDF 안심 편집기 (Local PDF Shield)` 순서 그대로입니다.)
+- **바뀌지 않은 것**: 푸터의 운영자 실명·문의 메일(`© 2026 WorkOnDevice · 운영자 박정준 · 문의 j2doc@naver.com`)은 이번 작업에서 임의로 삭제·수정하지 않았습니다(축소 후보안만 별도 보고).
+- **바뀌지 않은 것(유지 확인)**: PDF 마스킹·이미지 가리기 0곳 저장 잠금(이번에 잠긴 버튼을 무채색 회색으로 더 분명히 표시 + 짧은 안내 문구 추가) · 마스킹 자동 검증 · 로컬 처리 고지 · 샘플 즉시 시험 · 한국어 제출 흐름 · HWP/HWPX·CSV 한국 특화 도구 · 라이선스 고지·출처 기록.

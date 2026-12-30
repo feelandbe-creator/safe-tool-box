@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, raf,
   fetchSampleFile, friendlyError, throwIfBusyCancelled, downloadZip, trackToolUse,
-} from './core.js?v=20261230b';
+} from './core.js?v=20261231a';
 
 const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', label: 'WebP' },
@@ -25,6 +25,36 @@ let els = null;
 let state = null;   // { items: Item[], running: boolean, fmt: 'webp'|'png'|'jpg' }
 let itemSeq = 0;
 
+// 20261231a: 일부 WebKit·사파리·구형 브라우저는 canvas.toBlob(canvas, 'image/webp')를 요청해도
+//  WebP 대신 PNG를 돌려줍니다. 시작할 때 실제로 WebP 저장이 되는지 확인해 지원하지 않으면
+//  기본 출력 형식을 PNG로 자동 전환하고 이유를 안내합니다.
+let webpEncodeOk = true;
+function detectWebpEncodeSupport() {
+  try {
+    const c = document.createElement('canvas');
+    c.width = 1;
+    c.height = 1;
+    return c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+  } catch (_) {
+    return false;
+  }
+}
+
+function applyFormatSupportUi() {
+  const webpBtn = els.format ? els.format.querySelector('button[data-format="webp"]') : null;
+  if (webpBtn) {
+    webpBtn.disabled = !webpEncodeOk;
+    webpBtn.setAttribute('aria-disabled', webpEncodeOk ? 'false' : 'true');
+    webpBtn.title = webpEncodeOk ? '' : '이 브라우저는 WebP 저장을 지원하지 않습니다';
+  }
+  if (els.formatNote) {
+    els.formatNote.hidden = webpEncodeOk;
+    els.formatNote.textContent = webpEncodeOk
+      ? ''
+      : '이 브라우저는 WebP 저장을 지원하지 않아 기본 출력 형식을 PNG로 바꿨습니다. PNG나 JPG로 변환해 주세요.';
+  }
+}
+
 function initImageConvert() {
   els = {
     drop: document.getElementById('imc-drop'),
@@ -35,6 +65,7 @@ function initImageConvert() {
     change: document.getElementById('imc-change'),
     clear: document.getElementById('imc-clear'),
     format: document.getElementById('imc-format'),
+    formatNote: document.getElementById('imc-format-note'),
     quality: document.getElementById('imc-quality'),
     qualityOut: document.getElementById('imc-quality-out'),
     bg: document.getElementById('imc-bg'),
@@ -47,7 +78,8 @@ function initImageConvert() {
     sample: document.getElementById('imc-sample'),
   };
 
-  state = { items: [], running: false, fmt: 'webp' };
+  webpEncodeOk = detectWebpEncodeSupport();
+  state = { items: [], running: false, fmt: webpEncodeOk ? 'webp' : 'png' };
 
   bindDropzone(els.drop, els.input, (files) => addFiles(files));
   els.change.addEventListener('click', () => els.input.click());
@@ -73,10 +105,12 @@ function initImageConvert() {
 
   els.format.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-format]');
-    if (!btn || state.running) return;
+    if (!btn || btn.disabled || state.running) return;
     state.fmt = btn.dataset.format;
     updateFormatUi();
   });
+
+  applyFormatSupportUi();
 
   els.quality.addEventListener('input', () => {
     els.qualityOut.textContent = `${els.quality.value}%`;
@@ -225,6 +259,10 @@ function targetExt() {
 
 function renderItemMeta(item) {
   const fmt = FORMATS[state.fmt];
+  if (item.status === 'error' && item.errorMessage) {
+    item.metaEl.textContent = `${extLabel(item)} · ${item.width}×${item.height} · ${item.errorMessage}`;
+    return;
+  }
   let meta = `${extLabel(item)} · ${item.width}×${item.height} · ${formatBytes(item.size)}`;
   if (item.resultBlob) {
     const before = item.size;
@@ -256,6 +294,7 @@ function refreshView() {
 }
 
 function updateFormatUi() {
+  if (!webpEncodeOk && state.fmt === 'webp') state.fmt = 'png';
   els.format.querySelectorAll('button[data-format]').forEach((b) => {
     const on = b.dataset.format === state.fmt;
     b.classList.toggle('active', on);
@@ -325,7 +364,9 @@ async function convertItem(item, fmtKey) {
   canvas.width = 0;
   canvas.height = 0;
   if (blob.type && blob.type !== fmt.mime) {
-    throw new Error(`이 브라우저에서는 ${fmt.label}로 저장할 수 없습니다.`);
+    const err = new Error(`이 브라우저에서는 ${fmt.label} 형식으로 저장할 수 없습니다. 출력 형식을 PNG 또는 JPG로 바꿔 다시 시도해 주세요.`);
+    err.code = 'FORMAT_UNSUPPORTED';
+    throw err;
   }
   return blob;
 }
@@ -359,6 +400,7 @@ async function runConvert() {
         item.resultBlob = blob;
         item.resultName = uniqueName(item, fmt.ext);
         item.status = 'done';
+        item.errorMessage = '';
         item.stateEl.textContent = '변환 완료';
         item.stateEl.classList.remove('error');
         item.stateEl.classList.add('done');
@@ -373,9 +415,11 @@ async function runConvert() {
         if (err?.name === 'AbortError' || err?.cancelled) throw err;
         console.error(err);
         item.status = 'error';
+        item.errorCode = err?.code || '';
+        item.errorMessage = err?.message || '변환하지 못했습니다.';
         item.stateEl.textContent = '변환 실패';
         item.stateEl.classList.add('error');
-        item.metaEl.textContent = `${extLabel(item)} · ${item.width}×${item.height} · ${err?.message || '변환하지 못했습니다.'}`;
+        renderItemMeta(item);
       }
       await raf();
     }
@@ -384,8 +428,19 @@ async function runConvert() {
 
     const done = items.filter((it) => it.status === 'done');
     if (!done.length) {
-      renderResult(els.result, { ok: false, title: '이미지를 변환하지 못했습니다', meta: '파일 형식과 크기를 확인해 주세요.' });
-      showToast('변환에 성공한 이미지가 없습니다.');
+      const failed = items.filter((it) => it.status === 'error');
+      const allFormatUnsupported = failed.length > 0 && failed.every((it) => it.errorCode === 'FORMAT_UNSUPPORTED');
+      if (allFormatUnsupported) {
+        renderResult(els.result, {
+          ok: false,
+          title: `이 브라우저에서는 ${fmt.label} 형식으로 저장할 수 없습니다`,
+          meta: '출력 형식을 PNG 또는 JPG로 바꾼 뒤 다시 시도해 주세요. (이 브라우저는 WebP 저장을 지원하지 않습니다)',
+        });
+        showToast(`변환하지 못했습니다 — 출력 형식을 PNG 또는 JPG로 바꿔 보세요.`, 2600);
+      } else {
+        renderResult(els.result, { ok: false, title: '이미지를 변환하지 못했습니다', meta: '파일 형식과 크기를 확인해 주세요.' });
+        showToast('변환에 성공한 이미지가 없습니다.');
+      }
       return;
     }
 
@@ -421,7 +476,7 @@ async function runConvert() {
       zipName,
       actions,
     });
-    showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드를 시작합니다.`);
+    showToast(`${done.length}장을 ${fmt.label}로 변환했습니다 — 다운로드 시작`, 1800);
     trackToolUse('image-convert');
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
@@ -431,7 +486,7 @@ async function runConvert() {
     }
     console.error(err);
     renderResult(els.result, { ok: false, title: '이미지를 변환하지 못했습니다', meta: humanError(err) });
-    showToast('변환 중 오류가 발생했습니다.');
+    showToast('변환 중 오류가 발생했습니다. 다른 출력 형식(PNG·JPG)을 골라 다시 시도해 주세요.');
   } finally {
     state.running = false;
     updateFormatUi();
@@ -442,6 +497,7 @@ async function runConvert() {
 // ----------------------------- 페이지 진입점 -----------------------------
 function humanError(err) {
   const msg = String(err?.message || err || '알 수 없는 오류');
+  if (/저장할 수 없습니다|PNG 또는 JPG/.test(msg)) return msg;
   if (/image|이미지|decode/i.test(msg)) return '이미지를 불러오지 못했습니다. JPG · PNG · WebP · GIF · BMP 파일인지 확인해 주세요.';
   if (/memory|메모리/i.test(msg)) return '이미지가 너무 커서 처리하지 못했습니다. 더 작은 이미지로 나눠 변환해 주세요.';
   return friendlyError(err, msg || '알 수 없는 오류가 발생했습니다.');

@@ -12,7 +12,7 @@ import {
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
-} from './core.js?v=20261230b';
+} from './core.js?v=20261231a';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';
@@ -184,7 +184,7 @@ async function loadFile(file) {
     updatePager();
 
     await renderPreview();
-    showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 오른쪽에서 미리보기를 확인하세요.`);
+    showToast(`PDF를 불러왔습니다 (${pdf.numPages}페이지). 미리보기에서 확인하세요.`);
     return true;
   } catch (err) {
     console.error(err);
@@ -437,7 +437,7 @@ async function applyWatermark() {
     showHandoff(els.handoff, { from: 'pdf-watermark', blob, filename });
     trackToolUse('pdf-watermark');
 
-    // 20261230b: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+    // 20261231a: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
     showToast(`워터마크 결과가 준비되었습니다 (${pages.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {
