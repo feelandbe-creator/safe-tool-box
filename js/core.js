@@ -4,10 +4,10 @@
 // 외부 URL을 전혀 사용하지 않습니다. 모든 라이브러리는 ../lib/ 안의 로컬 파일입니다.
 // =========================================================================
 
-// 20261230a: 이 모듈의 버전을 노출합니다. 각 HTML <head>의 인라인 점검 스크립트가
+// 20261230b: 이 모듈의 버전을 노출합니다. 각 HTML <head>의 인라인 점검 스크립트가
 // 페이지(HTML)의 버전과 비교해, 예전 서비스 워커 캐시가 돌려준 낡은 JS(같은 이름의 구버전 파일)를
 // 감지하면 캐시·서비스 워커를 정리하고 한 번 새로고침합니다.
-window.__WOD_JS_VERSION = '20261230a';
+window.__WOD_JS_VERSION = '20261230b';
 
 const LIB_BASE = new URL('../lib/', import.meta.url).href;
 
@@ -256,7 +256,7 @@ export async function openImageBitmap(file) {
 }
 
 // ----------------------------- 도구별 익명 실행 횟수 카운터 -----------------------------
-// 20261230a: 도구의 실행·변환·저장이 실제로 끝났을 때 도구 식별자 하나만 workondevice.com/api/count로 보냅니다.
+// 20261230b: 도구의 실행·변환·저장이 실제로 끝났을 때 도구 식별자 하나만 workondevice.com/api/count로 보냅니다.
 //  · 보내는 값: { "tool": "<tool-id>" } — 파일 내용·입력 텍스트·파일 이름·쿠키·개인정보는 보내지 않습니다.
 //    (서버는 어떤 값도 저장하지 않고 도구별 합산 횟수만 1 늘립니다. privacy.html 5항 참고)
 //  · 운영 도메인 https://workondevice.com 에서만 전송합니다. localhost · 127.0.0.1 · file: · 미리보기 등에서는 전혀 보내지 않습니다.
@@ -424,7 +424,7 @@ export function renderResult(host, info) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `btn small ${act.primary ? 'primary' : 'ghost'}`;
-    // 20261230a: 결과 카드의 명시적 저장 버튼 — 자동 다운로드 대신 이 버튼을 눌렀을 때만 파일을 저장합니다.
+    // 20261230b: 결과 카드의 명시적 저장 버튼 — 자동 다운로드 대신 이 버튼을 눌렀을 때만 파일을 저장합니다.
     if (act.save) { b.dataset.save = '1'; b.classList.add('result-save'); }
     b.textContent = act.label;
     b.addEventListener('click', act.onClick);
@@ -729,7 +729,7 @@ async function renderPreviewItem() {
   const item = st.items[st.idx];
   if (st.url) { try { URL.revokeObjectURL(st.url); } catch (_) { /* ignore */ } st.url = null; }
   if (st.pdf) { try { st.pdf.destroy(); } catch (_) { /* ignore */ } st.pdf = null; }
-  // 20261230a: renderPreviewItem은 현재 페이지(st.page)를 1로 되돌리지 않습니다.
+  // 20261230b: renderPreviewItem은 현재 페이지(st.page)를 1로 되돌리지 않습니다.
   //   → 페이지 이동(이전/다음)·확대 시 현재 페이지를 유지하고, 새 결과를 열 때(openPreviewModal)·다른 결과로 넘길 때(stepPreview)만 1페이지로 초기화합니다.
   els.stage.innerHTML = '';
   els.stage.setAttribute('aria-busy', 'true');
@@ -1089,7 +1089,7 @@ export function showHandoff(hostEl, opts) {
         // 이전에 남은 대기 중 인계가 있으면 이 탭의 것만 먼저 정리하고 새 ID로 넘깁니다.
         if (readHandoffSessionId()) { try { await cancelPendingHandoff(); } catch (_) { /* ignore */ } }
         id = newHandoffId();
-        // 20261230a: IndexedDB 저장이 완전히 성공한 '뒤에' sessionStorage에 ID를 기록합니다.
+        // 20261230b: IndexedDB 저장이 완전히 성공한 '뒤에' sessionStorage에 ID를 기록합니다.
         // (먼저 기록하면 저장 중에 주기 정리(sweep)가 레코드를 찾지 못해 ID를 지워 버릴 수 있습니다.)
         handoffSavingIds.add(id);
         try {

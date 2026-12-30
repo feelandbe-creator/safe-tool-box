@@ -9,7 +9,7 @@
 //  · 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101)를 바탕으로 구현한 독립 도구이며
 //    한컴(Hancom) · 마이크로소프트(Microsoft)와 제휴·보증 관계가 없습니다.
 // =========================================================================
-import { parseZipEntries, parseXml, browserInflate } from './hwpx-converter.js?v=20261230a';
+import { parseZipEntries, parseXml, browserInflate } from './hwpx-converter.js?v=20261230b';
 
 export const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 

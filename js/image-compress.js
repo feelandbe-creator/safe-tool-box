@@ -10,7 +10,7 @@ import {
   formatBytes, baseName, readFileAsBytes, downloadBlob, canvasToBlob, clamp,
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, fetchSampleFile, friendlyError, trackToolUse,
-} from './core.js?v=20261230a';
+} from './core.js?v=20261230b';
 
 let els = null;
 let state = null;   // { bitmap, name, size, type, bytes, width, height, exporting }
