@@ -1,6 +1,6 @@
 # 라이선스 고지 최종 대조 — 2026-12-31
 
-- 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box` `main`, 캐시 버스팅 `20261231c`)
+- 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box` `main`, 캐시 버스팅 `20261231d`)
 - 공개 고지 페이지: **https://workondevice.com/third-party-licenses.html** (제목 "오픈소스 · 제3자 라이선스 고지", `noindex` 없음, `sitemap.xml` 포함, 20개 HTML 푸터 6번째 링크, `sw.js` PRECACHE)
 - 방법: `lib/` 아래 실제 배포 파일의 크기·SHA-256·머리말·버전 문자열을 다시 읽고, `third-party-licenses.html`(구성요소 표 13행 · 라이선스 전문 `<details>` 16개) · `about.html` 라이선스 표 · 도구 페이지 상표 안내와 1:1 대조했습니다.
 
@@ -60,7 +60,7 @@
 | `csv-fix.html` | Microsoft·Excel 상표·비제휴 안내 |
 | `hwpx-markdown.html` | 한글과컴퓨터·OpenAI·Anthropic·Notion·Obsidian·GitHub 상표·비제휴 안내 |
 | `hwp-docx.html` | 한컴·마이크로소프트 비제휴 안내 |
-| `qr-generator.html` | DENSO WAVE INCORPORATED 등록상표 안내 — '알아두면 좋은 점' 첫 항목 + **본문 하단(푸터 바로 위, 20261231c)** |
+| `qr-generator.html` | DENSO WAVE INCORPORATED 등록상표 안내 — '알아두면 좋은 점' 첫 항목 + **본문 하단(푸터 바로 위, 20261231d)** |
 | `third-party-licenses.html` | 13개 구성요소 표·전문 16종·일반 상표 고지·고지 정정 요청 |
 
 ## 5. 검증 명령 · 결과

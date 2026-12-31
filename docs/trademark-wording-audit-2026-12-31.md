@@ -1,6 +1,6 @@
 # 상표 사용 문구 점검 — 2026-12-31
 
-대상: `workondevice.com` 배포 HTML 21개(`index`·`about`·`contact`·`privacy`·`404`·`third-party-licenses` + 도구 15종)의 **화면에 보이는 본문 텍스트**(`<body>` 안, `<script>`·`<style>`·`<svg>` 제거 후)에서 타사 이름·상표가 나오는 페이지를 자동 스캔하고, 제휴 아님 문구의 위치를 대조했습니다. 캐시 버스팅 `20261231c`.
+대상: `workondevice.com` 배포 HTML 21개(`index`·`about`·`contact`·`privacy`·`404`·`third-party-licenses` + 도구 15종)의 **화면에 보이는 본문 텍스트**(`<body>` 안, `<script>`·`<style>`·`<svg>` 제거 후)에서 타사 이름·상표가 나오는 페이지를 자동 스캔하고, 제휴 아님 문구의 위치를 대조했습니다. 캐시 버스팅 `20261231d`.
 
 ## 1. 원칙
 
@@ -19,7 +19,7 @@
 | `csv-fix.html` '알아두면 좋은 점' | "상표 안내 — Microsoft·Excel은 Microsoft Corporation의 상표 또는 등록상표입니다. 이 도구는 Microsoft와 제휴·보증 관계가 없는 독립 도구입니다." |
 | `hwpx-markdown.html` '알아두면 좋은 점' | 한글과컴퓨터(HWP·HWPX)·OpenAI(ChatGPT)·Anthropic(Claude)·Notion·Obsidian·GitHub 관련 상표·비제휴 안내 |
 | `hwp-docx.html` 본문 | 한컴·마이크로소프트와 제휴·보증 관계가 없는 독립 도구(상표는 각 사 소유) 안내 |
-| `qr-generator.html` '알아두면 좋은 점' + **본문 하단(푸터 바로 위, 20261231c 추가)** | "상표 안내 — QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내"(https://www.qrcode.com/ko/faq.html) |
+| `qr-generator.html` '알아두면 좋은 점' + **본문 하단(푸터 바로 위, 20261231d 추가)** | "상표 안내 — QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내"(https://www.qrcode.com/ko/faq.html) |
 | `third-party-licenses.html` | 구성요소별 저작권자·출처·라이선스 + 일반 상표 고지 + "고지 정정 요청" 아래 DENSO WAVE 등록상표 안내 |
 | `index.html` 크롬 확장프로그램 카드 | `Local PDF Shield (로컬 PDF 안심 편집기)` · `FocusOnDevice (집중 모드 · 웹페이지 메모)` — "Chrome 웹스토어"는 설치 경로를 사실대로 안내할 목적으로만 사용 |
 
@@ -50,5 +50,5 @@
 
 - 타사 이름이 나오는 **도구 페이지 10개**(PDF 도구 5종 · csv-fix · hwpx-markdown · hwp-docx · qr-generator · third-party-licenses)에 모두 해당 상표·비제휴 안내가 있습니다.
 - 제휴 아님 문구가 **홈·소개·문의 3곳**에 모두 있습니다.
-- 이번 수정(20261231c)에서 타사 이름을 새로 늘리거나 줄인 곳은 없습니다. 새로 추가한 문구는 QR 페이지 하단의 DENSO WAVE 상표 고지(기존 문장 병기)뿐입니다.
+- 이번 수정(20261231d)에서 타사 이름을 새로 늘리거나 줄인 곳은 없습니다. 새로 추가한 문구는 QR 페이지 하단의 DENSO WAVE 상표 고지(기존 문장 병기)뿐입니다.
 - 이 문서는 문구 점검이며 법적 의견이 아닙니다. 상표 등록부 직접 조회는 [trademark-registry-check-2026-12-31.md](trademark-registry-check-2026-12-31.md)에 분리해 기록했습니다.

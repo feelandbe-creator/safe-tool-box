@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/about.html">
   <meta property="og:url" content="https://workondevice.com/about.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231c">
+  <link rel="manifest" href="manifest.webmanifest?v=20261231d">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231c">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231d">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="이 사이트의 장점 — 보안 원리와 오픈소스 | WorkOnDevice">
   <meta property="og:description" content="WorkOnDevice는 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 한국형 웹 도구 모음입니다. ‘서버 전송 없음’의 원리, 직접 확인하는 방법, 오픈소스 라이브러리를 소개합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231c">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231d">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231c',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20261231d',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231c — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20261231d — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -289,7 +289,7 @@ a { color: inherit; }
 .hero h1 em {
   font-style: normal;
   color: var(--brand-dark);
-  /* 20261231c: 32% 높이의 파란 띠가 줄바꿈된 제목 글자를 가로질러 보이지 않도록, 글자 아래 밑줄 높이의 얇은 띠(0.2em)로 줄입니다. */
+  /* 20261231d: 32% 높이의 파란 띠가 줄바꿈된 제목 글자를 가로질러 보이지 않도록, 글자 아래 밑줄 높이의 얇은 띠(0.2em)로 줄입니다. */
   background: linear-gradient(180deg, transparent calc(100% - 0.14em), rgba(37, 99, 235, 0.22) 0);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -1974,6 +1974,11 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .site-footer-bottom b { color: #cbd5e1; font-weight: 800; }
 .site-footer-bottom a { color: #cbd5e1; text-decoration: underline; text-underline-offset: 2px; }
 
+/* 20261231d: 상단 헤더 슬로건은 모바일(≤760px)에서 숨깁니다 — 좁은 화면에서 헤더가 두 줄로 높아지지 않도록 로고·테마 스위치·☰ 메뉴만 한 줄에 남깁니다. */
+@media (max-width: 760px) {
+  .header-slogan { display: none; }
+}
+
 @media (max-width: 720px) {
   .site-footer { padding: 11px 0 9px; }
   .site-footer-inner { padding: 0 16px; }
@@ -2295,7 +2300,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231c: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 29px; /* 20261231d: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2330,7 +2335,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231c: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 4px 0 2px; /* 20261231d: 15종 수납을 위해 그룹 위 여백 6 → 4px */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2578,7 +2583,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 /* ---- 상단 헤더 ---- */
 
 :root[data-theme="dark"] .site-header { background: rgba(15, 23, 42, 0.86); border-bottom-color: #243149; }
-:root[data-theme="dark"] .header-slogan { color: #94a3b8; border-left-color: #334155; border-top-color: #334155; }
+:root[data-theme="dark"] .header-slogan { color: #94a3b8; border-left-color: #334155; }
 :root[data-theme="dark"] .logo-text strong { color: var(--ink-strong); }
 :root[data-theme="dark"] .nav-toggle { background: var(--surface); border-color: var(--line-strong); }
 :root[data-theme="dark"] .nav-toggle span,
@@ -3558,7 +3563,7 @@ html[data-install="ios"] #install-desc { display: none; }
 :root[data-theme="dark"] .mask-report-list.skip li, :root[data-theme="dark"] .mask-report-list.skip li b { color: #fcd34d; }
 :root[data-theme="dark"] .mask-report-note { color: #94a3b8; }
 
-/* 20261231c — 제3자 라이선스 고지 페이지(third-party-licenses.html) */
+/* 20261231d — 제3자 라이선스 고지 페이지(third-party-licenses.html) */
 .lic-details { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 0 14px; margin: 10px 0; }
 .lic-details summary { cursor: pointer; padding: 12px 0; font-weight: 800; font-size: 14px; color: #0f172a; line-height: 1.45; }
 .lic-details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
@@ -3680,7 +3685,7 @@ canvas, img { max-width: 100%; }
 
 
 /* =========================================================================
-   20261231c — 15번째 도구(HWP·HWPX → DOCX 변환) · 첫 화면 제출 패키지 핵심 흐름 ·
+   20261231d — 15번째 도구(HWP·HWPX → DOCX 변환) · 첫 화면 제출 패키지 핵심 흐름 ·
                모바일 첫 화면 순서(설치 권유 카드보다 도구 목록 먼저) · 마스킹 페이지 광고 스크립트 제외
    ========================================================================= */
 
@@ -3737,7 +3742,7 @@ canvas, img { max-width: 100%; }
 :root[data-theme="dark"] .sf-arrow { color: #5b78a8; }
 
 @media (max-width: 640px) {
-  /* 20261231c: 모바일 첫 화면 — 웹앱 설치 권유 카드보다 핵심 제출 패키지(흐름·도구 목록)가 먼저 보이도록 순서를 바꿉니다.
+  /* 20261231d: 모바일 첫 화면 — 웹앱 설치 권유 카드보다 핵심 제출 패키지(흐름·도구 목록)가 먼저 보이도록 순서를 바꿉니다.
      .tools-top을 display:contents로 풀어 section-head → 검색 → 도구 그룹 → 설치 카드 순으로 흐르게 합니다. */
   .tools-section > .wrap { display: flex; flex-direction: column; }
   .tools-section .tools-top { display: contents; }
@@ -3764,7 +3769,7 @@ canvas, img { max-width: 100%; }
 :root[data-theme="dark"] .tc-count-note b { color: #e2e8f0; }
 :root[data-theme="dark"] .tc-count-note.differs { background: #33260c; border-color: var(--amber-border, #6b4d17); color: #fde68a; }
 :root[data-theme="dark"] .tc-count-note.differs b { color: #fde68a; }
-/* 결과 카드의 명시적 저장 버튼(20261231c) — 자동 다운로드 대신 사용자가 누를 때만 저장 */
+/* 결과 카드의 명시적 저장 버튼(20261231d) — 자동 다운로드 대신 사용자가 누를 때만 저장 */
 .result-actions .result-save { font-weight: 800; }
 
 /* ---- 3) 민감 파일 마스킹 페이지(pdf-mask · image-mask) — 광고 스크립트 미포함 안내 ---- */
@@ -3772,7 +3777,7 @@ canvas, img { max-width: 100%; }
 :root[data-theme="dark"] .ad-disclosure.sensitive-no-ads { color: var(--ink-3); }
 
 /* =========================================================================
-   20261231c — 모바일 390px 점검(P0~P2) 완성도 수정
+   20261231d — 모바일 390px 점검(P0~P2) 완성도 수정
    · 히어로·도구 제목: 강조 배경은 글자 아래 얇은 띠로, 줄바꿈은 균형 있게(text-wrap: balance)
    · 토스트: 모바일에서 화면 하단 슬림 안내바로 축소
    · 파일 상태 줄(file-bar): 모바일에서 상태 문구 영역이 좁아져 한 글자씩 쌓이지 않도록 줄바꿈
@@ -3849,34 +3854,6 @@ canvas, img { max-width: 100%; }
 :root[data-theme="dark"] .trademark-notice { border-top-color: var(--line-strong); color: #94a3b8; }
 :root[data-theme="dark"] .trademark-notice a { color: #93c5fd; }
 
-/* ---- 7) 상단 헤더 슬로건 — 모바일(≤760px)에서도 숨기지 않고 두 번째 줄에 권장 줄바꿈으로 표시 ----
-   좁은 화면에서는 로고·테마 스위치·메뉴 버튼이 한 줄을 다 쓰므로, 슬로건을 그 아래 전체 너비 줄(order: 4)로 내려
-   로고·메뉴·테마 스위치와 겹치지 않게 합니다. PC(761px 이상)에서는 기존처럼 로고 오른쪽 한 줄입니다. */
-@media (max-width: 760px) {
-  :root { --header-h: 108px; }
-  html { scroll-padding-top: calc(var(--header-h) + 17px); }
-  .site-header-inner { flex-wrap: wrap; row-gap: 0; }
-  .header-slogan {
-    order: 4;
-    display: flex;
-    flex: 1 0 100%;
-    flex-direction: column;
-    align-items: center;
-    margin: 5px 0 0;
-    padding: 5px 0 0;
-    border-left: 0;
-    border-top: 1px solid #d7e0ec;
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    text-align: center;
-  }
-  .header-slogan .slogan-line { display: block; white-space: nowrap; }
-}
 
   </style>
   <script type="application/ld+json">
@@ -3897,7 +3874,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231c" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231d" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3915,7 +3892,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231c" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231d" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -4094,7 +4071,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231c" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231d" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4110,7 +4087,7 @@ canvas, img { max-width: 100%; }
       <span>© <span data-year>2026</span> <b>WorkOnDevice</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
     </div>
   </footer>
-  <script type="module" src="js/core.js?v=20261231c"></script>
-  <script src="assets/site.js?v=20261231c" defer></script>
+  <script type="module" src="js/core.js?v=20261231d"></script>
+  <script src="assets/site.js?v=20261231d" defer></script>
 </body>
 </html>
