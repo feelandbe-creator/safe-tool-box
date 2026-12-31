@@ -17,24 +17,26 @@
 - **출처가 불명확한 아이콘: 0건** → 자체 SVG로 교체한 아이콘: **0건**(교체 불필요). 인라인 SVG는 모두 이 사이트 HTML 안에 직접 작성한 도형이며, 외부 파일·아이콘 세트에서 가져온 것이 없습니다.
 - **기록 없음으로 남긴 항목**: 인라인 SVG 아이콘 34종의 **개별 작성 일자**(사이트 제작 기간 2026-12-19~2026-12-27 중 HTML을 쓰면서 함께 작성, 개별 일자 미기록). 제작 방식(자체 작성)과 원본 경로(해당 HTML 파일)는 기록되어 있습니다.
 
+> **표 읽는 법 — '기록 없음 0건'은 목록 기입 상태입니다.** 위 표의 `기록 없음 0건`은 이 목록에 자산마다 제작 방식·제작일·원본 경로 칸이 비어 있지 않다는 뜻(목록 기입 완료)이며, 원본의 권리 관계가 확인·정리되었다는 뜻이 아닙니다. **원본 권리 확인 상태는 별도**로 [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)에 적습니다(확인 / 부분 확인 / 미확인). 원본 파일·해시·재현 결과는 2026-12-31에 다시 계산했고, 이미지 생성 서비스의 당시 이용 조건과 인라인 SVG의 개별 작성 이력은 아직 `미확인`입니다.
+
 ## 1. 로고 · 파비콘 · PWA 아이콘
 
 | 항목 | 제작 방식 | 제작일 | 원본 경로 · 근거 |
 |---|---|---|---|
 | 로고 시안 3종 | `media-generation`(AI 이미지 생성)으로 3안 제작 → 운영자(정준 님)가 **1안 · 블루 방패 & 문서 자물쇠** 선택 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png`(선택) · `icon-wod-2.png` · `icon-wod-3.png`(미사용) · 사본 `downloads/icon-wod-1.png` |
 | 사이트 로고(`.logo-mark`) | 위 1안의 형태를 바탕으로 자체 작성한 `assets/favicon.svg`를 `<img>`로 사용 | 2026-12-25 | `assets/favicon.svg` (아래 표) · 21개 HTML의 `.logo-mark` |
-| 파비콘 · PWA 아이콘 | `assets/favicon.svg` · 1024×1024 원본을 Pillow `LANCZOS`로 리샘플 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` · `work/make_pwa_icons.py` · `manifest.webmanifest` |
+| 파비콘 · PWA 아이콘 | `assets/favicon.svg` · 1024×1024 원본을 Pillow `LANCZOS`로 리샘플(2026-12-25 적용 시 실행한 인라인 명령, 스크립트 파일로 저장되지 않음) | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` · `manifest.webmanifest` · 재현 확인: [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)(같은 리샘플을 다시 수행해 바이트 동일). 참고: `work/make_pwa_icons.py`(2026-12-20)는 **이전** 아이콘(방패·체크 SVG) 생성용으로 현재 배포 아이콘과 무관 |
 
 ### 파일 대조 (크기 · SHA-256 앞 16자)
 
 | 파일 | 크기 | SHA-256 | 제작 방식 | 제작일 | 원본 경로 |
 |---|---:|---|---|---|---|
 | `assets/favicon.svg` | 1,033 B | `bf362cc78f25494c…` | 자체 제작 벡터(64×64, 블루 방패·접힌 문서·자물쇠) — 같은 톤으로 직접 작성한 SVG | 2026-12-25 | 원본 시안 `attachments/2026-12-25/icon-wod-1.png`(1024×1024) · `assets/favicon.svg` · 반영 커밋 `bffbb7e` · 페이지 내 로고 적용(12-25e) |
-| `assets/icon-512.png` | 172,950 B | `69ff8cc9478d9a66…` | Pillow `LANCZOS` 리샘플(1024→512) | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` · 생성 스크립트 `work/make_pwa_icons.py` |
-| `assets/icon-192.png` | 22,889 B | `faa04470e69a28f9…` | Pillow `LANCZOS` 리샘플(1024→192) | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` · 생성 스크립트 `work/make_pwa_icons.py` |
-| `assets/apple-touch-icon.png` | 20,026 B | `6e0e51f1c5a7ca31…` | Pillow `LANCZOS` 리샘플(1024→180) | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` · 생성 스크립트 `work/make_pwa_icons.py` |
+| `assets/icon-512.png` | 172,950 B | `69ff8cc9478d9a66…` | Pillow `LANCZOS` 리샘플(1024→512) — 재현 결과 픽셀 동일 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` (실행 명령은 파일로 저장되지 않음 · [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)) |
+| `assets/icon-192.png` | 22,889 B | `faa04470e69a28f9…` | Pillow `LANCZOS` 리샘플(1024→192) — 재현 결과 픽셀 동일 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` (같은 실행 명령) |
+| `assets/apple-touch-icon.png` | 20,026 B | `6e0e51f1c5a7ca31…` | Pillow `LANCZOS` 리샘플(1024→180) — 재현 결과 픽셀 동일 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` (같은 실행 명령) |
 | `samples/sample-application.pdf` | 117,803 B | `601fa647298f9782…` | 가상 신청서 PDF(2쪽, 개인정보 없음) — Python으로 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
-| `samples/sample-notice.pdf` | 105,278 B | `7d4b1f56dec849c5…` | 가상 안내문 PDF(2쪽, 개인정보 없음) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
+| `samples/sample-notice.pdf` | 105,278 B | `7d4b1f56dec849c5…` | 가상 안내문 PDF(1쪽, 개인정보 없음) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
 | `samples/sample-id-card.png` | 35,631 B | `61fec4893c2884ba…` | 가상 신분증 이미지(모든 이름·번호 가상) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
 | `samples/sample-photo.jpg` | 113,490 B | `a96dad1f8a3319be…` | 가상 풍경 사진(JPG 1800×1200) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
 | `samples/sample-scan.jpg` | 28,845 B | `fe93d9a4fe02a3fb…` | 가상 문서 스캔(어둡고 흐린 스캔) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
@@ -93,12 +95,12 @@
 ## 3. 가상 샘플 파일 (`samples/` 8종)
 
 - 모두 **직접 작성한 테스트 데이터**입니다. 사람 이름·주민번호·계좌번호·금액·기관·회사명은 전부 가상이며 실제 개인정보·실제 기관과 무관합니다.
-- 생성 스크립트와 산출물의 SHA-256이 일치함을 확인했습니다(2026-12-31).
+- 생성 스크립트(`work/make_site_samples.py`·`work/hwpd/gen_samples.py`)와 산출물을 확인하고, 빈 작업 폴더에서 다시 실행해 재현 결과를 대조했습니다(2026-12-31). PNG·JPG 4종과 `sample.hwp`는 바이트 동일, PDF 2종은 크기·본문·렌더링 동일(파일 ID만 다름). 자세한 해시·결과는 [원본 증빙 확인표](source-evidence-followup-2026-12-31.md).
 
 | 파일 | 만든 방법 | 생성일 | 생성 스크립트 / 원본 경로 |
 |---|---|---|---|
 | `samples/sample-application.pdf` | 가상 신청서 2쪽(Python으로 작성) | 2026-12-24 10:04 | `work/make_site_samples.py` |
-| `samples/sample-notice.pdf` | 가상 안내문 2쪽 | 2026-12-24 10:04 | `work/make_site_samples.py` |
+| `samples/sample-notice.pdf` | 가상 안내문 1쪽 | 2026-12-24 10:04 | `work/make_site_samples.py` |
 | `samples/sample-id-card.png` | 가상 신분증 이미지 | 2026-12-24 10:04 | `work/make_site_samples.py` |
 | `samples/sample-photo.jpg` | 가상 풍경 사진 1800×1200 | 2026-12-24 10:04 | `work/make_site_samples.py` |
 | `samples/sample-scan.jpg` | 가상의 어둡고 흐린 문서 스캔 | 2026-12-24 10:04 | `work/make_site_samples.py` |
