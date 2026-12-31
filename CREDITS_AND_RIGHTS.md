@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-31 (캐시 버스팅 `20261231d` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
+최종 대조: 2026-12-31 (캐시 버스팅 `20261231e` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -82,9 +82,9 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 
 | 항목 | 파일 | 출처 · 권리 |
 |---|---|---|
-| 로고(헤더·사이드바·푸터) | 19개 HTML의 `.logo-mark` 안 `assets/favicon.svg` 이미지(1안 벡터) | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠) — 파비콘과 같은 파일 (외부 아이콘 세트·이미지 사용 없음) |
-| 파비콘 | `assets/favicon.svg` | WorkOnDevice 자체 제작 시안 1안(블루 방패·문서 자물쇠)을 64×64 벡터로 구성 |
-| PWA 아이콘 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | WorkOnDevice 자체 제작 시안 1안(`icon-wod-1.png`, 1024×1024)에서 Pillow `LANCZOS`로 리샘플링 생성 |
+| 로고(헤더·사이드바·푸터) | 21개 HTML의 `.logo-mark` 안 `assets/favicon.svg` 이미지(5-B1 자체 코드 SVG) | WorkOnDevice 자체 코드 SVG 5-B1 클래식 밸런스(단일 흰 문서·대형 자물쇠, 도형 9개, 플랫 컬러) — 파비콘과 같은 파일, 외부 이미지·AI 생성물·아이콘 세트 사용 없음 |
+| 파비콘 | `assets/favicon.svg` | WorkOnDevice 자체 코드 SVG 5-B1(64×64, 도형 9개: rect 5·path 4, 그라디언트·외부 이미지 없음) — 2026-12-31 이전 1안(AI 생성 시안 기반)에서 교체 |
+| PWA 아이콘 | `assets/icon-192.png`, `assets/icon-512.png`, `assets/apple-touch-icon.png` | 위 5-B1 `assets/favicon.svg`를 Chromium으로 2048×2048 렌더 → `#2563eb` 전면 배경 합성 → Pillow `LANCZOS`로 512·192·180px 축소 (`work/wod-logo-5b1/render_icons.py`) |
 | 도구 카드·사이드바 아이콘 | 21개 HTML 내 인라인 SVG 151개 인스턴스 · 고유 SVG 34종 · 고유 기본 도형 92종 | WorkOnDevice 자체 제작 — 자산별 제작 방식·원본 경로·제작일(개별 일자 기록 없음)은 `docs/asset-provenance.md` |
 | 웹사이트 글꼴 | 없음 (외부 웹폰트 미로드) | 방문 기기의 시스템 글꼴 스택(`Pretendard`, `Apple SD Gothic Neo`, `Noto Sans KR`, `Malgun Gothic` 등) 사용 |
 | PDF 워터마크 글자 | 저장 시에만 방문 기기의 시스템 한글 글꼴로 캔버스에 그림 | 별도 폰트 파일 배포 없음 |
@@ -98,8 +98,8 @@ pdf-lib 1.17.1(`lib/pdf-lib.esm.min.js`) 안에 함께 번들된 4종의 공식 
 
 | 항목 | 제작·확인 기록 (작업 공간 `/workspace` 기준) |
 |---|---|
-| 로고·파비콘 1안(블루 방패·접힌 문서·자물쇠) | 2026-12-25 작업: 1안 원본 이미지 `attachments/2026-12-25/icon-wod-1.png`(1024×1024, 정준 님 선택·사본 `downloads/icon-wod-1.png`) · `assets/favicon.svg` 64×64 벡터 작성·반영 커밋 `bffbb7e`(12-25d, 라이브 사본 `work/live_1225d/live-favicon.svg`) · 라이브 검증 `work/live_verify_1225d.py`·`work/live_verify_1225d.log` · 페이지 내 로고 적용(12-25e) 라이브 검증·스크린샷 `work/live_1225e_wod/` · `README.md` 12-25d·12-25e 기록 |
-| PWA 아이콘 (`icon-512.png`·`icon-192.png`·`apple-touch-icon.png`) | 위 1안 원본 1024×1024를 Pillow `LANCZOS`로 512·192·180으로 리샘플 — `assets/icon-512.png`가 `icon-wod-1.png` 512 리샘플과 픽셀 평균 차이 0.0으로 대조 확인(2026-12-29) · 초기 생성 스크립트 기록 `work/make_pwa_icons.py` |
+| 로고·파비콘 5-B1(자체 코드 SVG) | 2026-12-31 작업: 후보 3종(5-B1·5-B2·5-B3) 중 운영자 선택 `work/wod-logo-original-v4/option-5b1-balanced.svg`(1,501 B · SHA-256 `931a5f07…fcc8939`, 생성기 `gen_svgs.py`·후보 기록 `MANIFEST.md`·검증 `verify_svgs.py`) → `assets/favicon.svg`로 바이트 동일 배치 · 이전 1안(2026-12-25 AI 생성 `attachments/2026-12-25/icon-wod-1.png`·`bffbb7e`·`work/live_1225d/`·`work/live_verify_1225d.py`)은 2026-12-31 교체로 배포에서 제외하고 기록만 보존 |
+| PWA 아이콘 (`icon-512.png`·`icon-192.png`·`apple-touch-icon.png`) | 2026-12-31: 5-B1 `assets/favicon.svg`를 Chromium(Playwright)으로 2048×2048 렌더한 마스터(`work/wod-logo-5b1/master-2048-fullbleed.png`, 53,946 B)를 Pillow `LANCZOS`로 512·192·180px 축소(`work/wod-logo-5b1/render_icons.py`) · 이전 1안 원본 1024×1024 리샘플(2026-12-25, `assets/icon-512.png` 평균 차이 0.0 확인 2026-12-29)은 2026-12-31 교체로 배포 제외 · `work/make_pwa_icons.py`는 그보다 이전 아이콘용이라 현재와 무관 |
 | 도구 카드·사이드바 아이콘 | 각 HTML 내 인라인 SVG(외부 아이콘 세트 미사용). 기본 도형 92종을 Lucide v1.96.0·Feather 4.29.2와 대조해 정확 일치 0건 — 아래 2026-12-29 모방·복제 전수 점검 기록 |
 | 가상 샘플 파일 (PDF 2종·이미지 4종) | `work/make_site_samples.py`(2026-12-24 10:04 생성) — 모든 이름·번호·금액·기관은 가상 |
 | HWPX 샘플 `samples/sample.hwpx` | 원본 `work/hwpx-src/sample/sample.hwpx`와 SHA-256 일치(`8a2555ce…5df1d2`, 2026-12-19 생성분) |
@@ -233,3 +233,12 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **문구 정합(광고·분석 예외 고지와 분리)**: `privacy.html`의 파일 처리 약속(`파일은 어디에도 올리지 않고, 작업은 이용자 기기에서만 이루어집니다`)과 광고·방문 통계 예외 고지 분리, `about.html`·홈 문구는 그대로 유지합니다(변경 없음).
 - **검증**: `test/verify.py`의 모바일 슬로건 검사를 `slogan_mobile_hidden_ok`(display:none·폭·높이 0·헤더 64~67px·`--header-h: 67px`·`scroll-padding-top: 84px`·로고·테마 스위치·☰ 한 줄·겹침 0)로 교체하고 390px 다크/라이트 18개 페이지 헤더·390px 초슬림 푸터·760/761px 경계·리뉴얼 모바일 홈·ZB-1·ZS-1(모바일 숨김 규칙·인라인 CSS 일치 포함)·ZS-6·ZS-7을 갱신했습니다. 캐시 버스팅 `20261231d`.
 - **바뀌지 않은 것**: 도메인(`workondevice.com`)·AdSense 게시자·계정·결제·푸터 운영자 실명/문의 메일·URL 경로·도구명·라이선스.
+
+## 추가 검토 — 2026-12-31e (로고 5-B1 교체 — 100% 자체 코드 SVG)
+
+- **로고 교체**: 운영자(정준 님)가 2026-12-31 후보 3종 중 고른 **5-B1 클래식 밸런스**(단일 흰 문서 + 대형 자물쇠, 64×64 뷰박스, 도형 9개: `rect` 5·`path` 4, 플랫 컬러 `#2563eb`·`#ffffff`·`#dbeafe`·`#1d4ed8`, 그라디언트·외부 이미지·AI 생성물 미사용)를 `assets/favicon.svg`로 바이트 그대로 배치했습니다(1,501 B · SHA-256 `931a5f07e1c4ce0e903ea7a9c0640ced7fdbcdcf6f3211a5d8af99606fcc8939` · 후보 원본 `work/wod-logo-original-v4/option-5b1-balanced.svg`와 일치). 이전 2026-12-25 AI 이미지 생성 시안 1안 기반 아이콘은 배포에서 내렸습니다.
+- **파생 아이콘 3종**: `assets/icon-512.png`(512×512 · 13,898 B) · `assets/icon-192.png`(192×192 · 5,267 B) · `assets/apple-touch-icon.png`(180×180 · 5,029 B)을 5-B1 SVG에서 다시 렌더했습니다(Chromium 2048px 벡터 렌더 → `#2563eb` 전면 배경 합성 → Pillow `LANCZOS`). 헤더·사이드바·푸터 `.logo-mark`는 `assets/favicon.svg` 이미지라 마크업 변경 없이 새 디자인이 반영됩니다.
+- **캐시 버스팅 `20261231e`**: 21개 HTML·`js/*.js`·`sw.js` VERSION·`assets/styles.css`(인라인 CSS 재동기화) · `assets/styles.css`의 `.logo-mark` 주석을 5-B1로 갱신 · 레이아웃 규칙(PC 헤더 슬로건 한 줄·모바일 숨김 `20261231d`)은 변경 없음.
+- **권리·출처 문서**: [docs/asset-provenance.md](docs/asset-provenance.md) §1(파일 표 해시·제작 방식), [docs/source-evidence-followup-2026-12-31.md](docs/source-evidence-followup-2026-12-31.md)(5-B1 행 추가, 이전 1안은 '이전·교체됨'으로 보존), `third-party-licenses.html` 문구를 5-B1로 정리했습니다.
+- **단정하지 않는 것**: 이 기록은 배포 아이콘의 제작 방식이 자체 코드 SVG로 바뀌었다는 사실 확인입니다. 권리 분쟁 소지가 완전히 해소됐다거나 법적으로 안전하다는 판단이 아니며, 상표 등록부 조회의 부분 유사 후보와 이전 AI 생성 시안의 이용 조건 `미확인` 상태는 그대로 남아 있습니다.
+- **바뀌지 않은 것**: 도메인(`workondevice.com`)·AdSense 게시자·계정·결제·푸터 운영자 실명/문의 메일·URL 경로·도구명·라이선스·레이아웃.

@@ -1,40 +1,42 @@
 # WorkOnDevice — 자산 제작 기록 (asset provenance)
 
-작성일: 2026-12-31 (캐시 버스팅 `20261231d`) · 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box`, `main`)
+작성일: 2026-12-31 (캐시 버스팅 `20261231e`) · 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box`, `main`)
 목적: 로고·아이콘·샘플 파일마다 **제작 방식 · 제작일 · 원본 경로**를 남기고, 기록이 없는 항목은 숨기지 않고 `기록 없음`으로 적습니다.
 
 ## 0. 요약 (자산 목록 수 ↔ 기록 항목 수)
 
 | 자산 묶음 | 목록 수 | 기록 항목 수 | 기록 없음 | 비고 |
 |---|---:|---:|---:|---|
-| 로고·파비콘·PWA 아이콘 (벡터 1 + PNG 3) | 4 | 4 | 0 | AI 이미지 생성 시안 3종 중 1안을 운영자가 선택(2026-12-25) → PNG는 LANCZOS 리샘플, 파비콘은 자체 SVG로 작성 |
+| 로고·파비콘·PWA 아이콘 (벡터 1 + PNG 3) | 4 | 4 | 0 | 2026-12-31 100% 자체 코드 기하학 SVG **5-B1 클래식 밸런스**(운영자 선택)로 교체 → PNG 3종은 이 SVG를 Chromium으로 렌더·LANCZOS 축소. 2026-12-25 AI 생성 시안 1안 기반 아이콘은 배포에서 제외 |
 | 인라인 SVG 아이콘 (HTML 내) | 151개 인스턴스 · 고유 SVG 34종 · 고유 기본 도형 92개 | 34 (고유 SVG 기준) | 34 (개별 작성 일자만 기록 없음 — 제작 방식·원본 경로는 HTML 파일 자체) | 외부 아이콘 세트·아이콘 폰트·CDN 사용 0건. 2026-12-29 Lucide v1.96.0·Feather 4.29.2 대조 정확 일치 0건 |
 | 가상 샘플 파일 (`samples/`) | 8 | 8 | 0 | 모두 직접 작성한 테스트 데이터(가상 이름·번호·금액·기관) |
 | 기록용 미리보기 스크린샷 (`preview-*.png`) | 61 (저장소 루트) | 묶음 1 | 0 | `test/verify.py` 등 자체 캡처 산출물 · 사이트 기능에는 쓰이지 않음 |
 | 제3자 라이브러리·글꼴 (`lib/`) | 13 구성요소 | 별도 문서 | 0 | [license-audit-2026-12-31.md](license-audit-2026-12-31.md) 참고 |
 | 사운드(오디오) 자산 | 0 | — | — | 사용 안 함 |
 
-- **출처가 불명확한 아이콘: 0건** → 자체 SVG로 교체한 아이콘: **0건**(교체 불필요). 인라인 SVG는 모두 이 사이트 HTML 안에 직접 작성한 도형이며, 외부 파일·아이콘 세트에서 가져온 것이 없습니다.
+- **출처가 불명확한 아이콘: 0건**. 2026-12-31 로고·파비콘·PWA 아이콘 4파일을 100% 자체 코드 SVG(5-B1)로 교체해 이전 AI 이미지 생성 시안 기반 아이콘은 배포에서 제외했습니다. 인라인 SVG는 모두 이 사이트 HTML 안에 직접 작성한 도형이며, 외부 파일·아이콘 세트에서 가져온 것이 없습니다.
 - **기록 없음으로 남긴 항목**: 인라인 SVG 아이콘 34종의 **개별 작성 일자**(사이트 제작 기간 2026-12-19~2026-12-27 중 HTML을 쓰면서 함께 작성, 개별 일자 미기록). 제작 방식(자체 작성)과 원본 경로(해당 HTML 파일)는 기록되어 있습니다.
 
-> **표 읽는 법 — '기록 없음 0건'은 목록 기입 상태입니다.** 위 표의 `기록 없음 0건`은 이 목록에 자산마다 제작 방식·제작일·원본 경로 칸이 비어 있지 않다는 뜻(목록 기입 완료)이며, 원본의 권리 관계가 확인·정리되었다는 뜻이 아닙니다. **원본 권리 확인 상태는 별도**로 [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)에 적습니다(확인 / 부분 확인 / 미확인). 원본 파일·해시·재현 결과는 2026-12-31에 다시 계산했고, 이미지 생성 서비스의 당시 이용 조건과 인라인 SVG의 개별 작성 이력은 아직 `미확인`입니다.
+> **표 읽는 법 — '기록 없음 0건'은 목록 기입 상태입니다.** 위 표의 `기록 없음 0건`은 이 목록에 자산마다 제작 방식·제작일·원본 경로 칸이 비어 있지 않다는 뜻(목록 기입 완료)이며, 원본의 권리 관계가 확인·정리되었다는 뜻이 아닙니다. **원본 권리 확인 상태는 별도**로 [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)에 적습니다(확인 / 부분 확인 / 미확인). 원본 파일·해시·재현 결과는 2026-12-31에 다시 계산했고, 배포에서 제외된 이전 2026-12-25 이미지 생성 시안의 당시 이용 조건과 인라인 SVG의 개별 작성 이력은 아직 `미확인`입니다.
 
 ## 1. 로고 · 파비콘 · PWA 아이콘
 
 | 항목 | 제작 방식 | 제작일 | 원본 경로 · 근거 |
 |---|---|---|---|
-| 로고 시안 3종 | `media-generation`(AI 이미지 생성)으로 3안 제작 → 운영자(정준 님)가 **1안 · 블루 방패 & 문서 자물쇠** 선택 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png`(선택) · `icon-wod-2.png` · `icon-wod-3.png`(미사용) · 사본 `downloads/icon-wod-1.png` |
-| 사이트 로고(`.logo-mark`) | 위 1안의 형태를 바탕으로 자체 작성한 `assets/favicon.svg`를 `<img>`로 사용 | 2026-12-25 | `assets/favicon.svg` (아래 표) · 21개 HTML의 `.logo-mark` |
-| 파비콘 · PWA 아이콘 | `assets/favicon.svg` · 1024×1024 원본을 Pillow `LANCZOS`로 리샘플(2026-12-25 적용 시 실행한 인라인 명령, 스크립트 파일로 저장되지 않음) | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` · `manifest.webmanifest` · 재현 확인: [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)(같은 리샘플을 다시 수행해 바이트 동일). 참고: `work/make_pwa_icons.py`(2026-12-20)는 **이전** 아이콘(방패·체크 SVG) 생성용으로 현재 배포 아이콘과 무관 |
+| 로고 시안 (현재) | **5-B1 클래식 밸런스** — 100% 자체 코드 기하학 SVG(64×64 뷰박스, 단일 흰 문서 + 대형 자물쇠, 도형 9개: `rect` 5 · `path` 4). 플랫 컬러 4색(`#2563eb` 배경 · `#ffffff` · `#dbeafe` 도그이어 · `#1d4ed8` 가로줄·자물쇠), 외부 이미지·AI 생성물·그라디언트 미사용. 파이썬 생성기 `work/wod-logo-original-v4/gen_svgs.py`로 후보 3종(5-B1·5-B2·5-B3)을 만들어 운영자(정준 님)가 **5-B1**을 선택 | 2026-12-31 | `work/wod-logo-original-v4/option-5b1-balanced.svg` (1,501 B · SHA-256 `931a5f07e1c4ce0e903ea7a9c0640ced7fdbcdcf6f3211a5d8af99606fcc8939`) · 후보 기록 `work/wod-logo-original-v4/MANIFEST.md` |
+| 사이트 로고(`.logo-mark`) | 위 5-B1 SVG를 `assets/favicon.svg`로 **바이트 그대로** 배치(원본과 SHA-256 일치)해 21개 HTML에서 `<img>`로 사용 | 2026-12-31 | `assets/favicon.svg` (아래 표) · 21개 HTML의 `.logo-mark` |
+| 파비콘 | `assets/favicon.svg` (위 5-B1 SVG와 같은 파일) | 2026-12-31 | `assets/favicon.svg` · `manifest.webmanifest` |
+| PWA 아이콘 3종 | `assets/favicon.svg`를 Chromium(Playwright headless)으로 2048×2048 벡터 렌더 → SVG 배경색 `#2563eb`로 모서리까지 채운 전면(full-bleed) 마스터 합성 → Pillow `LANCZOS`로 512·192·180px 축소. 스크립트 `work/wod-logo-5b1/render_icons.py` | 2026-12-31 | `assets/icon-512.png` · `assets/icon-192.png` · `assets/apple-touch-icon.png` · 마스터 `work/wod-logo-5b1/master-2048-fullbleed.png` (53,946 B · SHA-256 `1405e51113bfe4fa514be8b8a5ff7af751d32a055ad732c6f6ca966b5e179e8c`) |
+| (이전) 로고 1안 — 교체됨 | 2026-12-25 `media-generation`(AI 이미지 생성) 시안 3종 중 운영자 선택 1안(`icon-wod-1.png`)을 바탕으로 `assets/favicon.svg`를 작성하고 PNG 3종을 리샘플 → **2026-12-31 5-B1 교체로 배포 파일에서 제외**(기록만 보존) | 2026-12-25 (2026-12-31 교체) | `attachments/2026-12-25/icon-wod-1.png` · `icon-wod-2.png` · `icon-wod-3.png`(미사용) · 이전 해시는 [원본 증빙 확인표](source-evidence-followup-2026-12-31.md) |
 
 ### 파일 대조 (크기 · SHA-256 앞 16자)
 
 | 파일 | 크기 | SHA-256 | 제작 방식 | 제작일 | 원본 경로 |
 |---|---:|---|---|---|---|
-| `assets/favicon.svg` | 1,033 B | `bf362cc78f25494c…` | 자체 제작 벡터(64×64, 블루 방패·접힌 문서·자물쇠) — 같은 톤으로 직접 작성한 SVG | 2026-12-25 | 원본 시안 `attachments/2026-12-25/icon-wod-1.png`(1024×1024) · `assets/favicon.svg` · 반영 커밋 `bffbb7e` · 페이지 내 로고 적용(12-25e) |
-| `assets/icon-512.png` | 172,950 B | `69ff8cc9478d9a66…` | Pillow `LANCZOS` 리샘플(1024→512) — 재현 결과 픽셀 동일 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` (실행 명령은 파일로 저장되지 않음 · [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)) |
-| `assets/icon-192.png` | 22,889 B | `faa04470e69a28f9…` | Pillow `LANCZOS` 리샘플(1024→192) — 재현 결과 픽셀 동일 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` (같은 실행 명령) |
-| `assets/apple-touch-icon.png` | 20,026 B | `6e0e51f1c5a7ca31…` | Pillow `LANCZOS` 리샘플(1024→180) — 재현 결과 픽셀 동일 | 2026-12-25 | `attachments/2026-12-25/icon-wod-1.png` (같은 실행 명령) |
+| `assets/favicon.svg` | 1,501 B | `931a5f07e1c4ce0e…` | 자체 코드 SVG 5-B1(64×64, 단일 흰 문서·대형 자물쇠, 도형 9개, 플랫 컬러, 그라디언트·이미지·AI 생성물 0) — 후보 원본과 바이트 동일 | 2026-12-31 | `work/wod-logo-original-v4/option-5b1-balanced.svg` (SHA-256 일치) · `work/wod-logo-original-v4/gen_svgs.py` · 20261231e 배포 |
+| `assets/icon-512.png` | 13,898 B | `d572f1362fb2a494…` | `favicon.svg`를 2048px로 렌더한 전면 배경(`#2563eb`) 마스터를 Pillow `LANCZOS`로 512px 축소 | 2026-12-31 | `assets/favicon.svg` · `work/wod-logo-5b1/render_icons.py` · `master-2048-fullbleed.png` |
+| `assets/icon-192.png` | 5,267 B | `f08b22ccfc91153a…` | 같은 마스터를 Pillow `LANCZOS`로 192px 축소 | 2026-12-31 | `assets/favicon.svg` · `work/wod-logo-5b1/render_icons.py` · `master-2048-fullbleed.png` |
+| `assets/apple-touch-icon.png` | 5,029 B | `6358203c9fd950a8…` | 같은 마스터를 Pillow `LANCZOS`로 180px 축소 | 2026-12-31 | `assets/favicon.svg` · `work/wod-logo-5b1/render_icons.py` · `master-2048-fullbleed.png` |
 | `samples/sample-application.pdf` | 117,803 B | `601fa647298f9782…` | 가상 신청서 PDF(2쪽, 개인정보 없음) — Python으로 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
 | `samples/sample-notice.pdf` | 105,278 B | `7d4b1f56dec849c5…` | 가상 안내문 PDF(1쪽, 개인정보 없음) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
 | `samples/sample-id-card.png` | 35,631 B | `61fec4893c2884ba…` | 가상 신분증 이미지(모든 이름·번호 가상) — 직접 작성한 테스트 데이터 | 2026-12-24 | `work/make_site_samples.py` |
@@ -44,7 +46,7 @@
 | `samples/sample.hwpx` | 1,436 B | `8a2555ce5364837e…` | HWPX 체험용 샘플(가상 문서) — 직접 작성한 테스트 데이터 | 2026-12-19 | `work/hwpx-src/sample/sample.hwpx`(SHA-256 일치) |
 | `samples/sample.hwp` | 3,584 B | `5e12d0adb7633b14…` | HWP 5.0 체험용 샘플(가상 문서, 제목·본문·가로 병합 표) — 직접 작성한 테스트 데이터 | 2026-12-29 | `work/hwpd/gen_samples.py` → `work/hwpd/sample.hwp`(SHA-256 일치) |
 
-> `assets/icon-512.png`는 `icon-wod-1.png`를 512로 리샘플한 결과와 픽셀 평균 차이 0.0으로 대조 확인했습니다(2026-12-29). AI 생성 시안을 쓴 것은 로고(1안)뿐이며, 도구 아이콘·파비콘 벡터는 직접 작성했습니다.
+> 2026-12-31 현재 배포 아이콘 4파일은 모두 `assets/favicon.svg`(5-B1 자체 코드 SVG)에서 나왔습니다. 세 PNG는 같은 2048px 마스터에서 각각 LANCZOS로 축소했고, SVG의 둥근 배경(rx 14/64)은 웹 표시용이며 PNG는 OS가 모서리를 마스킹하는 홈 화면 아이콘 규격에 맞춰 같은 브랜드 블루로 전면을 채웠습니다. 이전 2026-12-25 AI 생성 시안 1안 기반 아이콘(1,033 B `bf362cc7…` · 172,950 B `69ff8cc9…` · 22,889 B `faa04470…` · 20,026 B `6e0e51f1…`)은 배포에서 내렸고 기록은 [원본 증빙 확인표](source-evidence-followup-2026-12-31.md)에 남깁니다. 이 교체는 아이콘의 제작 방식을 자체 코드 SVG로 바꿨다는 사실 기록이며, 권리 관계가 완전히 정리됐거나 법적으로 안전하다는 판단은 아닙니다.
 
 ## 2. 인라인 SVG 아이콘 92개 기본 도형 — 고유 SVG 34종
 

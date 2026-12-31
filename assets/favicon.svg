@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e6af0"/><stop offset="1" stop-color="#245be8"/></linearGradient>
-    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe2ee"/></linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <path d="M16 33V22.6c0-1.2.7-2.3 1.8-2.8l12.8-6.1c.9-.4 1.8-.7 2.8-.7h4.9c.7 0 1.4.3 1.9.8l7.8 7.9c.5.5.8 1.2.8 1.9V33c0 7.5-4.2 13.3-11.7 17-2.7 1.3-5.9 1.3-8.6 0C20.2 46.3 16 40.5 16 33Z" fill="#ffffff"/>
-  <path d="M32.1 13.1h6.8c.6 0 1.1.2 1.5.6l7.2 7.2c.3.3.3.9-.3 1l-2.6.8-4.1 1.2c-.6.2-1.1.8-1.1 1.4v3.4l-1.2 9.1-7.8-10.6z" fill="url(#fold)" opacity=".9"/>
-  <path d="M32.1 13.1 30.4 20l4.1 4.1 4.5-4.5z" fill="#eef2f9"/>
-  <path d="M31.97 25.19a3.88 3.88 0 1 0 0 7.76 3.88 3.88 0 0 0 0-7.76ZM30.1 31.7l-1.2 6.2c-.1.5.3.9.8.9h4.7c.5 0 .9-.4.8-.9l-1.2-6.2z" fill="#2661ed"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="WorkOnDevice">
+  <title>WorkOnDevice — 5-B1안 클래식 밸런스 (단일 문서 + 대형 자물쇠)</title>
+  <!-- 브랜드 배경 -->
+  <rect width="64" height="64" rx="14" fill="#2563eb"/>
+  <!-- 단일 흰 문서 카드(뒤쪽 하늘색 문서 없음): 도그이어 대각선 컷 -->
+  <path d="M15.5 10.8 H35.2 L42.8 18.4 V44.7 Q42.8 49.2 38.3 49.2 H15.5 Q11 49.2 11 44.7 V15.3 Q11 10.8 15.5 10.8 Z" fill="#ffffff"/>
+  <!-- 접힌 모서리(도그이어) -->
+  <path d="M35.2 10.8 L42.8 18.4 H38 Q35.2 18.4 35.2 15.6 Z" fill="#dbeafe"/>
+  <!-- 본문 가로 줄(자물쇠 자리를 비우고 위쪽에) -->
+  <rect x="15.5" y="22" width="20.8" height="3.4" rx="1.7" fill="#1d4ed8"/>
+  <rect x="15.5" y="29.2" width="13.6" height="3.4" rx="1.7" fill="#1d4ed8"/>
+  <!-- 컷아웃 윤곽(두께 2.3): 자물쇠 둘레를 흰색으로 띄워 문서·배경과 분리 -->
+  <path d="M38.3 40.83 V38.62 A4.8 4.8 0 0 1 47.9 38.62 V40.83" fill="none" stroke="#ffffff" stroke-width="8.3" stroke-linecap="round"/>
+  <rect x="33.2" y="37.33" width="19.8" height="16.6" rx="5.1" fill="#ffffff"/>
+  <!-- 자물쇠 고리(딥 블루) -->
+  <path d="M38.3 40.83 V38.62 A4.8 4.8 0 0 1 47.9 38.62 V40.83" fill="none" stroke="#1d4ed8" stroke-width="3.7" stroke-linecap="round"/>
+  <!-- 자물쇠 몸통(딥 블루) -->
+  <rect x="35.5" y="39.62" width="15.2" height="12" rx="2.8" fill="#1d4ed8"/>
 </svg>
