@@ -1,6 +1,6 @@
 # WorkOnDevice — 자산 제작 기록 (asset provenance)
 
-작성일: 2026-12-31 (캐시 버스팅 `20261231b`) · 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box`, `main`)
+작성일: 2026-12-31 (캐시 버스팅 `20261231c`) · 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box`, `main`)
 목적: 로고·아이콘·샘플 파일마다 **제작 방식 · 제작일 · 원본 경로**를 남기고, 기록이 없는 항목은 숨기지 않고 `기록 없음`으로 적습니다.
 
 ## 0. 요약 (자산 목록 수 ↔ 기록 항목 수)

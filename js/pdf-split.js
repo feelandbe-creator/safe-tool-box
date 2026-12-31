@@ -12,7 +12,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult, bindDropzone,
   blockWindowFileDrop, raf, fetchSampleFile, friendlyError, throwIfBusyCancelled, isBusyCancelled, downloadZip,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
-} from './core.js?v=20261231b';
+} from './core.js?v=20261231c';
 
 const isAbort = () => isBusyCancelled();
 function abortedError() { const e = new Error('사용자가 작업을 취소했습니다.'); e.name = 'AbortError'; e.cancelled = true; return e; }
@@ -486,7 +486,7 @@ async function runExport() {
       // 결과가 준비되면 ‘다음 단계로 바로 이어가기’ — 방금 만든 PDF를 IndexedDB에 잠깐 담아 다음 도구로 넘깁니다.
       showHandoff(els.handoff, { from: 'pdf-split', blob, filename });
       trackToolUse('pdf-split');
-      // 20261231b: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
+      // 20261231c: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 다운로드’ 버튼으로 저장합니다.
       showToast(`PDF 추출 결과가 준비되었습니다 (${jobs[0].indices.length}페이지) — ‘크게 확인’으로 확인한 뒤 ‘⬇ .pdf 다운로드’를 눌러 저장하세요.`);
       return;
     }
@@ -504,7 +504,7 @@ async function runExport() {
       totalBytes += blob.size;
       await raf();
       if (isAbort()) break;
-      // 20261231b: 파일을 만들 때마다 자동 다운로드하지 않습니다 — 결과 확인 후 ‘⬇ .pdf 모두 다운로드’/ZIP 버튼으로 저장합니다.
+      // 20261231c: 파일을 만들 때마다 자동 다운로드하지 않습니다 — 결과 확인 후 ‘⬇ .pdf 모두 다운로드’/ZIP 버튼으로 저장합니다.
     }
     if (isAbort()) { throw abortedError(); }
     updateBusy('', 1);
@@ -528,7 +528,7 @@ async function runExport() {
       note: results.length > 1 ? `결과가 ${results.length}개 파일이라 첫 번째 파일(${results[0].filename})을 다음 단계로 넘깁니다.` : '',
     });
     trackToolUse('pdf-split');
-    // 20261231b: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 모두 다운로드’/‘📦 ZIP 한 번에 받기’ 버튼으로 저장합니다.
+    // 20261231c: 자동 다운로드하지 않습니다 — 확인 후 결과 카드의 ‘⬇ .pdf 모두 다운로드’/‘📦 ZIP 한 번에 받기’ 버튼으로 저장합니다.
     showToast(`PDF 분할 완료 — ${results.length}개 파일이 준비되었습니다. ‘크게 확인’으로 확인한 뒤 저장 버튼을 눌러 주세요.`);
   } catch (err) {
     if (err?.name === 'AbortError' || err?.cancelled) {

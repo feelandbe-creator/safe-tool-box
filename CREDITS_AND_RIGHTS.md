@@ -1,6 +1,6 @@
 # WorkOnDevice — 배포 파일 · 라이선스 · 권리 대조표
 
-최종 대조: 2026-12-31 (캐시 버스팅 `20261231b` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
+최종 대조: 2026-12-31 (캐시 버스팅 `20261231c` · 라이브러리 대조 2026-12-29, 2026-12-31 재확인)
 대상: `workondevice.com` (GitHub `feelandbe-creator/safe-tool-box`, GitHub Pages + Cloudflare)
 방법: 이 저장소에 **실제로 배포되는 파일**을 열어 버전 문자열·라이선스 고지·포함된 파일 목록을 직접 확인하고, `about.html`의 라이선스 표 및 `lib/` 안의 라이선스 전문과 1:1 대조했습니다.
 
@@ -180,7 +180,7 @@ grep -o '<details class="lic-details">' third-party-licenses.html | wc -l
 
 QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. 상표권자의 안내: https://www.qrcode.com/ko/faq.html
 
-이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다. (2026-12-31 `20261231b`: `qr-generator.html` 본문 하단·푸터 바로 위에도 같은 상표 안내를 병기했습니다.)
+이 안내는 DENSO WAVE 공식 FAQ의 권고를 반영한 것으로, 별도 사용료가 필요하다는 뜻이 아닙니다. `qr-generator.html`과 `third-party-licenses.html`에 표시합니다. (2026-12-31 `20261231c`: `qr-generator.html` 본문 하단·푸터 바로 위에도 같은 상표 안내를 병기했습니다.)
 
 Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/sources/`에서 직접 제공**하도록 조치했습니다 — `lib/sources/fonts-liberation_1.07.4.orig.tar.gz` (2,937,949 B · SHA-256 `ad98b7498dc2992f7f0868f79b65ce4a720a3acdb63ab3f1f1cb6881117a5406`, FontForge `.sfd` 원본 소스·`Makefile`·`scripts/`·`License.txt`·`COPYING` 포함). Debian 소스 아카이브·업스트림 저장소 링크는 외부 참고용으로 함께 두며, 라이브 다운로드(HTTP 200·크기·SHA-256 일치)로 확인했습니다(`lib/licenses/LiberationSans-SOURCE.md` §3·§5). 기존 표의 버전/해시/제작 설명은 이전 작업 기록이며 이번 추가 검토에서 모든 바이너리를 재검증한 것은 아닙니다. 자체 코드·샘플·아이콘도 창작 원본과 참조/생성 이력 보존이 필요합니다. WorkOnDevice 명칭과 로고의 공식 등록부 유사상표 조사는 미완료입니다.
 
@@ -192,7 +192,7 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **아이콘·샘플 대조**: HTML 내 인라인 SVG 기본 도형 92종을 Lucide v1.96.0·Feather 4.29.2 아이콘과 대조해 정확 일치 0건. 로고·PWA 아이콘은 `assets/favicon.svg` 시안을 쓰며, `samples/*`(PDF 2종·이미지 4종·HWPX·HWP)는 모두 ‘가상·샘플’ 표기가 있는 체험용 파일로, 외부 사이트의 예시·이미지와 일치하는 항목을 찾지 못했습니다.
 - **변경 (애매 항목을 우리 문구·표기로 정리)**
   1. 홈 히어로 헤드라인: `파일은 내 컴퓨터를 떠나지 않습니다.` → `올리지 않고, 내 브라우저에서 끝냅니다.` (같은 문장이 타 사이트들의 소제목·설명에 그대로 쓰이고 있어 교체)
-  2. 헤더 슬로건(21개 페이지): `설치·가입·업로드 없이, 내 기기 안에서 바로` → `파일은 올리지 않고, 일은 이 기기에서` (‘설치·가입·업로드 없이’ 조합이 타 한국 도구 사이트의 안내 문구와 겹침)
+  2. 헤더 슬로건(21개 페이지): `설치·가입·업로드 없이, 내 기기 안에서 바로` → 새 헤더 슬로건으로 교체(‘설치·가입·업로드 없이’ 조합이 타 한국 도구 사이트의 안내 문구와 겹침). 현행 문구는 `파일은 어디에도 올리지 않고, 작업은 이 기기에서만`(2026-12-31c 확정)
   3. 상표 안내 보강: PDF 도구 5종(`pdf-merge`·`pdf-split`·`pdf-edit`·`pdf-watermark`·`pdf-mask`) ‘알아두면 좋은 점’ 첫 항목에 Adobe·Acrobat·PDF 상표·독립 도구 안내, `csv-fix.html`에 Microsoft·Excel 안내, `hwpx-markdown.html`에 한글과컴퓨터·OpenAI·Anthropic·Notion·Obsidian·GitHub 안내, `about.html` 제휴·보증 고지에 상표 권리자 목록, `third-party-licenses.html`에 일반 상표 고지 추가.
   4. `test/verify.py`의 헤더 슬로건·홈 헤드라인 검사를 새 문구로 갱신.
 - **유지**: 기능·규격·URL 경로·15종 도구명·색 조합·레이아웃·아이콘·샘플·라이브러리와 라이선스 16종 전문(버전·해시·파일 수는 현재 배포 파일과 일치 확인). `RIGHTS_INVENTORY.csv`는 기준 커밋 `9a074d7` 시점 스냅샷으로 그대로 둠.
@@ -206,7 +206,7 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **조사 항목(조사 시점 변경 없음 → 2026-12-30 개명)**: 확장프로그램 동명 확인(같은 이름의 다른 Chrome 확장프로그램 존재)과 운영자 실명·개인 이메일 노출 축소는 후보만 조사해 보고했고, 조사 시점에는 사이트·확장프로그램 이름과 운영자 표기를 바꾸지 않았습니다. 이어 2026-12-30 운영자 결정으로 확장프로그램 이름만 `FocusOnDevice (집중 모드 · 웹페이지 메모)`로 변경했습니다(운영자 표기·URL 경로·확장 ID·저장 키는 유지).
 - **유지**: 홈 헤드라인·헤더 슬로건·홈 히어로 `.hero-note`("(광고·방문 통계 스크립트 요청은 별도)")·라이선스 16종·Liberation Sans 대응 소스와 SHA-256·마스킹 페이지 광고 스크립트 제외·모자이크 한계 고지.
 
-## 추가 검토 — 2026-12-31 (캐시 버스팅 `20261231b` · 모바일 완성도 P0~P2 + 권리 보완)
+## 추가 검토 — 2026-12-31 (캐시 버스팅 `20261231c` · 모바일 완성도 P0~P2 + 권리 보완)
 
 - **문서**: [docs/asset-provenance.md](docs/asset-provenance.md)(로고·아이콘·샘플 제작 기록) · [docs/license-audit-2026-12-31.md](docs/license-audit-2026-12-31.md)(라이선스 최종 대조표) · [docs/trademark-wording-audit-2026-12-31.md](docs/trademark-wording-audit-2026-12-31.md)(상표 사용 문구 점검) · [docs/trademark-registry-check-2026-12-31.md](docs/trademark-registry-check-2026-12-31.md)(KIPRIS·USPTO·WIPO 직접 조회 기록).
 - **자산 제작 기록**: 인라인 SVG 아이콘 151개 인스턴스 · 고유 SVG 34종 · 고유 기본 도형 92종(전부 HTML 안에 직접 작성한 stroke SVG · 출처 불명확 0건) · 로고/파비콘/PWA 아이콘 4파일(2026-12-25 AI 이미지 생성 시안 3종 중 운영자 선택 1안을 바탕으로 파비콘은 자체 SVG로 작성, PNG 3종은 Pillow LANCZOS 리샘플) · 가상 샘플 8종(`work/make_site_samples.py`·`work/hwpx-src`·`work/hwpd/gen_samples.py`). 개별 아이콘 작성 일자만 `기록 없음`.
@@ -216,3 +216,12 @@ Liberation Sans 1.07.4 대응 소스는 2026-12-29에 **같은 사이트 `lib/so
 - **확장프로그램 표기 순서 통일(운영자 승인 지시)**: 영문 이름 우선 `<영문 이름> (<한글 설명>)` 형식으로 홈 카드·PDF 도구 5종 배너·about·README를 통일 — `Local PDF Shield (로컬 PDF 안심 편집기)` · `FocusOnDevice (집중 모드 · 웹페이지 메모)`. 확장 ID·스토어 링크·`data-ext` 값은 그대로. (크롬 웹스토어에 제출된 확장 이름 자체는 바꾸지 않았습니다 — PDF 확장 manifest 이름은 `로컬 PDF 안심 편집기 (Local PDF Shield)` 순서 그대로입니다.)
 - **바뀌지 않은 것**: 푸터의 운영자 실명·문의 메일(`© 2026 WorkOnDevice · 운영자 박정준 · 문의 j2doc@naver.com`)은 이번 작업에서 임의로 삭제·수정하지 않았습니다(축소 후보안 3안은 [docs/footer-exposure-options-2026-12-31.md](docs/footer-exposure-options-2026-12-31.md)에 정리만 함).
 - **바뀌지 않은 것(유지 확인)**: PDF 마스킹·이미지 가리기 0곳 저장 잠금(이번에 잠긴 버튼을 무채색 회색으로 더 분명히 표시 + 짧은 안내 문구 추가) · 마스킹 자동 검증 · 로컬 처리 고지 · 샘플 즉시 시험 · 한국어 제출 흐름 · HWP/HWPX·CSV 한국 특화 도구 · 라이선스 고지·출처 기록.
+
+## 추가 검토 — 2026-12-31c (상단 헤더 문구 확정 `파일은 어디에도 올리지 않고, 작업은 이 기기에서만`)
+
+- **헤더 슬로건 전면 교체**: 운영자 확정 문구 `파일은 어디에도 올리지 않고, 작업은 이 기기에서만`으로 21개 HTML(index·about·contact·privacy·404·third-party-licenses + 도구 15종)의 `<span class="header-slogan">`을 일괄 교체. 마크업은 `<span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span>` 두 조각.
+- **PC(761px 이상)**: 로고 오른쪽·테마 스위치 왼쪽 한 줄 — `13px`·중간 회색(`#64748b`, 다크 `#94a3b8`)·세로 구분선 1px·헤더 높이 67px 유지. 768px에서도 테마 스위치와 겹침 0·말줄임 0.
+- **모바일(760px 이하)**: 종전 `display: none` 숨김을 없애고 헤더 두 번째 줄(`order: 4`·`flex: 1 0 100%`·가운데 정렬·위쪽 구분선·`11.5px` 굵기 700)에 권장 줄바꿈 `파일은 어디에도 올리지 않고,` / `작업은 이 기기에서만` 두 줄로 표시. 320·390px에서 로고·`시스템|라이트|다크` 스위치·`☰` 버튼과 겹침 0, 헤더 높이 108px(`--header-h: 108px`, `scroll-padding-top: calc(var(--header-h) + 17px)`). 다크 모드 구분선 색 `#334155` 유지.
+- **문구 정합(광고·분석 예외 고지와 분리)**: `privacy.html` 요약·본문에 `파일은 어디에도 올리지 않고, 작업은 이용자 기기에서만 이루어집니다` 문장과 2항 ‘전송 여부’의 `(어떤 외부 서버에도 업로드하지 않음)`을 보강. 광고·방문 통계 예외 안내(`광고·방문 통계·호스팅(GitHub Pages/Cloudflare)·이메일 문의(j2doc@naver.com)의 정보 처리는 아래에서 별도로 안내합니다`, 6항 광고·쿠키 절, 17개 페이지 AdSense·마스킹 2페이지 광고 제외)는 그대로 유지. 홈 헤드라인 `올리지 않고, 내 브라우저에서 끝냅니다.`·`about.html` `오로지 당신의 디바이스 안에서만 작업합니다.`·`.hero-note`(“광고·방문 통계 스크립트 요청은 별도”)는 새 문구와 어긋나지 않아 유지.
+- **검증**: `test/verify.py` 상수 `HEADER_SLOGAN`을 새 문구로 갱신, 데스크톱 한 줄·모바일 두 줄(`slogan_mobile_ok`)·헤더 경계(760/761px)·390px 다크/라이트 18개 페이지 헤더 검사를 갱신하고 ZS-1~ZS-8(정적 21개 HTML 옛 문구 0건, privacy 분리, PC 1440, 모바일 390·320) 추가. 캐시 버스팅 `20261231c`.
+- **바뀌지 않은 것**: 도메인(`workondevice.com`)·AdSense 게시자·계정·결제·푸터 운영자 실명/문의 메일·URL 경로·도구명·라이선스.
