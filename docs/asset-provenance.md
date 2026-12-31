@@ -1,6 +1,6 @@
 # WorkOnDevice — 자산 제작 기록 (asset provenance)
 
-작성일: 2026-12-31 (캐시 버스팅 `20261231e`) · 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box`, `main`)
+작성일: 2026-12-31 (캐시 버스팅 `20261231f`) · 대상: `workondevice.com` 배포 파일 (`feelandbe-creator/safe-tool-box`, `main`)
 목적: 로고·아이콘·샘플 파일마다 **제작 방식 · 제작일 · 원본 경로**를 남기고, 기록이 없는 항목은 숨기지 않고 `기록 없음`으로 적습니다.
 
 ## 0. 요약 (자산 목록 수 ↔ 기록 항목 수)
@@ -33,7 +33,7 @@
 
 | 파일 | 크기 | SHA-256 | 제작 방식 | 제작일 | 원본 경로 |
 |---|---:|---|---|---|---|
-| `assets/favicon.svg` | 1,501 B | `931a5f07e1c4ce0e…` | 자체 코드 SVG 5-B1(64×64, 단일 흰 문서·대형 자물쇠, 도형 9개, 플랫 컬러, 그라디언트·이미지·AI 생성물 0) — 후보 원본과 바이트 동일 | 2026-12-31 | `work/wod-logo-original-v4/option-5b1-balanced.svg` (SHA-256 일치) · `work/wod-logo-original-v4/gen_svgs.py` · 20261231e 배포 |
+| `assets/favicon.svg` | 1,501 B | `931a5f07e1c4ce0e…` | 자체 코드 SVG 5-B1(64×64, 단일 흰 문서·대형 자물쇠, 도형 9개, 플랫 컬러, 그라디언트·이미지·AI 생성물 0) — 후보 원본과 바이트 동일 | 2026-12-31 | `work/wod-logo-original-v4/option-5b1-balanced.svg` (SHA-256 일치) · `work/wod-logo-original-v4/gen_svgs.py` · 20261231f 배포 |
 | `assets/icon-512.png` | 13,898 B | `d572f1362fb2a494…` | `favicon.svg`를 2048px로 렌더한 전면 배경(`#2563eb`) 마스터를 Pillow `LANCZOS`로 512px 축소 | 2026-12-31 | `assets/favicon.svg` · `work/wod-logo-5b1/render_icons.py` · `master-2048-fullbleed.png` |
 | `assets/icon-192.png` | 5,267 B | `f08b22ccfc91153a…` | 같은 마스터를 Pillow `LANCZOS`로 192px 축소 | 2026-12-31 | `assets/favicon.svg` · `work/wod-logo-5b1/render_icons.py` · `master-2048-fullbleed.png` |
 | `assets/apple-touch-icon.png` | 5,029 B | `6358203c9fd950a8…` | 같은 마스터를 Pillow `LANCZOS`로 180px 축소 | 2026-12-31 | `assets/favicon.svg` · `work/wod-logo-5b1/render_icons.py` · `master-2048-fullbleed.png` |

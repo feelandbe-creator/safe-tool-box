@@ -6,11 +6,11 @@
 //  - 외부 전송 없음: ZIP 해제·압축 해제는 브라우저 내장 DecompressionStream, 나머지는 순수 JS
 // =========================================================================
 
-import { convertToDocx } from './hwp-docx-engine.js?v=20261231e';
+import { convertToDocx } from './hwp-docx-engine.js?v=20261231f';
 import {
   downloadBlob, formatBytes, showToast, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, buildZipBlob, baseName, trackToolUse,
-} from './core.js?v=20261231e';
+} from './core.js?v=20261231f';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
