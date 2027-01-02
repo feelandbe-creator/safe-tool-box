@@ -821,6 +821,10 @@ a { color: inherit; }
 .check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
 .check-list li b { color: #0f172a; font-weight: 800; }
 .related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+#changelog td:nth-child(1), #changelog td:nth-child(2), #changelog th { white-space: nowrap; }
+@media (max-width: 640px) {
+  #changelog td:nth-child(1), #changelog td:nth-child(2), #changelog th { white-space: normal; }
+}
 @media (max-width: 720px) {
   .case-grid { grid-template-columns: 1fr; }
 }
