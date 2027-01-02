@@ -12,7 +12,7 @@ import {
   renderResult, hideResult, bindDropzone, blockWindowFileDrop,
   fetchSampleFile, friendlyError, throwIfBusyCancelled,
   showHandoff, hideHandoff, initHandoff, clearHandoffBanner, trackToolUse,
-} from './core.js?v=20261231f';
+} from './core.js?v=20270102a';
 
 const WM_ANGLE_DEG = 35;
 const WM_FONT_STACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif';

@@ -11,7 +11,7 @@ import {
   showToast, showBusy, updateBusy, hideBusy, renderResult, hideResult,
   bindDropzone, blockWindowFileDrop, openImageBitmap, raf,
   fetchSampleFile, friendlyError, throwIfBusyCancelled, downloadZip, trackToolUse,
-} from './core.js?v=20261231f';
+} from './core.js?v=20270102a';
 
 const FORMATS = {
   webp: { mime: 'image/webp', ext: 'webp', label: 'WebP' },

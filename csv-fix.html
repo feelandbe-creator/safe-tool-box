@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/csv-fix.html">
   <meta property="og:url" content="https://workondevice.com/csv-fix.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="엑셀 한글 깨짐 CSV 복구 — UTF-8 BOM 변환 | WorkOnDevice">
   <meta property="og:description" content="엑셀에서 한글이 깨진 CSV 파일의 인코딩을 자동으로 감지해, 한국어 엑셀에서 깨지지 않는 UTF-8 BOM CSV로 변환합니다. 파일은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -785,6 +785,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2292,14 +2332,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2325,7 +2365,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2334,7 +2374,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2357,7 +2397,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2365,7 +2405,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2732,6 +2772,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3874,50 +3924,66 @@ canvas, img { max-width: 100%; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "왜 엑셀에서 한글이 깨지나요?",
+          "name": "인코딩이 ‘EUC-KR(CP949)’로 감지됐는데 저장하면 정말 안 깨지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "윈도우 한국어 엑셀은 CSV 파일을 더블클릭해 바로 열 때 기본적으로 CP949(EUC-KR 계열) 인코딩으로 읽습니다. 파일이 UTF-8(BOM 없음)이면 한글 바이트를 잘못 해석해 ‘Ã¬â€¹œìš¸’처럼 깨집니다. 파일 앞에 BOM(EF BB BF)을 붙이면 엑셀에서 더블클릭해 바로 열 때도 UTF-8로 인식해 정상 표시됩니다. (엑셀의 데이터 가져오기 기능을 쓰면 BOM이 없어도 파일 원본 인코딩을 UTF-8로 지정해 열 수 있습니다.)"
+            "text": "네. EUC-KR(CP949)은 한국어 윈도우에서 쓰는 대표 인코딩이고, 이 도구는 그 바이트를 유니코드로 해석해 UTF-8로 다시 씁니다. 변환 후 미리보기 표에서 한글이 제대로 보이는지 먼저 확인하고 저장하세요. 미리보기에서도 깨져 보인다면 그 파일은 이미 글자 정보가 손상된 경우일 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "BOM(바이트 순서 표시)이 뭐예요?",
+          "name": "‘UTF-8 + BOM’과 ‘UTF-8 (BOM 없음)’ 중 무엇을 골라야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "파일 맨 앞에 붙는 3바이트(EF BB BF) 표식으로, ‘이 파일은 UTF-8이다’라고 알려 주는 역할을 합니다. 엑셀에서 CSV를 더블클릭해 바로 열 때 UTF-8로 인식시키는 데 도움이 됩니다. 다만 BOM이 있어야만 엑셀이 UTF-8을 읽을 수 있는 것은 아니며, 데이터 가져오기로 열면 BOM 없이도 인코딩을 UTF-8로 지정할 수 있습니다."
+            "text": "윈도우 엑셀에서 더블클릭해 바로 열 목적이면 ‘UTF-8 + BOM’이 편합니다. 반면 파이썬·DB·다른 프로그램으로 읽히거나 첫 열 이름에 BOM이 들어가는 것이 문제가 되는 경우에는 ‘UTF-8 (BOM 없음)’을 고르고, 엑셀에서는 ‘데이터 가져오기 → 파일에서’로 UTF-8을 지정해 여세요."
           }
         },
         {
           "@type": "Question",
-          "name": "이미 깨진 글자가 파일에 저장된 경우도 고쳐지나요?",
+          "name": "이미 깨진 글자가 ‘?’, ‘□’로 바뀌어 저장된 파일도 고칠 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "복구 가능한 경우 — 파일 자체는 EUC-KR(CP949)인데 UTF-8로 잘못 읽혀 깨져 보이거나, UTF-8 파일을 엑셀이 CP949로 읽어 깨진 경우에는 인코딩을 바꿔 저장하면 원래 한글이 그대로 돌아옵니다. 복구 어려운 경우 — 엑셀에서 깨진 글자를 그대로 저장해 이미 잘못된 문자(예: ‘?’, ‘□’)로 바뀌었거나 글자 정보가 유실된 경우, 파일 자체가 손상되어 열리지 않는 경우에는 어떤 도구로도 원래 글자를 되살릴 수 없습니다. 이 도구는 ‘인코딩을 잘못 읽은 파일’을 고치는 도구이며, 이미 사라진 글자를 복원하지는 않습니다."
+            "text": "아니요. ‘?’나 ‘□’는 원래 글자 정보가 사라진 자리라 어떤 도구로도 되돌릴 수 없습니다. 인코딩을 잘못 읽어 화면에만 이상하게 보이는 파일, 또는 원본 인코딩과 다른 인코딩으로 열어 깨진 파일만 이 도구로 복구됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "파일이 서버로 업로드되나요?",
+          "name": "행이 아주 많은 CSV도 저장할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. CSV 파일은 브라우저의 TextDecoder로만 읽고 다시 UTF-8로 만들어 저장합니다. 외부 전송이 없습니다."
+            "text": "저장 파일에는 미리보기의 8행 × 6열을 포함해 전체 내용이 들어갑니다. 다만 수십 MB가 넘는 파일은 브라우저 탭이 읽는 동안 메모리를 많이 쓰므로, 30MB가 넘으면 안내가 표시됩니다. 그런 파일은 엑셀에서 텍스트 가져오기로 UTF-8을 지정해 직접 여는 편이 빠를 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "구분자가 쉼표가 아닌 TSV(탭) 파일도 되나요?",
+          "name": "탭으로 구분된 TSV나 텍스트 파일도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 확장자가 .tsv이면 같은 방식으로 UTF-8 BOM을 붙여 저장합니다. 미리보기는 쉼표 기준으로 표시되므로 구분자가 다르면 첫 열에 전체 내용이 보일 수 있지만, 저장 결과에는 원본 구분자가 그대로 유지됩니다."
+            "text": "확장자가 .tsv · .csv · .txt이면 같은 방식으로 인코딩을 감지해 저장합니다. .tsv는 확장자를 유지한 채 ‘원본이름_UTF-8BOM.tsv’로 저장되고 탭 구분은 그대로 남습니다. 다만 미리보기 표는 쉼표 기준으로 그려지므로 TSV는 첫 열에 전체 내용이 길게 보일 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?",
+          "name": "저장한 CSV를 열었더니 긴 번호의 앞자리 0이 사라졌어요.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 아이폰 Safari에서도 같은 방식으로 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘파일 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone)을 골라 CSV를 불러옵니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. (기기 설정에 따라 저장 위치를 묻는 창이 뜰 수 있습니다) ③ 엑셀 모바일 앱에서는 ‘파일’ 앱의 ‘다운로드’ 폴더에서 CSV를 열면 됩니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요."
+            "text": "인코딩과 상관없이 엑셀이 숫자처럼 생긴 값을 자동으로 숫자로 바꾸면서 생기는 현상입니다. 엑셀의 ‘데이터 가져오기 → 파일에서’로 불러와 해당 열의 형식을 ‘텍스트’로 지정하면 010… 같은 앞자리 0이 유지됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰(휴대폰)에서도 되나요? 아이폰에서 받은 CSV를 고칠 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아이폰 Safari에서도 인코딩 변환은 휴대폰 안에서 끝납니다. 메일·메신저 첨부 CSV는 ‘파일’ 앱에 먼저 저장해 두고 파일 선택 창의 ‘파일 앱’에서 불러오세요. 변환된 파일은 ‘파일’ 앱의 다운로드 폴더에서 열어 엑셀 앱이나 Numbers로 보내면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "변환했는데 결과 카드에 ‘인코딩을 정확히 알아내지 못했어요’가 떠요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "파일 앞부분의 바이트만으로는 어떤 인코딩인지 확정할 수 없을 때 나오는 안내입니다. 가장 흔한 원인은 파일이 이미 한 번 깨진 문자로 저장되었거나, 일반 텍스트와 구분이 안 되는 짧은 내용뿐인 경우입니다. 엑셀에서 원본을 ‘CSV UTF-8’로 다시 저장해 비교해 보거나, 원본을 보낸 곳에서 다시 받아 보세요."
           }
         }
       ]
@@ -3934,7 +4000,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3952,7 +4018,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3994,6 +4060,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -4110,36 +4177,53 @@ canvas, img { max-width: 100%; }
     <div class="wrap">
       <div class="tool-article">
 
-        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+                <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
           <section aria-labelledby="sec-howto">
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
-              <li>엑셀에서 한글이 깨진 <b>CSV 파일</b>을 끌어다 놓거나 클릭해서 선택합니다. 파일이 없다면 <b>‘한글 깨짐(EUC-KR/CP949) 샘플 불러오기’</b> 버튼으로 가상 샘플을 바로 시험해 볼 수 있습니다.</li>
-              <li>자동으로 인코딩을 감지합니다. (UTF-8 BOM / UTF-8 / EUC-KR·CP949 / UTF-16)</li>
-              <li>화면의 <b>변환 전(원본 파일)</b>과 <b>변환 후(UTF-8 BOM)</b> 미리보기를 나란히 비교해 한글이 정상으로 바뀌었는지 확인합니다. 저장 형식은 기본 ‘UTF-8 + BOM(엑셀 권장)’입니다.</li>
-              <li><b>‘UTF-8 BOM CSV로 저장 · 다운로드’</b>를 누른 뒤, 받은 파일을 엑셀에서 <b>더블클릭해 바로 열면</b> 한글이 깨지지 않습니다. BOM 없이 저장하려면 ‘UTF-8 (BOM 없음)’을 고르고, 엑셀의 ‘데이터 가져오기 → 파일에서’로 UTF-8 인코딩을 지정해 여세요.</li>
+              <li>엑셀에서 한글이 깨진 CSV를 드롭존에 올립니다. 파일이 없다면 <b>‘한글 깨짐(EUC-KR/CP949) 샘플 불러오기’</b>로 가상 샘플을 넣어 동작을 먼저 볼 수 있습니다.</li>
+              <li>파일을 읽는 즉시 인코딩을 자동으로 판별합니다 — UTF-8 BOM · UTF-8 · EUC-KR(CP949) · UTF-16 중 하나로 읽고, 결과 카드에 ‘무엇으로 저장된 파일인지’를 표시합니다.</li>
+              <li><b>변환 전(원본 파일)</b>과 <b>변환 후(UTF-8 BOM)</b> 미리보기를 나란히 비교해 한글이 제대로 돌아왔는지 확인합니다. 미리보기 표는 앞부분 최대 8행 × 6열만 보여 줍니다.</li>
+              <li>저장 형식은 기본 ‘UTF-8 + BOM(엑셀 권장)’입니다. BOM 없이 저장해야 하는 곳이라면 ‘UTF-8 (BOM 없음)’을 고릅니다.</li>
+              <li><b>‘UTF-8 BOM CSV로 저장 · 다운로드’</b>를 누르면 ‘원본이름_UTF-8BOM.csv’로 저장되고 다운로드가 시작됩니다. 받은 파일을 엑셀에서 <b>더블클릭해 바로 열면</b> 한글이 깨지지 않습니다.</li>
             </ol>
-            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+            <div class="howto-check">
+              <h3><span aria-hidden="true">✔</span>저장한 CSV를 엑셀에서 열어 확인할 것</h3>
+              <ul class="check-list">
+                <li>엑셀에서 받은 파일을 더블클릭해 열어 한글 열 이름과 첫 몇 행이 정상으로 보이는지 확인합니다. 깨진 글자가 남아 있으면 감지된 인코딩이 원본과 다른 것이니 원본 파일을 다시 확인하세요.</li>
+                <li>행·열 수가 원본과 같은지, 쉼표 안의 값이나 따옴표가 그대로인지 확인합니다. 이 도구는 구분자와 값을 바꾸지 않고 인코딩만 바꿉니다.</li>
+                <li>날짜나 앞자리 0이 있는 값(예: 01012345678)이 엑셀에서 자동 변환으로 바뀌지 않았는지 봅니다. 엑셀의 자동 서식은 인코딩과 무관하게 일어나므로, 필요하면 ‘데이터 가져오기’에서 해당 열을 텍스트로 지정하세요.</li>
+                <li>BOM 없음으로 저장한 파일을 다른 프로그램(파이썬·DB 적재 등)에서 열 때 첫 열 이름 앞에 보이지 않는 문자가 없는지 확인합니다.</li>
+                <li>TSV(탭 구분) 파일을 넣었다면 저장 이름이 .tsv로 유지되고, 엑셀에서 탭으로 열이 나뉘는지 확인합니다.</li>
+              </ul>
+            </div>
+            <p class="note-text">CSV 파일은 브라우저 안에서만 읽고 새 인코딩으로 다시 만들어지며 원본은 그대로 남습니다. 30MB를 넘는 파일은 처리 전에 안내가 뜨고, 아주 큰 파일은 탭 메모리를 많이 씁니다.</p>
           </section>
           <section aria-labelledby="sec-usecase">
             <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-            <ul class="tip-list">
-              <li>은행·카드사·정부 사이트에서 내려받은 <b>CSV</b>를 엑셀에서 열었더니 한글이 깨졌을 때</li>
-              <li>다른 프로그램(맥·리눅스·구글 스프레드시트)에서 저장한 CSV를 <b>한국어 엑셀</b>에서 열 때</li>
-              <li><b>EUC-KR</b>로 저장된 예전 CSV를 UTF-8 환경으로 옮길 때</li>
-              <li>엑셀에서 ‘CSV UTF-8’로 저장한 파일을 <b>일관되게 관리</b>할 때</li>
-            </ul>
+            <div class="case-grid">
+              <article class="case-card">
+                <span class="case-tag">실제 상황 1 · 은행·카드사에서 받은 거래 내역</span>
+                <h3>내려받은 CSV를 엑셀에서 열었더니 한글이 ‘Æ¯’처럼 깨졌을 때</h3>
+                <p>은행·카드사·정부 사이트가 내려준 CSV는 EUC-KR(CP949)로 저장된 경우가 많은데, 최근 엑셀은 기본을 UTF-8로 바꾸면서 서로 인코딩이 어긋나 깨져 보입니다. 파일을 이 도구에 넣어 EUC-KR(CP949)로 감지되는지 확인하고 UTF-8 BOM CSV로 저장한 뒤 다시 열면 한글이 그대로 돌아옵니다.</p>
+              </article>
+              <article class="case-card">
+                <span class="case-tag">실제 상황 2 · 다른 프로그램이 만든 CSV</span>
+                <h3>맥·리눅스·스프레드시트에서 저장한 UTF-8 CSV가 한국어 엑셀에서 깨질 때</h3>
+                <p>다른 도구에서 ‘UTF-8(BOM 없음)’으로 내보낸 CSV를 윈도우 한국어 엑셀에서 더블클릭해 열면 한글이 깨집니다. 이 도구에서 ‘UTF-8 + BOM’을 골라 저장하면 엑셀이 바로 UTF-8로 인식합니다. 반대로 첫 열 이름에 보이지 않는 문자가 생기는 것이 싫다면 ‘UTF-8 (BOM 없음)’을 고르고 엑셀의 ‘데이터 가져오기’로 인코딩을 지정해 여세요.</p>
+              </article>
+            </div>
           </section>
           <section aria-labelledby="sec-care">
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
-              <li><b>상표 안내</b> — Microsoft·Excel은 Microsoft Corporation의 상표 또는 등록상표입니다. 이 도구는 Microsoft와 제휴·보증 관계가 없는 독립 도구입니다.</li>
-              <li>감지한 인코딩(UTF-8 BOM · UTF-8 · EUC-KR/CP949 · UTF-16)은 결과 카드에 표시됩니다. 미리보기 표에서 한글이 정상인지 먼저 확인하세요.</li>
-              <li>엑셀에서 바로 열기 좋은 <b>UTF-8 + BOM</b>이 기본 저장 형식이며, 필요하면 ‘UTF-8 (BOM 없음)’을 고를 수 있습니다.</li>
-              <li>미리보기 표는 앞부분 최대 8행 × 6열만 보여 주지만, 저장 파일에는 전체 내용이 들어갑니다.</li>
-              <li>쉼표·탭 같은 구분자와 값을 바꾸지 않고, 인코딩만 바꿔 다시 저장합니다.</li>
-              <li><b>복구 가능/불가 구분:</b> 인코딩을 잘못 읽어 ‘깨져 보이는’ 파일은 복구됩니다. 하지만 이미 깨진 문자가 ‘?’·‘□’처럼 저장되어 글자 정보가 사라졌거나 파일이 손상된 경우는 복구할 수 없습니다. 원본 파일은 수정되지 않으니 변환 결과를 미리보기로 꼭 확인하세요.</li>
-              <li>BOM은 엑셀에서 파일을 더블클릭해 바로 열 때의 호환성을 위한 것입니다. BOM이 없어도 엑셀 ‘데이터 가져오기’로 UTF-8을 지정해 열 수 있으며, 다른 프로그램에서는 오히려 첫 열 이름 앞에 보이지 않는 문자가 생길 수 있습니다.</li>
+              <li>상표 안내 — Microsoft·Excel은 Microsoft Corporation의 상표 또는 등록상표입니다. 이 도구는 Microsoft와 제휴하거나 보증받지 않은 독립 도구입니다.</li>
+              <li>복구 가능한 경우 — 파일 자체는 EUC-KR(CP949)인데 UTF-8로 잘못 읽혀 깨져 보이거나, UTF-8 파일을 엑셀이 CP949로 읽어 깨진 경우에는 인코딩을 바꿔 저장하면 원래 한글이 그대로 돌아옵니다.</li>
+              <li>복구 어려운 경우 — 엑셀에서 깨진 글자를 그대로 저장해 이미 ‘?’·‘□’처럼 글자 정보가 사라졌거나 파일이 손상된 경우에는 어떤 도구로도 원래 글자를 되살릴 수 없습니다. 이 도구는 ‘인코딩을 잘못 읽은 파일’을 고치는 도구입니다.</li>
+              <li>감지한 인코딩은 결과 카드에 표시됩니다. 자동 판별이 확실하지 않으면 ‘인코딩을 정확히 알아내지 못했어요’ 안내가 나오니, 그때는 엑셀에서 ‘CSV UTF-8’로 다시 저장해 보거나 원본을 다른 이름으로 저장한 뒤 재시도하세요.</li>
+              <li>쉼표·탭 같은 구분자와 셀 값은 바꾸지 않으며 인코딩만 다시 씁니다. 미리보기 표는 앞부분 8행 × 6열만 보여 주지만 저장 파일에는 전체 내용이 들어갑니다.</li>
+              <li>BOM은 엑셀에서 더블클릭해 바로 열 때 UTF-8로 인식시키기 위한 표식입니다. 다른 프로그램·DB 적재에는 BOM이 오히려 첫 열 이름에 섞일 수 있어 ‘UTF-8 (BOM 없음)’이 나을 수 있습니다.</li>
+              <li>저장 파일 이름은 ‘원본이름_UTF-8BOM.csv’ 또는 ‘원본이름_UTF-8.csv’로 붙으며 원본 CSV는 수정되지 않습니다.</li>
             </ul>
           </section>
           <p class="ad-disclosure">이 페이지에는 사이트 운영 비용을 위한 Google AdSense 광고가 자동으로 게재될 수 있으며, 광고 영역은 도구의 파일 선택·처리 영역과 분리되어 있습니다. 광고는 Google이 자동으로 게재하며, 운영자는 선택한 파일이나 입력 내용을 광고에 제공하지 않습니다.</p>
@@ -4150,45 +4234,53 @@ canvas, img { max-width: 100%; }
             <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
             <div class="faq-list" data-faq>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>왜 엑셀에서 한글이 깨지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>윈도우 한국어 엑셀은 CSV 파일을 <b>더블클릭해 바로 열 때</b> 기본적으로 <b>CP949(EUC-KR 계열)</b> 인코딩으로 읽습니다. 파일이 UTF-8(BOM 없음)이면 한글 바이트를 잘못 해석해 ‘Ã¬â€¹œìš¸’처럼 깨집니다. 파일 앞에 <b>BOM(EF BB BF)</b>을 붙이면 엑셀에서 더블클릭해 바로 열 때도 UTF-8로 인식해 정상 표시됩니다. (엑셀의 <b>데이터 가져오기</b> 기능을 쓰면 BOM이 없어도 파일 원본 인코딩을 UTF-8로 지정해 열 수 있습니다.)</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>인코딩이 ‘EUC-KR(CP949)’로 감지됐는데 저장하면 정말 안 깨지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. EUC-KR(CP949)은 한국어 윈도우에서 쓰는 대표 인코딩이고, 이 도구는 그 바이트를 유니코드로 해석해 UTF-8로 다시 씁니다. 변환 후 미리보기 표에서 한글이 제대로 보이는지 먼저 확인하고 저장하세요. 미리보기에서도 깨져 보인다면 그 파일은 이미 글자 정보가 손상된 경우일 수 있습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>BOM(바이트 순서 표시)이 뭐예요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>파일 맨 앞에 붙는 3바이트(EF BB BF) 표식으로, ‘이 파일은 UTF-8이다’라고 알려 주는 역할을 합니다. 엑셀에서 CSV를 <b>더블클릭해 바로 열 때</b> UTF-8로 인식시키는 데 도움이 됩니다. 다만 BOM이 있어야만 엑셀이 UTF-8을 읽을 수 있는 것은 아니며, <b>데이터 가져오기</b>로 열면 BOM 없이도 인코딩을 UTF-8로 지정할 수 있습니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘UTF-8 + BOM’과 ‘UTF-8 (BOM 없음)’ 중 무엇을 골라야 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>윈도우 엑셀에서 더블클릭해 바로 열 목적이면 ‘UTF-8 + BOM’이 편합니다. 반면 파이썬·DB·다른 프로그램으로 읽히거나 첫 열 이름에 BOM이 들어가는 것이 문제가 되는 경우에는 ‘UTF-8 (BOM 없음)’을 고르고, 엑셀에서는 ‘데이터 가져오기 → 파일에서’로 UTF-8을 지정해 여세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>이미 깨진 글자가 파일에 저장된 경우도 고쳐지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p><b>복구 가능한 경우</b> — 파일 자체는 EUC-KR(CP949)인데 UTF-8로 잘못 읽혀 깨져 보이거나, UTF-8 파일을 엑셀이 CP949로 읽어 깨진 경우에는 인코딩을 바꿔 저장하면 원래 한글이 그대로 돌아옵니다. <b>복구 어려운 경우</b> — 엑셀에서 깨진 글자를 그대로 저장해 이미 잘못된 문자(예: ‘?’, ‘□’)로 바뀌었거나 글자 정보가 유실된 경우, 파일 자체가 손상되어 열리지 않는 경우에는 어떤 도구로도 원래 글자를 되살릴 수 없습니다. 이 도구는 ‘인코딩을 잘못 읽은 파일’을 고치는 도구이며, 이미 사라진 글자를 복원하지는 않습니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>이미 깨진 글자가 ‘?’, ‘□’로 바뀌어 저장된 파일도 고칠 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아니요. ‘?’나 ‘□’는 원래 글자 정보가 사라진 자리라 어떤 도구로도 되돌릴 수 없습니다. 인코딩을 잘못 읽어 화면에만 이상하게 보이는 파일, 또는 원본 인코딩과 다른 인코딩으로 열어 깨진 파일만 이 도구로 복구됩니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 업로드되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. CSV 파일은 브라우저의 <b>TextDecoder</b>로만 읽고 다시 UTF-8로 만들어 저장합니다. 외부 전송이 없습니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>행이 아주 많은 CSV도 저장할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>저장 파일에는 미리보기의 8행 × 6열을 포함해 전체 내용이 들어갑니다. 다만 수십 MB가 넘는 파일은 브라우저 탭이 읽는 동안 메모리를 많이 쓰므로, 30MB가 넘으면 안내가 표시됩니다. 그런 파일은 엑셀에서 텍스트 가져오기로 UTF-8을 지정해 직접 여는 편이 빠를 수 있습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>구분자가 쉼표가 아닌 TSV(탭) 파일도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 확장자가 .tsv이면 같은 방식으로 UTF-8 BOM을 붙여 저장합니다. 미리보기는 쉼표 기준으로 표시되므로 구분자가 다르면 첫 열에 전체 내용이 보일 수 있지만, 저장 결과에는 원본 구분자가 그대로 유지됩니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>탭으로 구분된 TSV나 텍스트 파일도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>확장자가 .tsv · .csv · .txt이면 같은 방식으로 인코딩을 감지해 저장합니다. .tsv는 확장자를 유지한 채 ‘원본이름_UTF-8BOM.tsv’로 저장되고 탭 구분은 그대로 남습니다. 다만 미리보기 표는 쉼표 기준으로 그려지므로 TSV는 첫 열에 전체 내용이 길게 보일 수 있습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 아이폰 Safari에서도 같은 방식으로 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘파일 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone)을 골라 CSV를 불러옵니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. (기기 설정에 따라 저장 위치를 묻는 창이 뜰 수 있습니다) ③ 엑셀 모바일 앱에서는 ‘파일’ 앱의 ‘다운로드’ 폴더에서 CSV를 열면 됩니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>저장한 CSV를 열었더니 긴 번호의 앞자리 0이 사라졌어요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>인코딩과 상관없이 엑셀이 숫자처럼 생긴 값을 자동으로 숫자로 바꾸면서 생기는 현상입니다. 엑셀의 ‘데이터 가져오기 → 파일에서’로 불러와 해당 열의 형식을 ‘텍스트’로 지정하면 010… 같은 앞자리 0이 유지됩니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 아이폰에서 받은 CSV를 고칠 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아이폰 Safari에서도 인코딩 변환은 휴대폰 안에서 끝납니다. 메일·메신저 첨부 CSV는 ‘파일’ 앱에 먼저 저장해 두고 파일 선택 창의 ‘파일 앱’에서 불러오세요. 변환된 파일은 ‘파일’ 앱의 다운로드 폴더에서 열어 엑셀 앱이나 Numbers로 보내면 됩니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>변환했는데 결과 카드에 ‘인코딩을 정확히 알아내지 못했어요’가 떠요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>파일 앞부분의 바이트만으로는 어떤 인코딩인지 확정할 수 없을 때 나오는 안내입니다. 가장 흔한 원인은 파일이 이미 한 번 깨진 문자로 저장되었거나, 일반 텍스트와 구분이 안 되는 짧은 내용뿐인 경우입니다. 엑셀에서 원본을 ‘CSV UTF-8’로 다시 저장해 비교해 보거나, 원본을 보낸 곳에서 다시 받아 보세요.</p></div>
             </details>
             </div>
           </section>
         </div>
 
-        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+<div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
           <section aria-labelledby="sec-related">
             <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
-            <div class="related-grid"><a class="related-card" href="text-clean.html">
+            <div class="related-grid"><a class="related-card" href="text-diff.html">
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 9h7M4 13h5M4 17h5"/><path d="M17.5 5v6M14.5 8h6"/><path d="M14.5 17h6"/></svg></span>
+                <span><strong>텍스트 · JSON 비교·정리</strong><small>이미지 · 텍스트 도구</small><em class="related-why">변환 전·후 CSV의 달라진 행이 없는지 줄 단위 비교</em></span>
+              </a><a class="related-card" href="text-clean.html">
                 <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
-                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
-              </a><a class="related-card" href="image-compress.html">
-                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
-                <span><strong>이미지 용량 줄이기 · 크기 조절</strong><small>이미지 · 텍스트 도구</small></span>
-              </a><a class="related-card" href="pdf-merge.html">
-                <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
-                <span><strong>PDF 병합</strong><small>PDF 도구</small></span>
+                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small><em class="related-why">CSV에서 복사한 글의 공백·빈 줄 정리와 글자 수 확인</em></span>
+              </a><a class="related-card" href="hwp-docx.html">
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3v5h5"/><path d="M13 17h7.2"/><path d="m17.6 13.8 3.2 3.2-3.2 3.2"/></svg></span>
+                <span><strong>HWP·HWPX → DOCX 변환</strong><small>문서 변환 · 편집</small><em class="related-why">한글 문서의 표를 워드로 옮기거나 CSV로 다시 내보낼 때</em></span>
               </a></div>
           </section>
         </div>
@@ -4198,7 +4290,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4224,7 +4316,7 @@ canvas, img { max-width: 100%; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261231f" defer></script>
-  <script type="module" src="js/csv-fix.js?v=20261231f"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
+  <script type="module" src="js/csv-fix.js?v=20270102a"></script>
 </body>
 </html>

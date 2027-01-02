@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/third-party-licenses.html">
   <meta property="og:url" content="https://workondevice.com/third-party-licenses.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="오픈소스 · 제3자 라이선스 고지 | WorkOnDevice">
   <meta property="og:description" content="WorkOnDevice가 실제로 배포하는 제3자(오픈소스) 라이브러리와 리소스(pdf-lib 1.17.1, PDF.js 6.5.438 등)의 버전·저작권자·라이선스 조건과 전문을 정리한 페이지입니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -785,6 +785,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2292,14 +2332,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2325,7 +2365,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2334,7 +2374,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2357,7 +2397,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2365,7 +2405,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2732,6 +2772,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3870,7 +3920,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3888,7 +3938,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3930,6 +3980,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -5351,7 +5402,7 @@ http://creativecommons.org/publicdomain/zero/1.0/</pre>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -5367,7 +5418,7 @@ http://creativecommons.org/publicdomain/zero/1.0/</pre>
       <span>© <span data-year>2026</span> <b>WorkOnDevice</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
     </div>
   </footer>
-  <script type="module" src="js/core.js?v=20261231f"></script>
-  <script src="assets/site.js?v=20261231f" defer></script>
+  <script type="module" src="js/core.js?v=20270102a"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
 </body>
 </html>

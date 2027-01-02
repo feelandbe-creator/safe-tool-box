@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/qr-generator.html">
   <meta property="og:url" content="https://workondevice.com/qr-generator.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="QR 코드 생성기 — URL · 텍스트 · Wi-Fi (100% 브라우저) | WorkOnDevice">
   <meta property="og:description" content="URL, 글자, Wi-Fi 접속 정보를 입력해 QR 코드를 만듭니다. 크기·여백·색상을 고르고 PNG·SVG로 저장하세요. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -785,6 +785,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2292,14 +2332,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2325,7 +2365,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2334,7 +2374,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2357,7 +2397,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2365,7 +2405,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2732,6 +2772,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3874,50 +3924,66 @@ canvas, img { max-width: 100%; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Wi-Fi QR은 어떻게 쓰나요?",
+          "name": "내용이 너무 길다고 오류가 나요. 얼마까지 담을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네트워크 이름(SSID)과 비밀번호, 보안 방식을 입력해 QR를 만들고, 손님이 스마트폰 카메라로 찍으면 Wi-Fi에 바로 연결됩니다. 보안 방식은 대부분 ‘WPA / WPA2 / WPA3’를 고르면 되고, 비밀번호가 없는 개방형 네트워크는 ‘없음(개방형)’을 선택하세요."
+            "text": "버전 1~10, 바이트 모드 기준으로 오류 정정 L 약 271바이트, M 약 213바이트, Q 약 151바이트, H 약 119바이트가 한도입니다. 한글은 UTF-8로 한 글자에 3바이트이므로 M 기준 한글 71자 안팎이 최대입니다. 긴 링크는 단축 URL을 쓰거나, 오류 정정을 L로 낮추거나, 내용을 줄여 다시 시도하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "글자 수 제한이 있나요?",
+          "name": "Wi-Fi QR을 만들었는데 연결이 안 된다고 합니다.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "이 도구는 QR 버전 1~10을 지원합니다. 오류 정정 수준 M 기준 약 213바이트, L 기준 약 271바이트까지 담을 수 있습니다. 한글은 UTF-8로 1글자에 3바이트입니다. 내용이 너무 길면 오류 정정 수준을 L로 낮추거나 내용을 줄여 주세요."
+            "text": "SSID의 대소문자·띄어쓰기와 보안 방식이 공유기 설정과 같은지 먼저 확인하세요. 대부분의 공유기는 ‘WPA / WPA2 / WPA3’를 쓰며, 비밀번호가 없는 개방형은 ‘없음(개방형)’을 골라야 합니다. 5GHz와 2.4GHz가 다른 이름이면 손님이 쓰는 대역의 SSID를 넣고, 숨겨진 네트워크는 QR로 연결되지 않을 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "만든 QR은 어떤 기기에서 읽히나요?",
+          "name": "PNG와 SVG 중 어떤 파일로 받아야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "스마트폰 기본 카메라, 네이버·카카오톡 등 표준 QR 규격(ISO/IEC 18004)을 지원하는 대부분의 앱과 기기에서 읽힙니다."
+            "text": "화면에 띄우거나 메신저로 보낼 때는 PNG(512px 이상)가 편하고, 인쇄물·포스터·현수막처럼 확대할 때는 SVG가 유리합니다. SVG는 크기를 키워도 모서리가 깨지지 않아 인쇄 품질이 일정합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "색을 바꿔도 되나요?",
+          "name": "QR 코드 색을 바꾸면 읽히지 않을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 전면(코드)은 어둡게, 배경은 밝게 유지해야 잘 읽힙니다. 대비가 낮으면 인식률이 떨어질 수 있어 미리보기 아래에 경고를 보여 줍니다."
+            "text": "네. 기본 규격은 ‘밝은 배경에 어두운 코드’입니다. 전면을 너무 밝게 하거나 배경을 어둡게 하면 대비가 낮아져 인식률이 떨어지고, 도구도 미리보기 아래에 경고를 띄웁니다. 브랜드 색을 쓰려면 배경은 흰색에 가깝게, 전면은 어두운 색으로 두고 만든 뒤 꼭 스마트폰으로 찍어 확인하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "입력한 내용이 서버로 전송되나요?",
+          "name": "오류 정정 수준 L·M·Q·H는 어떻게 고르나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. QR 인코딩은 순수 JavaScript로 이 브라우저 탭 안에서만 실행되며, Wi-Fi 비밀번호를 포함한 입력 내용은 어디에도 저장·전송되지 않습니다."
+            "text": "코드 일부가 더러워지거나 가려져도 읽히는 비율이 각각 약 7%·15%·25%·30%입니다. 기본 M은 일반 인쇄물에 충분하고, 가운데에 로고를 얹거나 작게 인쇄해 훼손이 걱정되면 H를 고르세요. 대신 H는 담을 수 있는 글자 수가 가장 적습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "아이폰(휴대폰)에서도 되나요? PNG·SVG는 어디에 저장되나요?",
+          "name": "‘보기’를 누르지 않았는데 저장된 QR에 비밀번호가 들어가나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 아이폰 Safari에서도 브라우저 안에서만 QR 코드를 만듭니다. 다운로드를 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. 사진 앱에 넣고 싶은 PNG는 ‘파일’ 앱에서 열어 공유(⬆) → ‘이미지 저장’을 누르고, SVG는 디자인 프로그램이나 문서에 넣을 때 사용하세요. 화면을 닫거나 새로 고치면 만든 QR 내용은 사라지므로 먼저 저장해 주세요."
+            "text": "네. 화면 표시와 미리보기만 가릴 뿐, 실제 QR에는 입력한 비밀번호가 그대로 인코딩됩니다. 그래서 화면을 보는 사람에게 비밀번호가 보이지 않게 하고 싶을 때 ‘••••’ 가림이 유용하며, 저장하기 전에 ‘QR에 들어가는 내용’에서 비밀번호가 ‘•’로 가려져 있는지 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰(휴대폰)에서도 되나요? 만든 PNG·SVG는 어디에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아이폰 Safari에서도 QR 만들기는 휴대폰 안에서 끝납니다. ‘PNG 다운로드’나 ‘SVG 다운로드’를 탭하면 ‘파일’ 앱의 다운로드 폴더에 들어가고, PNG를 앨범에 넣고 싶다면 그 파일을 열어 공유 → ‘이미지 저장’을 누르세요. SVG는 디자인 앱이나 문서에 배치할 때 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "만든 QR이 다른 기기에서 잘 읽히는지 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트폰 카메라를 켜서 화면에 띄운 미리보기나 저장한 PNG를 비춰 봅니다. 인식되면 링크가 열리거나 Wi-Fi 연결 안내가 뜹니다. 인쇄 전에는 실제 인쇄 크기로 뽑아 한 번 찍어 보는 것이 가장 확실합니다."
           }
         }
       ]
@@ -3934,7 +4000,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3952,7 +4018,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3994,6 +4060,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -4151,33 +4218,53 @@ canvas, img { max-width: 100%; }
     <div class="wrap">
       <div class="tool-article">
 
-        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+                <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
           <section aria-labelledby="sec-howto">
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
-              <li><b>내용 유형</b>(URL · 텍스트 · Wi-Fi)을 고르고 QR 코드에 담을 내용을 입력합니다. 미리보기가 바로 바뀝니다.</li>
-              <li><b>크기</b>(PNG 픽셀) · <b>여백</b>(조용한 영역, 모듈) · <b>전면/배경 색상</b> · <b>오류 정정 수준</b>을 조절합니다. 여백은 4모듈을 권장합니다.</li>
-              <li><b>‘PNG 다운로드’</b> 또는 <b>‘SVG 다운로드’</b>로 저장합니다. SVG는 인쇄하거나 확대해도 선명합니다.</li>
+              <li><b>내용 유형</b>에서 URL · 텍스트 · Wi-Fi 중 하나를 고르고, 오른쪽 입력칸에 담을 내용을 적습니다. 입력하는 즉시 미리보기와 QR 버전·오류 정정 정보가 바뀝니다.</li>
+              <li><b>크기</b>(PNG 128·256·512·1024px)와 <b>여백</b>(조용한 영역, 0~8모듈, 기본 4모듈), <b>전면(코드)·배경 색상</b>, <b>오류 정정 수준</b>(L·M·Q·H)을 조절합니다.</li>
+              <li>Wi-Fi를 고르면 네트워크 이름(SSID), 보안 방식(WPA/WPA2/WPA3 · WEP · 없음), 비밀번호를 입력합니다. 비밀번호는 기본 ‘••••’로 가려지며 ‘보기’ 버튼을 누를 때만 화면에 보입니다.</li>
+              <li>미리보기 아래 <b>‘QR에 들어가는 내용’</b>으로 실제로 인코딩되는 문자열을 확인합니다. Wi-Fi 비밀번호를 가린 상태에서는 비밀번호 부분도 ‘•’로 표시됩니다.</li>
+              <li><b>‘PNG 다운로드’</b> 또는 <b>‘SVG 다운로드’</b>를 누르면 ‘qr-url.png’ · ‘qr-text.svg’ · ‘qr-wifi.png’처럼 유형 이름이 붙은 파일로 저장됩니다.</li>
             </ol>
-            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+            <div class="howto-check">
+              <h3><span aria-hidden="true">✔</span>만든 QR 코드를 인쇄·게시하기 전에 확인할 것</h3>
+              <ul class="check-list">
+                <li>실제 스마트폰 카메라(아이폰·안드로이드 기본 카메라)로 화면의 QR을 찍어 링크·텍스트·Wi-Fi 연결이 의도대로 동작하는지 봅니다. 만든 기기에서만 확인하지 말고 다른 기기 한 대로도 찍어 보세요.</li>
+                <li>인쇄하거나 크게 붙일 때는 PNG보다 SVG를 쓰세요. 확대해도 모서리가 깨지지 않으며, 미리보기와 같은 내용인지 다시 찍어 확인합니다.</li>
+                <li>여백이 0~1모듈이면 일부 스캐너가 인식하지 못할 수 있으니 기본값 4모듈 이상으로 다시 저장합니다. QR 주변에 다른 글자나 테두리를 너무 바짝 붙이지 마세요.</li>
+                <li>전면과 배경의 명암 대비가 충분한지 봅니다. 색을 바꿨다면 밝은 바탕에 어두운 코드인지, 반전(어두운 배경에 흰 코드)은 아닌지 확인합니다.</li>
+                <li>Wi-Fi QR은 비밀번호가 맞는지, SSID의 대소문자와 띄어쓰기가 실제 공유기 설정과 같은지 손님 기기로 한 번 연결해 봅니다.</li>
+              </ul>
+            </div>
+            <p class="note-text">QR 인코딩은 순수 JavaScript로 이 탭 안에서만 실행되며, Wi-Fi 비밀번호를 포함해 입력한 내용은 어디에도 저장·전송되지 않습니다. 페이지를 닫으면 만든 QR 내용은 사라지므로 먼저 저장하세요.</p>
           </section>
           <section aria-labelledby="sec-usecase">
             <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-            <ul class="tip-list">
-              <li>홈페이지·가게 <b>안내문·명함</b>에 넣을 QR를 만들 때</li>
-              <li><b>Wi-Fi 접속 정보</b>를 손님에게 QR 하나로 안내할 때</li>
-              <li>포스터·전단의 <b>링크</b>를 오프라인으로 공유할 때</li>
-              <li>긴 문구·연락처를 <b>텍스트 QR</b>로 남길 때</li>
-            </ul>
+            <div class="case-grid">
+              <article class="case-card">
+                <span class="case-tag">실제 상황 1 · 가게·사무실 안내문</span>
+                <h3>예약 링크와 함께 Wi-Fi 접속 QR을 한 장에 안내</h3>
+                <p>한의원·카페 대기 공간처럼 손님이 먼저 Wi-Fi에 접속해야 하는 곳에서, Wi-Fi 유형으로 SSID와 비밀번호를 넣고 PNG 512px로 저장해 안내문에 넣습니다. 같은 안내문 아래에 예약·리뷰 페이지 URL QR을 함께 두려면 두 번 만들어 각각 다른 이름으로 저장하면 됩니다.</p>
+              </article>
+              <article class="case-card">
+                <span class="case-tag">실제 상황 2 · 명함·포스터 인쇄</span>
+                <h3>작은 명함에도 선명하게 찍히는 SVG QR 만들기</h3>
+                <p>명함이나 포스터처럼 인쇄 크기로 키워야 하는 경우 SVG로 받아 디자인 프로그램에서 벡터 그대로 배치합니다. 인쇄 담당자에게 넘기기 전에 여백 4모듈과 충분한 크기(인쇄 후 2cm 이상)를 지키고, 어두운 배경 위에 얹어야 한다면 흰 바탕 상자를 깔아 대비를 확보하세요.</p>
+              </article>
+            </div>
           </section>
           <section aria-labelledby="sec-care">
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
-              <li><b>상표 안내</b> — QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. <a href="https://www.qrcode.com/ko/faq.html">상표권자의 안내</a>.</li>
-              <li>여백(조용한 영역)은 <b>4모듈</b>을 권장합니다. 여백이 0이면 일부 스캐너가 읽지 못할 수 있습니다.</li>
-              <li>전면(코드)은 어둡게, 배경은 밝게 유지하세요. 대비가 낮으면 인식률이 떨어집니다.</li>
-              <li>이 도구는 QR 버전 1~10을 지원합니다. (오류 정정 M 기준 약 213바이트, L 기준 약 271바이트)</li>
-              <li>Wi-Fi 비밀번호는 기본 <b>‘••••’로 가려</b> 입력·표시되며, 옆의 <b>‘보기/숨기기’ 버튼</b>을 누를 때만 화면에 보입니다. 비밀번호를 포함한 입력 내용은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</li>
+              <li>상표 안내 — QR코드는 일본 및 여러 나라에서 DENSO WAVE INCORPORATED의 등록상표입니다. <a href="https://www.qrcode.com/ko/faq.html" target="_blank" rel="noopener noreferrer">상표권자의 안내</a>를 확인하세요. 이 도구는 DENSO WAVE와 제휴하거나 보증받지 않은 독립 도구입니다.</li>
+              <li>이 도구는 QR 버전 1~10을 지원합니다. 바이트 모드 기준으로 오류 정정 L 약 271바이트, M 약 213바이트, Q 약 151바이트, H 약 119바이트까지 담을 수 있으며 한글은 UTF-8로 한 글자에 3바이트입니다. 내용이 길면 오류 정정 수준을 L로 낮추거나 내용을 줄이세요.</li>
+              <li>여백(조용한 영역)은 4모듈을 권장합니다. 0~1모듈로 줄이면 일부 스캐너가 읽지 못할 수 있습니다.</li>
+              <li>전면(코드)은 어둡게, 배경은 밝게 유지하세요. 대비가 낮거나 색이 반전되면 인식률이 떨어지며, 미리보기 아래에 경고가 표시됩니다.</li>
+              <li>오류 정정을 H로 높이면 일부가 가려지거나 훼손되어도 읽히는 대신 담을 수 있는 내용이 줄어듭니다. 로고를 가운데 얹을 계획이라면 H를 고르세요.</li>
+              <li>Wi-Fi 비밀번호는 기본 ‘••••’로 가려 입력·미리보기되며, ‘보기’ 버튼을 누를 때만 화면에 보입니다. 비밀번호를 가린 채 저장해도 QR에는 원래 비밀번호가 인코딩되며, 비밀번호를 포함한 입력 내용은 이 브라우저 안에서만 처리됩니다.</li>
+              <li>만든 QR은 파일로 저장하기 전까지 탭을 닫거나 새로 고치면 사라집니다.</li>
             </ul>
           </section>
           <p class="ad-disclosure">이 페이지에는 사이트 운영 비용을 위한 Google AdSense 광고가 자동으로 게재될 수 있으며, 광고 영역은 도구의 파일 선택·처리 영역과 분리되어 있습니다. 광고는 Google이 자동으로 게재하며, 운영자는 선택한 파일이나 입력 내용을 광고에 제공하지 않습니다.</p>
@@ -4186,47 +4273,55 @@ canvas, img { max-width: 100%; }
         <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
           <section aria-labelledby="sec-faq">
             <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
-  <div class="faq-list" data-faq>
+            <div class="faq-list" data-faq>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>Wi-Fi QR은 어떻게 쓰나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네트워크 이름(SSID)과 비밀번호, 보안 방식을 입력해 QR를 만들고, 손님이 스마트폰 카메라로 찍으면 Wi-Fi에 바로 연결됩니다. 보안 방식은 대부분 <b>‘WPA / WPA2 / WPA3’</b>를 고르면 되고, 비밀번호가 없는 개방형 네트워크는 <b>‘없음(개방형)’</b>을 선택하세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>내용이 너무 길다고 오류가 나요. 얼마까지 담을 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>버전 1~10, 바이트 모드 기준으로 오류 정정 L 약 271바이트, M 약 213바이트, Q 약 151바이트, H 약 119바이트가 한도입니다. 한글은 UTF-8로 한 글자에 3바이트이므로 M 기준 한글 71자 안팎이 최대입니다. 긴 링크는 단축 URL을 쓰거나, 오류 정정을 L로 낮추거나, 내용을 줄여 다시 시도하세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>글자 수 제한이 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>이 도구는 QR 버전 1~10을 지원합니다. 오류 정정 수준 M 기준 약 <b>213바이트</b>, L 기준 약 <b>271바이트</b>까지 담을 수 있습니다. 한글은 UTF-8로 1글자에 3바이트입니다. 내용이 너무 길면 오류 정정 수준을 L로 낮추거나 내용을 줄여 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>Wi-Fi QR을 만들었는데 연결이 안 된다고 합니다.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>SSID의 대소문자·띄어쓰기와 보안 방식이 공유기 설정과 같은지 먼저 확인하세요. 대부분의 공유기는 ‘WPA / WPA2 / WPA3’를 쓰며, 비밀번호가 없는 개방형은 ‘없음(개방형)’을 골라야 합니다. 5GHz와 2.4GHz가 다른 이름이면 손님이 쓰는 대역의 SSID를 넣고, 숨겨진 네트워크는 QR로 연결되지 않을 수 있습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>만든 QR은 어떤 기기에서 읽히나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>스마트폰 기본 카메라, 네이버·카카오톡 등 표준 QR 규격(ISO/IEC 18004)을 지원하는 대부분의 앱과 기기에서 읽힙니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>PNG와 SVG 중 어떤 파일로 받아야 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>화면에 띄우거나 메신저로 보낼 때는 PNG(512px 이상)가 편하고, 인쇄물·포스터·현수막처럼 확대할 때는 SVG가 유리합니다. SVG는 크기를 키워도 모서리가 깨지지 않아 인쇄 품질이 일정합니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>색을 바꿔도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 전면(코드)은 어둡게, 배경은 밝게 유지해야 잘 읽힙니다. 대비가 낮으면 인식률이 떨어질 수 있어 미리보기 아래에 경고를 보여 줍니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>QR 코드 색을 바꾸면 읽히지 않을 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 기본 규격은 ‘밝은 배경에 어두운 코드’입니다. 전면을 너무 밝게 하거나 배경을 어둡게 하면 대비가 낮아져 인식률이 떨어지고, 도구도 미리보기 아래에 경고를 띄웁니다. 브랜드 색을 쓰려면 배경은 흰색에 가깝게, 전면은 어두운 색으로 두고 만든 뒤 꼭 스마트폰으로 찍어 확인하세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>입력한 내용이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. QR 인코딩은 순수 JavaScript로 이 브라우저 탭 안에서만 실행되며, Wi-Fi 비밀번호를 포함한 입력 내용은 어디에도 저장·전송되지 않습니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>오류 정정 수준 L·M·Q·H는 어떻게 고르나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>코드 일부가 더러워지거나 가려져도 읽히는 비율이 각각 약 7%·15%·25%·30%입니다. 기본 M은 일반 인쇄물에 충분하고, 가운데에 로고를 얹거나 작게 인쇄해 훼손이 걱정되면 H를 고르세요. 대신 H는 담을 수 있는 글자 수가 가장 적습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? PNG·SVG는 어디에 저장되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 아이폰 Safari에서도 브라우저 안에서만 QR 코드를 만듭니다. 다운로드를 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. 사진 앱에 넣고 싶은 PNG는 ‘파일’ 앱에서 열어 공유(⬆) → ‘이미지 저장’을 누르고, SVG는 디자인 프로그램이나 문서에 넣을 때 사용하세요. 화면을 닫거나 새로 고치면 만든 QR 내용은 사라지므로 먼저 저장해 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘보기’를 누르지 않았는데 저장된 QR에 비밀번호가 들어가나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 화면 표시와 미리보기만 가릴 뿐, 실제 QR에는 입력한 비밀번호가 그대로 인코딩됩니다. 그래서 화면을 보는 사람에게 비밀번호가 보이지 않게 하고 싶을 때 ‘••••’ 가림이 유용하며, 저장하기 전에 ‘QR에 들어가는 내용’에서 비밀번호가 ‘•’로 가려져 있는지 확인할 수 있습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 만든 PNG·SVG는 어디에 저장되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아이폰 Safari에서도 QR 만들기는 휴대폰 안에서 끝납니다. ‘PNG 다운로드’나 ‘SVG 다운로드’를 탭하면 ‘파일’ 앱의 다운로드 폴더에 들어가고, PNG를 앨범에 넣고 싶다면 그 파일을 열어 공유 → ‘이미지 저장’을 누르세요. SVG는 디자인 앱이나 문서에 배치할 때 씁니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>만든 QR이 다른 기기에서 잘 읽히는지 어떻게 확인하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>스마트폰 카메라를 켜서 화면에 띄운 미리보기나 저장한 PNG를 비춰 봅니다. 인식되면 링크가 열리거나 Wi-Fi 연결 안내가 뜹니다. 인쇄 전에는 실제 인쇄 크기로 뽑아 한 번 찍어 보는 것이 가장 확실합니다.</p></div>
             </details>
             </div>
           </section>
         </div>
 
-        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+<div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
           <section aria-labelledby="sec-related">
             <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
             <div class="related-grid"><a class="related-card" href="text-clean.html">
-                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
-                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
+                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small><em class="related-why">QR에 넣을 긴 문구를 다듬고 글자 수 줄이기</em></span>
               </a><a class="related-card" href="image-convert.html">
                 <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.2" cy="9.2" r="1.4"/><path d="m4.5 17 4.2-3.6 2.7 2.3"/><path d="M13 9.3h4.6M17.6 9.3l-1.7-1.7M17.6 9.3l-1.7 1.7"/><path d="M19 15.2h-4.6M14.4 15.2l1.7-1.7M14.4 15.2l1.7 1.7"/></svg></span>
-                <span><strong>이미지 포맷 변환기</strong><small>이미지 · 텍스트 도구</small></span>
-              </a><a class="related-card" href="text-diff.html">
-                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 9h7M4 13h5M4 17h5"/><path d="M17.5 5v6M14.5 8h6"/><path d="M14.5 17h6"/></svg></span>
-                <span><strong>텍스트 · JSON 비교·정리</strong><small>이미지 · 텍스트 도구</small></span>
+                <span><strong>이미지 포맷 변환기</strong><small>이미지 · 텍스트 도구</small><em class="related-why">만든 QR PNG를 인쇄용 형식이나 다른 형식으로 바꾸기</em></span>
+              </a><a class="related-card" href="image-compress.html">
+                <span class="tool-ico green"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="m8 8 4 4 4-4"/><path d="M4 16h16"/><path d="M4 20h16"/></svg></span>
+                <span><strong>이미지 용량 줄이기 · 크기 조절</strong><small>이미지 · 텍스트 도구</small><em class="related-why">안내문에 넣을 QR 이미지의 용량과 크기 맞추기</em></span>
               </a></div>
           </section>
         </div>
@@ -4239,7 +4334,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4256,7 +4351,7 @@ canvas, img { max-width: 100%; }
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261231f" defer></script>
-  <script type="module" src="js/qr-generator.js?v=20261231f"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
+  <script type="module" src="js/qr-generator.js?v=20270102a"></script>
 </body>
 </html>

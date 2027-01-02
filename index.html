@@ -8,24 +8,24 @@
   <link rel="canonical" href="https://workondevice.com/">
   <meta property="og:url" content="https://workondevice.com/">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="WorkOnDevice — 안심 무료 웹 도구 15종 (PDF·한글·이미지)">
   <meta property="og:description" content="PDF 병합·페이지 분할·개인정보 마스킹·한글 워터마크·페이지 편집, HWPX→Markdown 변환, HWP·HWPX→DOCX 변환, 이미지 개인정보 가리기·압축·포맷 변환·선명화 화질 보정, QR 코드 생성, 텍스트·JSON 비교, 엑셀 CSV 한글 깨짐 복구, 글자수 세기까지. 파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 무료 안심 도구 모음.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <script>(function(){var s='off';try{if(localStorage.getItem('wod:install-dismissed')==='1'){document.documentElement.dataset.install=s;return;}}catch(e){}var q=window.matchMedia;var app=(q&&(q('(display-mode: standalone)').matches||q('(display-mode: fullscreen)').matches||q('(display-mode: minimal-ui)').matches))||window.navigator.standalone===true;if(app){document.documentElement.dataset.install=s;return;}var ua=navigator.userAgent||'';var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(ios){s='ios';}else if(/Android/i.test(ua)&&/(Chrome|Chromium|Edg|SamsungBrowser|OPR)\//i.test(ua)){s='android';}document.documentElement.dataset.install=s;})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -786,6 +786,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2293,14 +2333,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2326,7 +2366,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2335,7 +2375,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2358,7 +2398,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2366,7 +2406,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2733,6 +2773,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3881,7 +3931,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3899,7 +3949,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3941,6 +3991,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -4219,11 +4270,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>PDF · JPG · PNG · WebP 파일을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. 여러 개를 한 번에 고를 수 있습니다.</li><li>목록에서 ↑ ↓ 버튼이나 드래그로 병합 순서를 바꿉니다. 이미지는 긴 변 방향에 맞춰 A4 페이지에 비율을 유지해 배치됩니다.</li><li>저장 파일 이름을 확인하고 ‘PDF로 병합 · 다운로드’를 누릅니다.</li></ol>
+              <ol class="hg-steps"><li>제출 순서대로 PDF와 사진을 한 목록에 담습니다.</li><li>목록에서 ↑ ↓ 로 순서를 다듬고 저장 이름을 적습니다.</li><li>결과 카드를 확인한 뒤 ‘⬇ .pdf 다운로드’로 저장합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 파일이 서버로 전송되나요?</b>아니요. 파일은 브라우저가 읽어 이 탭의 메모리 안에서만 합칩니다. 브라우저 개발자 도구(F12)의 <b>네트워크 탭</b>에서도 파일 전송 요청이 0건인 것을 직접 확인할 수 있습니다.</p><p><b>Q. 한 번에 몇 개까지 합칠 수 있나요?</b>파일 개수 제한은 없습니다. 다만 아주 큰 PDF를 수십 개 합치면 컴퓨터 메모리를 많이 사용하므로, 나눠서 병합하는 것이 좋습니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 여러 서류를 한 파일로 낼 때 가장 먼저 쓸 도구인가요?</b>네. 이 사이트의 제출 패키지 흐름은 병합 → 개인정보 가리기 → 워터마크 → 결과 확인 순서이며, 병합이 첫 단계입니다.</p><p><b>Q. 사진 파일도 같이 묶을 수 있나요?</b>JPG·PNG·WebP 사진은 A4 한 쪽으로 들어갑니다. 긴 변이 3,000px를 넘으면 자동으로 줄여 용량을 관리합니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="pdf-merge.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4237,11 +4288,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>마스킹할 PDF를 선택합니다. 불러오면 페이지마다 미리보기가 나타납니다.</li><li>가림 방식을 ‘검은색 박스’ 또는 ‘모자이크’로 고르고, 페이지 위에서 주민등록번호·계좌번호 등 가릴 부분을 드래그합니다.</li><li>잘못 그렸다면 ↶ 실행취소 또는 가림 영역의 × 버튼으로 지웁니다. (Ctrl/⌘ + Z도 됩니다)</li></ol>
+              <ol class="hg-steps"><li>마스킹할 PDF를 불러와 페이지 미리보기를 띄웁니다.</li><li>검은색 박스나 모자이크로 가릴 곳을 페이지 위에 그립니다.</li><li>저장한 뒤 결과 카드와 ‘크게 확인’으로 덮임을 확인합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 가린 부분은 나중에 복원할 수 없나요?</b>검은색 박스로 가린 부분은 불투명 단색으로 완전히 덮여 복원할 수 없고, 저장할 때 모든 페이지를 고해상도 이미지로 다시 그려 <b>원본 글자 데이터(텍스트 레이어)</b>도 남기지 않습니다. 다만 <b>모자이크는 시각적 가림용이며, 원본의 시각적 단서가 남을 수 있어 완전한 정보 삭제를 보장하지 않습니다</b>. 민감한 번호는 기본값인 검은색 박스를 사용하세요.</p><p><b>Q. 검은색 박스와 모자이크는 어떻게 다른가요?</b>검은색 박스(기본값)는 영역을 불투명 단색으로 덮어 가장 확실합니다. 모자이크는 블록 단위 평균색으로 뭉개 글자를 읽기 어렵게 하지만 시각적 단서가 남을 수 있습니다. 주민등록번호·계좌번호처럼 민감한 번호는 <b>검은색 박스</b>를 권장합니다.</p><p><b>Q. 저장하면 파일이 달라지나요?</b>모든 페이지를 이미지로 바꿔(평탄화) 새 PDF를 만들기 때문에 텍스트 검색·복사, 스크린리더 접근성, 파일 용량이 원본과 달라집니다. 저장 후 결과 PDF를 열어 검색(Ctrl/⌘+F)으로 가렸던 번호가 남아 있지 않은지 확인하세요.</p></div>
+              <div class="hg-faq"><p><b>Q. 가린 글자를 나중에 되살릴 수 있나요?</b>페이지를 이미지로 다시 그려 내보내므로 저장본에서 원래 글자 데이터를 꺼낼 수 없습니다. 모자이크는 가림의 흔적이 남을 수 있어 민감한 번호에는 검은 박스를 쓰세요.</p><p><b>Q. 결과 PDF는 원본과 무엇이 달라지나요?</b>글자 검색·복사가 되지 않고 접근성이 달라지며, 용량도 원본과 달라질 수 있습니다. 제출 전에 직접 열어 확인하세요.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="pdf-mask.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4255,11 +4306,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>워터마크를 넣을 PDF를 선택하면 미리보기가 나타납니다.</li><li>문구를 입력하거나 프리셋(은행 제출용 · 관공서 제출용 등)을 클릭합니다. 색상·투명도·배치(대각선 1줄 또는 2×3 반복)를 고릅니다.</li><li>미리보기에서 페이지를 넘겨가며 배치를 확인합니다. 저장 결과와 같은 좌표로 미리 보여 줍니다.</li></ol>
+              <ol class="hg-steps"><li>워터마크를 넣을 PDF를 불러옵니다.</li><li>문구·배치·투명도·색을 정해 미리보기로 겹침을 봅니다.</li><li>‘모든 페이지에 적용 · 다운로드’ 뒤 ‘⬇ .pdf 다운로드’로 저장합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 한글이 깨지지 않나요?</b>네. 워터마크 문구를 브라우저의 <b>시스템 한글 폰트로 캔버스에 그린 뒤 투명 PNG 이미지</b>로 PDF 페이지 위에 얹습니다. 별도의 한글 폰트 파일을 서버에서 받지 않으며, 글자가 깨지는 폰트 임베딩 문제가 없습니다.</p><p><b>Q. 원본 PDF의 글자는 그대로인가요?</b>네. 원본 페이지는 그대로 두고 위에 반투명 워터마크 이미지만 추가하므로 원본 텍스트와 벡터가 유지됩니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 제출용 문구는 어떤 것을 쓰면 되나요?</b>은행·관공서 제출용처럼 날짜가 들어가는 프리셋을 쓰면 이번 달 표기가 자동으로 들어갑니다.</p><p><b>Q. 본문 글자를 가리지 않을까요?</b>미리보기에서 페이지를 넘기며 확인하고 투명도를 낮추면 본문을 읽는 데 방해되지 않습니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="pdf-watermark.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4273,11 +4324,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>편집할 PDF를 선택하면 페이지마다 썸네일이 나타납니다.</li><li>카드를 끌어다 놓거나 ← → 버튼으로 페이지 순서를 바꿉니다.</li><li>↻ 90° 버튼으로 페이지를 시계 방향으로 회전하고, ✕ 버튼으로 필요 없는 페이지를 삭제합니다. (최소 1페이지는 남아야 합니다)</li></ol>
+              <ol class="hg-steps"><li>편집할 PDF를 불러와 썸네일을 봅니다.</li><li>카드를 끌거나 ← → 로 순서를 바꾸고, ↻ 90° · ✕ 로 돌리거나 지웁니다.</li><li>‘PDF로 저장 · 다운로드’ 뒤 ‘⬇ .pdf 다운로드’로 받습니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 회전은 저장된 각도로 반영되나요?</b>네. 페이지의 회전(/Rotate) 값을 누적해 저장하므로 PDF 뷰어나 인쇄에서도 회전된 방향으로 보입니다. 원본 텍스트와 벡터는 그대로 유지됩니다.</p><p><b>Q. 페이지를 잘못 삭제했어요.</b>저장하기 전이라면 <b>‘↶ 처음 상태로’</b>를 누르면 원래 순서·회전·삭제 상태로 돌아갑니다. 원본 파일은 수정되지 않으니 파일을 다시 불러와도 됩니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 잘못 편집했을 때 되돌리려면요?</b>저장 전이라면 ‘↶ 처음 상태로’를 누르면 순서·회전·삭제가 한 번에 원래대로 돌아갑니다.</p><p><b>Q. 페이지를 새로 넣을 수는 없나요?</b>복제·추가는 지원하지 않으니 다른 서류와 합칠 때는 병합 도구를 쓰세요.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="pdf-edit.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4291,11 +4342,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>변환할 .hwpx 파일을 드롭존에 끌어다 놓거나 클릭해서 선택합니다. (구형 .hwp 파일은 한글에서 ‘다른 이름으로 저장 → HWPX’로 저장한 뒤 사용하세요)</li><li>제목 스타일·굵은 글씨·표·목록·각주 구조를 유지한 Markdown으로 자동 변환됩니다. 결과는 Markdown 영역에 표시됩니다.</li><li>Markdown을 직접 수정하면 미리보기가 바로 반영됩니다.</li></ol>
+              <ol class="hg-steps"><li>변환할 .hwpx 파일을 불러옵니다. (구형 .hwp는 한글에서 HWPX로 저장)</li><li>제목·표·각주를 살린 Markdown으로 바뀌며 결과는 Markdown 영역에 표시됩니다.</li><li>Markdown을 직접 수정하면 미리보기가 바로 반영됩니다.</li><li>‘📋 복사’로 AI·노트 앱에 붙여넣거나 ‘⬇ .md 다운로드’로 저장합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 파일이 서버로 올라가나요?</b>아니요. 변환은 전부 이 브라우저 안에서 일어납니다. ZIP 해제에는 브라우저 내장 기능(DecompressionStream)을, XML 분석과 Markdown 변환에는 순수 JavaScript만 사용하며, 한 번 방문해 페이지가 캐시된 뒤에는 인터넷 연결을 끊고도 동작합니다. (최초 1회는 온라인 방문이 필요합니다)</p><p><b>Q. .hwp 파일도 되나요?</b>구형 .hwp는 바이너리 형식이라 아직 직접 변환할 수 없습니다. 한글에서 파일을 열고 <b>파일 → 다른 이름으로 저장 → 파일 형식: HWPX</b>로 저장한 뒤, 그 .hwpx 파일을 넣어 주세요. .hwp 파일을 넣으면 이 안내가 표시됩니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 왜 AI에 넣기 좋은가요?</b>제목 계층과 표가 그대로 남아, 요약·질의응답을 맡길 때 표와 항목을 구분해 읽습니다.</p><p><b>Q. .hwp는 왜 안 되나요?</b>구형 이진 형식은 직접 읽지 못합니다. 한글에서 HWPX로 저장한 뒤 넣어 주세요.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="hwpx-markdown.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4309,11 +4360,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>변환할 한글 문서(.hwpx 신형 · .hwp 구형 5.0)를 드롭존에 끌어다 놓거나 클릭해서 선택합니다.</li><li>제목·본문·표·이미지를 워드(.docx) 호환 OOXML로 이 브라우저 안에서 변환합니다. 가로·세로 병합 셀과 PNG·JPG·GIF·BMP 이미지도 옮깁니다.</li><li><b>변환 요약</b>에서 변환된 문단·표·이미지 수와 누락·단순화된 항목(건수·사유)을 확인한 뒤 ‘⬇ .docx 다운로드’로 저장합니다.</li></ol>
+              <ol class="hg-steps"><li>변환할 .hwpx 또는 .hwp를 불러옵니다.</li><li>변환 요약과 미리보기로 빠진 항목을 확인합니다.</li><li>‘⬇ .docx 다운로드’로 저장해 워드에서 확인합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. .hwp 파일도 되나요?</b>네. 구형 .hwp(한글 5.0 바이너리)는 텍스트·기본 표·그림 위주로 변환합니다. 복잡한 글상자·다단·수식·세밀한 여백은 단순화될 수 있고, 비밀번호로 잠긴(암호화된) 문서·배포용(보안) 문서는 안내와 함께 제외합니다.</p><p><b>Q. 뭐가 빠지거나 단순화되나요?</b>변환 요약 카드에 누락·단순화된 항목의 건수와 사유를 표시합니다 — 연결 데이터를 찾을 수 없는 이미지, 지원하지 않는 이미지 형식(WMF 등), 도형·차트, 글상자(안 글자는 별도 문단으로 이동), 수식·각주(글자로 단순화), 머리말·꼬리말, 다단 등. 한컴·마이크로소프트와 제휴·보증 관계가 없는 독립 도구입니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 구형 .hwp도 워드로 바뀌나요?</b>베타로 지원합니다. 텍스트·기본 표·그림 중심으로 바뀌고 복잡한 배치는 단순화될 수 있습니다.</p><p><b>Q. 한컴오피스나 마이크로소프트의 공식 기능인가요?</b>아니요. 공개 형식 문서를 바탕으로 만든 독립 도구이며 어느 회사와도 제휴하지 않았습니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="hwp-docx.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4327,11 +4378,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>신분증·계약서·사진 등 가릴 이미지(JPG · PNG · WebP)를 선택합니다.</li><li>가림 방식을 ‘검은 박스’ · ‘모자이크’ · ‘블러’ 중에서 고르고, 강도 슬라이더로 모자이크 블록 크기나 블러 반경을 조절합니다.</li><li>이미지 위에서 개인정보 부분을 드래그합니다. 영역마다 방식을 바꿔 여러 곳을 가릴 수 있습니다.</li></ol>
+              <ol class="hg-steps"><li>가릴 사진을 불러옵니다.</li><li>검은 박스·모자이크·블러 중 하나로 가릴 곳을 그립니다.</li><li>PNG 또는 JPG로 저장하고 확대해 확인합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 모자이크와 블러 중 어떤 것이 더 안전한가요?</b>둘 다 글자를 읽기 어렵게 만들지만, 블러는 반경이 작으면 형태가 남아 복원될 여지가 있습니다. 번호·주민등록번호처럼 확실히 가려야 하는 정보는 <b>‘검은 박스’</b>를 권장하고, 모자이크·블러는 강도를 충분히 높여 사용하세요. 모자이크·블러는 픽셀을 변형하는 <b>시각적 가림(픽셀 변형)</b>이며, 원본의 시각적 단서가 일부 남을 수 있습니다. 저장 시 <b>EXIF/GPS 제거</b>는 자동으로 처리됩니다.</p><p><b>Q. EXIF·위치정보가 정말 제거되나요?</b>네. 저장할 때 이미지를 캔버스에 다시 그려 PNG·JPG로 새로 인코딩하므로 촬영 시각, GPS 좌표, 기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 모자이크와 블러는 안전한가요?</b>둘 다 픽셀을 뭉개는 시각적 가림(픽셀 변형)이라 원본 단서가 남을 수 있습니다. 민감한 값은 검은 박스를 쓰세요.</p><p><b>Q. 사진의 위치 정보도 없어지나요?</b>저장할 때 새로 그려 인코딩하므로 EXIF/GPS는 자동으로 빠집니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="image-mask.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4345,11 +4396,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>압축할 이미지를 선택합니다. 원본 크기와 미리보기가 나타나고 압축 후 용량이 자동으로 계산됩니다.</li><li>출력 형식(JPG · PNG · WebP)과 품질, 최대 크기(긴 변 기준)를 고릅니다. 필요하면 ‘직접 입력’으로 가로·세로 픽셀을 정합니다.</li><li>‘목표 용량 (KB, 선택)’에 500처럼 입력하면 그 용량 이하가 되도록 품질과 크기를 자동으로 맞춥니다.</li><li>‘EXIF · GPS 위치정보 제거’ 옵션을 확인합니다. (기본: 제거)</li></ol>
+              <ol class="hg-steps"><li>줄일 이미지를 불러와 예상 용량을 봅니다.</li><li>형식·품질·최대 크기를 고르고 필요하면 목표 용량을 적습니다.</li><li>‘압축 · 다운로드’로 저장하고 확대해 화질을 확인합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 화질은 얼마나 유지되나요?</b>JPG·WebP는 품질 슬라이더로 조절합니다. 80% 정도면 눈으로 구분하기 어려우면서 용량을 크게 줄일 수 있습니다. 글자 위주의 스크린샷은 PNG나 품질 90% 이상을 권장합니다.</p><p><b>Q. PNG에서 JPG로 바꾸면 투명 배경이 어떻게 되나요?</b>JPG는 투명을 지원하지 않으므로 <b>흰색 배경으로 채워집니다</b>. 투명 배경이 필요하면 PNG나 WebP를 선택하세요.</p><p><b>Q. 500KB 이하처럼 목표 용량에 맞출 수 있나요?</b>네. ‘목표 용량 (KB, 선택)’에 500처럼 입력하면 결과가 그 용량 이하가 될 때까지 JPG·WebP는 품질을 자동으로 낮추고, 그래도 넘으면 크기를 줄여 맞춥니다. PNG는 크기만 줄입니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 용량 한도에 맞추기 어려우면요?</b>목표 용량 칸에 한도(예: 500)를 적으면 품질과 크기를 자동으로 낮춰 맞춥니다.</p><p><b>Q. 사진 속 위치 정보도 지워지나요?</b>기본값인 ‘EXIF · GPS 위치정보 제거’를 켜 두면 새로 저장하며 촬영 정보를 버립니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="image-compress.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4363,11 +4414,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>엑셀에서 한글이 깨진 CSV 파일을 끌어다 놓거나 클릭해서 선택합니다.</li><li>자동으로 인코딩을 감지합니다. (UTF-8 BOM / UTF-8 / EUC-KR·CP949 / UTF-16)</li><li>변환될 표 미리보기에서 한글이 정상인지 확인합니다. 저장 형식은 기본 ‘UTF-8 + BOM(엑셀 권장)’입니다.</li></ol>
+              <ol class="hg-steps"><li>한글이 깨진 CSV를 불러옵니다.</li><li>자동 감지한 인코딩과 변환 전·후 표를 비교합니다.</li><li>UTF-8 BOM CSV로 저장해 엑셀에서 더블클릭으로 엽니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 왜 엑셀에서 한글이 깨지나요?</b>윈도우 한국어 엑셀은 CSV 파일을 <b>더블클릭해 바로 열 때</b> 기본적으로 <b>CP949(EUC-KR 계열)</b> 인코딩으로 읽습니다. 파일이 UTF-8(BOM 없음)이면 한글 바이트를 잘못 해석해 ‘Ã¬â€¹œìš¸’처럼 깨집니다. 파일 앞에 <b>BOM(EF BB BF)</b>을 붙이면 엑셀에서 바로 열 때도 UTF-8로 인식해 정상 표시됩니다. (엑셀의 ‘데이터 가져오기’로 열면 BOM 없이도 UTF-8을 지정할 수 있습니다)</p><p><b>Q. BOM(바이트 순서 표시)이 뭐예요?</b>파일 맨 앞에 붙는 3바이트 표식으로, ‘이 파일은 UTF-8이다’라고 알려 주는 역할을 합니다. 엑셀에서 CSV를 더블클릭해 바로 열 때 UTF-8로 인식시키는 데 도움이 되지만, <b>BOM이 있어야만 엑셀이 UTF-8을 읽는 것은 아닙니다.</b></p><p><b>Q. 이미 깨진 글자도 고쳐지나요?</b>인코딩을 잘못 읽어 ‘깨져 보이는’ 파일은 복구됩니다. 하지만 이미 ‘?’·‘□’처럼 잘못 저장되어 글자 정보가 사라졌거나 파일이 손상된 경우는 복구할 수 없습니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 이미 ‘?’로 바뀐 글자도 살아나나요?</b>이미 글자 정보가 사라진 부분은 복구할 수 없습니다. 인코딩을 잘못 읽어 깨져 보이는 파일만 되돌립니다.</p><p><b>Q. BOM 없이 저장해야 한다면요?</b>저장 형식을 ‘UTF-8 (BOM 없음)’으로 바꾼 뒤, 엑셀에서는 ‘데이터 가져오기’에서 인코딩을 UTF-8로 골라 여세요.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="csv-fix.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4381,11 +4432,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>정리할 글을 입력하거나 붙여 넣습니다. 글자 수(공백 포함·제외), 단어 수, 줄 수, 문장 수, UTF-8 용량이 실시간으로 계산됩니다.</li><li>필요한 정리 버튼을 누릅니다 — ‘공백 정리’, ‘빈 줄 제거’, ‘줄바꿈 → 공백’, ‘특수문자 제거’, 또는 ‘모두 적용’.</li><li>목표 글자수를 입력하면 남은 글자 수(또는 초과 글자 수)를 알려 줍니다.</li></ol>
+              <ol class="hg-steps"><li>글을 붙여넣으면 글자 수 통계가 바로 계산됩니다.</li><li>‘공백 정리’·‘빈 줄 제거’·‘특수문자 제거’ 등을 누릅니다.</li><li>‘복사’ 또는 ‘TXT 저장’으로 결과를 가져갑니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 글자 수는 어떻게 세나요?</b>글자 수(공백 포함)는 공백과 줄바꿈까지 포함한 유니코드 글자 수입니다. ‘공백 제외’는 스페이스·탭·줄바꿈을 뺀 수, ‘단어 수’는 공백으로 구분한 어절 수입니다. 자기소개서 글자수 기준(공백 포함/제외)을 그대로 확인할 수 있습니다.</p><p><b>Q. ‘특수문자 제거’는 무엇을 지우나요?</b>‘기본 문장부호 유지’ 모드는 마침표·쉼표·물음표·괄호·따옴표 같은 문장부호는 남기고 이모지·★·♥·■ 같은 장식 기호를 지웁니다. ‘글자·숫자만 남기기’ 모드는 한글·영문·숫자·공백 외의 모든 문자를 지웁니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 양식의 글자 수 기준에 맞는데 초과로 나와요?</b>‘공백 포함’과 ‘공백 제외’를 함께 보여 주므로 양식 기준에 맞는 값을 보세요.</p><p><b>Q. 문단을 유지한 채 정리하려면요?</b>‘줄바꿈 → 공백’ 대신 ‘모두 적용’을 누르면 줄바꿈이 남습니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="text-clean.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4399,11 +4450,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>분할할 PDF를 선택하면 페이지마다 썸네일 카드가 나타납니다. (처음에는 모든 페이지가 선택됨)</li><li>카드를 클릭하거나 페이지 범위(예: 1-3, 5)를 입력해 ‘범위 적용’을 누릅니다. ‘범위마다 나누기’·‘한 장씩 나누기’도 고를 수 있습니다.</li><li>‘PDF 추출 · 다운로드’ 또는 ‘PDF 분할 · 다운로드’를 누르면 새 PDF가 저장됩니다.</li></ol>
+              <ol class="hg-steps"><li>나눌 PDF를 불러와 페이지 카드를 확인합니다.</li><li>카드를 누르거나 범위(예: 1-3, 5)를 적어 ‘범위 적용’을 누릅니다.</li><li>방식을 고르고 ‘⬇ .pdf 다운로드’ 또는 ZIP으로 받습니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 페이지 범위는 어떻게 입력하나요?</b>1-3, 5, 7-9 처럼 쉼표로 구분해 적습니다. 3- 는 3쪽부터 마지막 쪽까지입니다. 범위를 적고 ‘범위 적용’을 누르면 썸네일 선택이 그 범위대로 바뀝니다.</p><p><b>Q. 원본 문서의 글자와 서식이 유지되나요?</b>네. PDF 페이지를 원본 그대로 복사해 새 PDF로 만듭니다. 글자·벡터가 유지되어 복사와 검색이 됩니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 쪽을 골라 하나의 PDF로만 뽑을 수 있나요?</b>‘한 파일로 추출’을 고르면 선택한 쪽이 한 PDF로 묶입니다.</p><p><b>Q. 여러 파일이 한 번에 받아지지 않으면요?</b>브라우저의 여러 파일 다운로드 허용을 켜거나 ‘📦 ZIP 한 번에 받기’를 사용하세요.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="pdf-split.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4417,11 +4468,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>원본(A)과 변경 후(B) 입력칸에 비교할 두 텍스트를 붙여 넣고 ‘텍스트 비교’ 또는 ‘JSON 비교 · 정리’ 모드를 고릅니다.</li><li>‘비교하기’(또는 Ctrl/⌘ + Enter)를 누르면 추가된 줄(+)은 초록색, 삭제된 줄(−)은 빨간색으로 표시됩니다.</li><li>JSON 모드에서는 ‘JSON 정리’로 키를 알파벳순 정렬·2칸 들여쓰기로 정리하고, ‘JSON 키 정렬 후 비교’로 키 순서만 다른 JSON도 같다고 판별합니다.</li></ol>
+              <ol class="hg-steps"><li>원본(A)과 변경 후(B)를 각각 붙여넣습니다.</li><li>‘텍스트 비교’ 또는 ‘JSON 비교 · 정리’를 고르고 비교합니다.</li><li>추가(+)·삭제(−) 표시와 요약을 확인합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. 어떤 방식으로 비교하나요?</b>두 텍스트를 줄 단위로 나눠 최장 공통 부분(LCS)을 기준으로 비교합니다. 같은 줄은 그대로, 한쪽에만 있는 줄은 추가(+)·삭제(−)로 표시하고 줄 번호를 함께 보여 줍니다.</p><p><b>Q. JSON 비교는 어떻게 하나요?</b>JSON 모드에서는 두 입력의 문법을 먼저 검증합니다. 둘 다 유효하면 2칸 들여쓰기로 정리한 JSON을 줄 단위로 비교하며, 문법 오류가 있으면 어느 쪽인지와 오류 메시지를 알려 줍니다. 숫자는 원문을 그대로 보존해 <b>9007199254740992와 9007199254740993처럼 아주 큰 정수도 정확히 다른 값으로 판별</b>합니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 키 순서만 다른 JSON도 같은 내용으로 보나요?</b>‘JSON 키 정렬 후 비교’를 켜면 키 순서를 맞춘 뒤 비교합니다.</p><p><b>Q. 숫자가 아주 큰 JSON도 정확한가요?</b>숫자 원문을 보존하는 파서를 써서 안전 정수 범위를 넘는 값도 반올림하지 않고 비교합니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="text-diff.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4435,11 +4486,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>변환할 이미지(JPG·PNG·WebP·GIF·BMP)를 여러 장 선택합니다.</li><li>출력 형식(WebP·PNG·JPG)과 품질, JPG 배경색을 고릅니다.</li><li>‘일괄 변환 · 다운로드’를 누르면 모든 이미지가 한 번에 변환되어 각각 다운로드됩니다.</li></ol>
+              <ol class="hg-steps"><li>바꿀 이미지를 여러 장 불러옵니다.</li><li>출력 형식과 품질, JPG 배경색을 고릅니다.</li><li>‘일괄 변환 · 다운로드’ 또는 ZIP으로 받습니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. JPG로 바꾸면 투명 배경이 어떻게 되나요?</b>JPG는 투명을 지원하지 않으므로 설정한 배경색(기본 흰색)으로 투명 영역을 채웁니다. PNG와 WebP는 투명 영역을 그대로 유지합니다.</p><p><b>Q. EXIF·위치정보는 어떻게 되나요?</b>모든 변환은 Canvas에 다시 그려 새로 저장하므로 촬영 시각·GPS 위치·기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 어떤 형식으로 바꿀 수 있나요?</b>JPG·PNG·WebP·GIF(첫 장면)·BMP를 불러와 WebP·PNG·JPG로 저장합니다.</p><p><b>Q. WebP 버튼이 잠겨 보이면요?</b>그 브라우저가 WebP 저장을 지원하지 않는 경우로, 기본 형식이 PNG로 자동 전환됩니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="image-convert.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4453,11 +4504,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>보정할 이미지(JPG·PNG·WebP·GIF·BMP)를 선택하면 원본과 보정 결과가 나란히 나타납니다.</li><li>문서·스캔 보정, 사진 선명화, 2배 확대 보정, 직접 조절 중 프리셋을 고르거나 선명도·밝기·대비·채도·배율 슬라이더를 조절합니다.</li><li>나란히·원본·보정 후 보기로 비교하고 저장 형식(PNG·JPG·WebP)을 고른 뒤 ‘보정 · 다운로드’를 누릅니다.</li></ol>
+              <ol class="hg-steps"><li>보정할 이미지를 불러와 전후를 나란히 봅니다.</li><li>문서·스캔 보정, 사진 선명화, 2배 확대 보정, 직접 조절 중 하나를 고릅니다.</li><li>저장 형식을 고르고 ‘보정 · 다운로드’로 저장합니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. AI로 흐린 사진을 초고화질 복원해 주나요?</b>서버로 파일을 보내지 않는 100% 온디바이스 방식이라, 흐린 문서·사진의 선명도·밝기·대비 보정과 2배 확대 보정은 가능하지만, 심하게 뭉개진 저해상도 사진이나 글자를 AI로 새로 그려 넣는 생성형 초고화질 복원은 지원하지 않습니다.</p><p><b>Q. EXIF·위치정보는 어떻게 되나요?</b>저장할 때 이미지를 캔버스에 다시 그려 새로 인코딩하므로 촬영 시각·GPS 위치·기기 모델 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 흐린 사진을 AI처럼 살려 주나요?</b>서버 없이 기기에서 하는 보정이라, 선명도·밝기·대비 조절과 2배 확대 샤프닝까지만 합니다. 생성형 복원은 하지 않습니다.</p><p><b>Q. 보정한 사진에서 위치 정보는요?</b>새로 그려 저장하므로 촬영 시각·위치 같은 EXIF는 결과에 남지 않습니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="image-enhance.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4471,11 +4522,11 @@ canvas, img { max-width: 100%; }
           <div class="hg-body">
             <div class="hg-col">
               <h4>사용 방법</h4>
-              <ol class="hg-steps"><li>내용 유형(URL·텍스트·Wi-Fi)을 고르고 담을 내용을 입력하면 미리보기가 바로 바뀝니다.</li><li>크기·여백·전면/배경 색상·오류 정정 수준을 조절합니다. (여백 4모듈 권장)</li><li>‘PNG 다운로드’ 또는 ‘SVG 다운로드’로 저장합니다. SVG는 확대해도 선명합니다.</li></ol>
+              <ol class="hg-steps"><li>URL·텍스트·Wi-Fi 중 유형을 고르고 내용을 입력합니다.</li><li>크기·여백·색·오류 정정을 조절합니다.</li><li>저장 버튼으로 PNG나 SVG 파일을 받습니다.</li></ol>
             </div>
             <div class="hg-col">
               <h4>자주 묻는 질문</h4>
-              <div class="hg-faq"><p><b>Q. Wi-Fi QR은 어떻게 쓰나요?</b>네트워크 이름(SSID)과 비밀번호, 보안 방식을 입력해 QR를 만들면 손님이 스마트폰 카메라로 찍어 Wi-Fi에 바로 연결할 수 있습니다. 비밀번호가 없는 개방형은 ‘없음(개방형)’을 고르세요.</p><p><b>Q. 글자 수 제한이 있나요?</b>QR 버전 1~10을 지원해 오류 정정 수준 M 기준 약 213바이트, L 기준 약 271바이트까지 담을 수 있습니다. 한글은 UTF-8로 1글자에 3바이트입니다.</p></div>
+              <div class="hg-faq"><p><b>Q. 인쇄용으로는 어떤 형식이 좋나요?</b>SVG로 받으면 크게 키워도 선명합니다. 화면·메신저에는 PNG가 편합니다.</p><p><b>Q. Wi-Fi 비밀번호가 화면에 보이나요?</b>입력칸과 미리보기에서는 가려지고 ‘보기’를 누를 때만 보입니다. QR 자체에는 들어갑니다.</p></div>
             </div>
           </div>
           <div class="hg-more"><a class="link-btn" href="qr-generator.html">자세한 사용법과 FAQ 보기 · 도구 열기 →</a></div>
@@ -4495,7 +4546,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4511,7 +4562,7 @@ canvas, img { max-width: 100%; }
       <span>© <span data-year>2026</span> <b>WorkOnDevice</b> · 운영자 박정준 · 문의 j2doc@naver.com</span>
     </div>
   </footer>
-  <script type="module" src="js/core.js?v=20261231f"></script>
-  <script src="assets/site.js?v=20261231f" defer></script>
+  <script type="module" src="js/core.js?v=20270102a"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
 </body>
 </html>

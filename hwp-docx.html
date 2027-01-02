@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/hwp-docx.html">
   <meta property="og:url" content="https://workondevice.com/hwp-docx.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="HWP·HWPX → DOCX 변환 — 설치·업로드 없는 워드 호환 변환 | WorkOnDevice">
   <meta property="og:description" content="한글 HWPX·구형 HWP 문서를 워드(.docx) 호환 OOXML로 변환합니다. 본문·제목·표·이미지를 유지하고, 누락·단순화된 항목은 건수와 사유를 함께 안내합니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 변환합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -785,6 +785,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2292,14 +2332,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2325,7 +2365,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2334,7 +2374,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2357,7 +2397,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2365,7 +2405,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2732,6 +2772,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3874,50 +3924,66 @@ canvas, img { max-width: 100%; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "파일이 서버로 올라가나요?",
+          "name": ".hwp 파일과 .hwpx 파일 중 어느 쪽 변환이 더 정확한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 변환은 전부 이 브라우저 안에서 일어납니다. .hwpx(ZIP+XML) 해제와 스트림 압축 해제에는 브라우저 내장 기능(DecompressionStream)을, XML 분석과 DOCX(OOXML) 생성에는 순수 JavaScript만 사용하며, 한 번 방문해 페이지가 캐시된 뒤에는 인터넷 연결을 끊고도 동작합니다. (최초 1회는 온라인 방문이 필요합니다.)"
+            "text": ".hwpx가 정확합니다. .hwpx는 공개된 XML 압축 형식이라 제목 스타일·글자 모양·병합 셀·이미지까지 구조대로 옮기지만, 구형 .hwp는 바이너리 복합 파일을 직접 해석하는 현재 베타 기능이라 텍스트·기본 표·그림 중심으로 단순화됩니다. 가능하면 한글에서 ‘다른 이름으로 저장 → HWPX’로 저장한 파일을 변환하세요."
           }
         },
         {
           "@type": "Question",
-          "name": ".hwp(구형) 파일도 되나요?",
+          "name": "변환 요약에 ‘누락·단순화 0건’이 나왔는데도 워드에서 모양이 달라요.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 구형 .hwp(한글 5.0 바이너리, 복합 파일 CFB)는 공개된 형식 문서를 바탕으로 직접 파싱해 텍스트·기본 표·그림 위주로 .docx를 만듭니다. 현재 베타 기능이라 글상자·다단·수식·세밀한 여백은 단순화될 수 있고, 감지하지 못한 서식·배치 차이가 있을 수 있습니다. 비밀번호로 잠긴(암호화된) 문서·배포용(보안) 문서·DRM 문서는 변환할 수 없다는 안내와 함께 제외합니다."
+            "text": "요약의 0건은 도구가 인식한 미지원 항목(도형·차트·글상자·수식·각주·머리말·다단 등)이 없다는 뜻입니다. 글꼴 대체, 줄 간격, 쪽 여백, 표 칸 너비처럼 워드와 한글의 조판 차이에서 생기는 변화는 감지 대상이 아니므로 미리보기와 실제 워드 화면에서 한 번 더 확인해 주세요."
           }
         },
         {
           "@type": "Question",
-          "name": "어떤 항목이 누락되거나 단순화되나요?",
+          "name": "표의 병합 셀과 이미지도 그대로 들어가나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "변환 요약 카드에 변환된 문단·표·이미지 수와 함께 누락·단순화된 항목의 건수와 사유를 표시합니다. 0건으로 표시되는 것은 도구가 감지한 항목 기준이며, 감지하지 못한 서식·배치·줄바꿈 차이가 있을 수 있으므로 제출 전에 확인해 주세요. 예: 연결된 이미지 데이터를 찾을 수 없는 이미지, 워드에 넣을 수 없는 이미지 형식(WMF 등), 도형·차트, 글상자(안 글자는 별도 문단으로 이동), 수식(스크립트 글자로 단순화), 각주·미주(본문 안 괄호 글자로 단순화), 머리말·꼬리말, 다단(한 단으로 단순화)."
+            "text": "네. .hwpx 표는 행·열 구조를 유지하며 가로 병합(gridSpan)과 세로 병합(vMerge)을 워드 표의 병합 셀로 옮기고, PNG·JPG·GIF·BMP 이미지는 문서 안에 실제로 넣습니다(문서에 연결된 이미지 데이터가 있는 경우). 구형 .hwp의 기본 표와 그림도 같은 방식으로 옮기지만 복잡한 표는 단순화될 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "암호가 걸린 문서나 배포용 문서는 왜 안 되나요?",
+          "name": "암호가 걸린 문서나 배포용 문서는 왜 변환되지 않나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "비밀번호로 잠긴 문서는 본문 스트림이 암호화되어 있고, 배포용(보안) 문서는 본문이 암호화된 ViewText 스트림에 들어 있어 브라우저 안에서 해독할 수 없습니다. 한글에서 암호를 해제하거나 “배포용 문서 해제”로 저장한 뒤 다시 시도해 주세요."
+            "text": "비밀번호로 잠긴 문서는 본문 스트림이 암호화되어 있고, 배포용(보안) 문서는 암호화된 별도 스트림에 본문이 들어 있어 브라우저 안에서 해독할 수 없습니다. 한글에서 암호를 해제하거나 ‘배포용 문서 해제’로 저장한 뒤 다시 시도해 주세요."
           }
         },
         {
           "@type": "Question",
-          "name": "표와 병합 셀, 이미지도 유지되나요?",
+          "name": "워드에서 열어 보니 글꼴이 원본과 달라 보입니다.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. .hwpx의 표는 행·열 구조와 가로 병합(colSpan)·세로 병합(rowSpan) 셀을 워드 표의 병합 셀(gridSpan·vMerge)로 옮기고, PNG·JPG·GIF·BMP 이미지는 문서 안에 실제로 넣습니다(연결된 BinData가 있는 경우). .hwp의 기본 표와 그림도 같은 방식으로 옮깁니다."
+            "text": "한글 문서에 쓰인 글꼴(함초롬 등)은 라이선스 문제와 용량 때문에 문서에 넣지 않고, 보는 프로그램의 기본 글꼴로 표시합니다. 글자가 깨지지는 않으며, 글꼴 모양이 꼭 같아야 한다면 워드에서 해당 글꼴을 설치해 적용해 주세요."
           }
         },
         {
           "@type": "Question",
-          "name": "한글이 깨지지 않나요? 글꼴은 어떻게 되나요?",
+          "name": "‘⬇ .docx 다운로드’를 누르면 파일이 어디에 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "텍스트는 유니코드 그대로 옮겨지므로 글자가 깨지지 않습니다. 다만 한글 문서에 쓰인 글꼴(함초롬 등)을 문서에 넣지 않고 보기 프로그램의 글꼴(맑은 고딕 등)로 표시하므로, 글꼴 모양은 원본과 조금 달라 보일 수 있습니다."
+            "text": "브라우저의 다운로드 폴더에 원본 이름 뒤 .docx가 붙어 저장됩니다. 결과 카드의 ‘⬇ .docx 다시 다운로드’로 다시 받을 수 있고, 저장 이름은 원본 파일 이름을 따릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰(휴대폰)에서도 되나요? 카카오톡으로 받은 한글 파일도 변환할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아이폰 Safari에서도 문서 변환은 휴대폰 안에서 마칩니다. 카카오톡·메일로 받은 .hwp/.hwpx는 ‘다른 앱으로 저장’이나 ‘파일’ 앱에 먼저 넣어 두고, 파일 선택 창에서 ‘파일 앱’을 택해 불러오세요. ‘⬇ .docx 다운로드’를 누르면 ‘파일’ 앱의 다운로드 폴더에 저장되고, 거기서 워드 앱으로 열 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "변환한 .docx로 다시 편집하다가 서식이 깨졌어요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한글과 워드는 표 너비·문단 간격을 계산하는 방식이 달라, 변환본을 워드에서 고치면 레이아웃이 조금씩 흔들릴 수 있습니다. 서식이 복잡한 문서는 변환 후 워드에서 한 번 정리하고, 원본 한글 파일은 그대로 보관해 두는 것이 안전합니다."
           }
         },
         {
@@ -3925,31 +3991,7 @@ canvas, img { max-width: 100%; }
           "name": "한컴·마이크로소프트 공식 도구인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101 OWPML)를 바탕으로 만든 독립 도구이며, 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없습니다. 한글·HWP·HWPX·워드·DOCX는 각 사의 상표입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "설치나 회원가입이 필요한가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "아니요. 웹페이지에서 바로 사용합니다. 파일은 브라우저 안에서만 처리되고 수집·저장되지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "변환 결과가 이상하거나 필요한 기능이 있으면요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "원본 문서는 보내지 마시고, 어떤 부분이 어떻게 바뀌었는지만 j2doc@naver.com으로 알려 주세요. 개선에 참고하겠습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "네. 아이폰 Safari에서도 브라우저 안에서만 변환됩니다. ① 파일 선택: ‘파일 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone)을 골라 .hwp/.hwpx 파일을 불러옵니다. ② 결과 저장: ‘⬇ .docx 다운로드’를 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요."
+            "text": "아니요. 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101 OWPML)를 바탕으로 만든 독립 도구이며, 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없으며 공식 앱도 아닙니다. 한글·HWP·HWPX·워드·DOCX는 각 사의 상표입니다."
           }
         }
       ]
@@ -3966,7 +4008,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3984,7 +4026,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -4026,6 +4068,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -4114,35 +4157,53 @@ canvas, img { max-width: 100%; }
     <div class="wrap">
       <div class="tool-article">
 
-        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+                <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
           <section aria-labelledby="sec-howto">
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
-              <li>변환할 한글 문서(<b>.hwpx</b> 신형 · <b>.hwp</b> 구형 5.0)를 드롭존에 끌어다 놓거나 클릭해서 선택합니다. 아래 샘플 버튼으로 바로 시험해 볼 수도 있습니다.</li>
-              <li>제목·본문·표·이미지를 워드(.docx)가 여는 OOXML로 이 브라우저 안에서 변환합니다. .hwpx는 제목 스타일·굵은 글씨·기울임·밑줄·글자색·글자 크기·표 병합 셀·이미지까지 유지합니다.</li>
-              <li><b>변환 요약</b>에서 변환된 문단·표·이미지 수와 <b>누락·단순화된 항목</b>(건수·사유)을 확인합니다. 미리보기로 결과를 눈으로 먼저 봅니다. ‘감지된 미지원 항목은 없습니다’라고 표시되어도 원본과 줄바꿈·배치·서식은 다를 수 있으므로 제출 전에 워드에서 한 번 확인합니다.</li>
-              <li><b>‘⬇ .docx 다운로드’</b>를 눌러 저장한 뒤 워드·한컴오피스·구글 문서에서 엽니다.</li>
+              <li>변환할 한글 문서(<b>.hwpx</b> 신형 · <b>.hwp</b> 구형 5.0)를 드롭존에 올립니다. 아래 샘플 버튼으로 두 형식을 바로 시험해 볼 수도 있습니다.</li>
+              <li>파일을 고르면 곧바로 변환이 시작되어 제목·본문·표·이미지를 워드(.docx)가 읽는 OOXML로 이 브라우저 안에서 옮깁니다. .hwpx는 제목 스타일·굵게·기울임·밑줄·글자색·크기·표 병합 셀·이미지까지 유지합니다.</li>
+              <li><b>변환 요약 카드</b>에서 변환된 문단·표·이미지 수와 <b>누락·단순화된 항목</b>(건수와 사유)을 확인하고, 옆의 미리보기로 결과를 눈으로 먼저 봅니다.</li>
+              <li>미리보기는 앞부분 일부만 보여 주므로, 제출 전에는 실제 파일을 열어 확인합니다. <b>‘⬇ .docx 다운로드’</b>를 누르면 저장이 시작되고 결과 카드의 ‘⬇ .docx 다시 다운로드’로 다시 받을 수 있습니다.</li>
+              <li>받은 .docx를 워드·한컴오피스·구글 문서에서 열어 표와 이미지가 제자리에 있는지 확인합니다. 감지된 미지원 항목이 0건이어도 줄바꿈·여백은 원본과 다를 수 있습니다.</li>
+              <li>한글 문서를 AI에 넣을 목적으로만 쓴다면 워드 대신 ‘HWPX → Markdown 변환기’가 더 가볍고, 반대로 한글에서 표 데이터만 필요하면 CSV 복구 도구로 옮길 수 있습니다.</li>
             </ol>
-            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+            <div class="howto-check">
+              <h3><span aria-hidden="true">✔</span>받은 .docx를 열어 확인할 것</h3>
+              <ul class="check-list">
+                <li>워드나 한컴오피스에서 파일이 오류 없이 열리는지, 문서 제목과 첫 문단이 원본과 같은지 봅니다.</li>
+                <li>변환 요약에 표·이미지 수가 원본과 같은지 확인하고, 표의 가로·세로 병합 셀이 무너지지 않았는지 눈으로 봅니다.</li>
+                <li>글꼴 모양이 원본과 달라 보이는 것은 정상입니다. 한글 문서 글꼴(함초롬 등)을 넣지 않고 보는 프로그램의 기본 글꼴로 표시하기 때문입니다.</li>
+                <li>각주·미주가 본문 안 괄호 글자로, 수식이 스크립트 글자로 바뀐 곳이 있으면 내용이 빠지지 않았는지 확인합니다.</li>
+                <li>구형 .hwp(베타)에서 변환한 문서는 문단 나눔과 표 테두리를 특히 꼼꼼히 보고, 제출 전에 한컴오피스에서도 한 번 열어 봅니다.</li>
+              </ul>
+            </div>
+            <p class="note-text">파일은 이 탭 안에서만 변환되고 브라우저 밖으로 나가지 않습니다. 변환 요약의 ‘감지된 미지원 항목 0건’은 도구가 인식한 항목 기준이며 배치가 100% 같다는 뜻이 아닙니다.</p>
           </section>
           <section aria-labelledby="sec-usecase">
             <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-            <ul class="tip-list">
-              <li>한글(<b>.hwp·.hwpx</b>) 문서를 워드(<b>.docx</b>)로 받아야 할 때 — 기관·업체 제출, 워드 사용자와 공유</li>
-              <li>한글 파일을 <b>워드·구글 문서</b>에서 이어서 편집할 때</li>
-              <li>한글 문서의 <b>본문·표</b>를 워드로 옮겨 다시 꾸밀 때</li>
-              <li>구형 <b>.hwp</b> 파일의 글자를 워드에서 다시 쓰고 싶을 때</li>
-            </ul>
+            <div class="case-grid">
+              <article class="case-card">
+                <span class="case-tag">실제 상황 1 · 기관·업체에 워드 파일로 제출</span>
+                <h3>지원사업 신청서나 사업계획서 .hwpx를 받는 곳이 .docx만 요구할 때</h3>
+                <p>공공기관이나 협력 업체가 ‘한글 파일은 받지 않습니다’라고 할 때, 한글에서 다시 작성하지 않고 이 도구로 .docx를 만들어 냅니다. 제목·표·이미지가 그대로 옮겨지므로 제출 전 워드에서 쪽 나눔과 표 정렬만 확인하고, 요구 양식이 비슷한지 한 번 봅니다.</p>
+              </article>
+              <article class="case-card">
+                <span class="case-tag">실제 상황 2 · 워드 사용자와 이어서 편집</span>
+                <h3>한글에서 쓴 회의록·초안을 워드 사용자가 이어서 고칠 때</h3>
+                <p>팀에 한글을 쓰는 사람과 워드를 쓰는 사람이 섞여 있을 때, 초안을 한글로 받아 .docx로 바꿔 회신하면 상대가 워드에서 바로 주석과 변경 추적을 이어 갈 수 있습니다. 글꼴이 달라 보이는 것은 정상이며, 구형 .hwp일수록 서식 단순화가 더 생기므로 중요한 문서는 .hwpx로 저장한 뒤 변환하는 편이 깔끔합니다.</p>
+              </article>
+            </div>
           </section>
           <section aria-labelledby="sec-care">
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
-              <li><b>상표·제휴 안내</b> — 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101 OWPML)를 바탕으로 만든 독립 도구입니다. 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없으며, 한글·HWP·HWPX·워드·DOCX는 각 사의 상표입니다.</li>
-              <li><b>.hwpx</b> — 본문·제목·표(가로/세로 병합 셀 포함)·이미지(PNG·JPG·GIF·BMP)·글자 모양(굵게·기울임·밑줄·크기·색)을 유지합니다. 글상자 안 글자는 별도 문단으로 옮기고, 수식은 스크립트 글자로, 각주·미주는 본문 안 괄호 글자로 단순화합니다. 도형·차트·머리말·꼬리말·다단은 변환하지 않거나 단순화하며, 이러한 항목은 <b>결과 요약 카드에 정확한 건수와 사유</b>를 표시합니다.</li>
-              <li><b>.hwp(구형 5.0 바이너리) — 베타</b> — 공개 사양에 따라 CFB 복합 파일의 스트림을 직접 파싱해 <b>텍스트·기본 표·그림 위주</b>로 .docx를 만듭니다. 베타 기능이라 복잡한 글상자·다단·수식·세밀한 여백은 단순화될 수 있고, 도구가 감지하지 못한 서식·배치 차이가 있을 수 있습니다. 제출 전에 워드나 한글에서 열어 꼭 확인해 주세요.</li>
-              <li><b>변환할 수 없는 문서</b> — 비밀번호로 잠긴(암호화된) 문서, 배포용(보안) 문서, DRM 문서는 이유를 안내하고 제외합니다. 한글에서 암호·배포용 설정을 해제해 저장한 뒤 다시 시도해 주세요.</li>
-              <li><b>글꼴</b> — 한글 문서에 쓰인 글꼴(함초롬 등)은 문서에 넣지 않고 보기 프로그램의 글꼴(맑은 고딕 등)로 표시하므로 글꼴 모양이 원본과 조금 달라 보일 수 있습니다.</li>
-              <li><b>무손실 보장 아님</b> — 변환 결과가 원본과 100% 같은 레이아웃을 보장하지 않습니다. 중요한 제출 서류는 변환 후 워드에서 한 번 확인해 주세요.</li>
+              <li>상표·제휴 안내 — 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101 OWPML)를 바탕으로 만든 독립 도구입니다. 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없습니다. 한글·HWP·HWPX·워드·DOCX는 각 사의 상표입니다.</li>
+              <li>.hwpx — 본문·제목·표(가로/세로 병합 셀 포함)·이미지(PNG·JPG·GIF·BMP)·글자 모양(굵게·기울임·밑줄·크기·색)을 유지합니다. 글상자 안 글자는 별도 문단으로 옮기고, 수식은 스크립트 글자로, 각주·미주는 본문 안 괄호 글자로 단순화하며, 도형·차트·머리말·꼬리말·다단은 변환하지 않거나 단순화합니다. 이런 항목은 결과 요약 카드에 건수와 사유가 표시됩니다.</li>
+              <li>.hwp(구형 5.0 바이너리) — 베타 — CFB 복합 파일의 스트림을 직접 읽어 텍스트·기본 표·그림 위주로 .docx를 만듭니다. 글상자·다단·수식·세밀한 여백은 단순화될 수 있고, 도구가 감지하지 못한 차이가 있을 수 있으니 제출 전에 워드나 한글에서 꼭 확인하세요.</li>
+              <li>비밀번호로 잠긴(암호화된) 문서, 배포용(보안) 문서, DRM 문서는 이유를 안내하고 제외됩니다. 한글에서 암호·배포용 설정을 해제해 저장한 뒤 다시 시도하세요.</li>
+              <li>글꼴은 문서에 넣지 않고 보는 프로그램의 글꼴로 표시하므로 글꼴 모양이 원본과 조금 달라 보입니다. 쪽 여백과 줄바꿈도 프로그램에 따라 달라질 수 있습니다.</li>
+              <li>변환 결과가 원본과 100% 같은 레이아웃이라는 보장은 없습니다. 서명·도장이 들어간 제출 서류는 변환본으로 내기 전에 한 번 더 대조하세요.</li>
               <li>아이폰 Safari에서도 동작합니다. 파일 선택 → ‘파일 앱’에서 .hwp/.hwpx 선택, 저장 → ‘⬇ .docx 다운로드’ → ‘파일’ 앱의 다운로드 폴더.</li>
             </ul>
           </section>
@@ -4154,61 +4215,57 @@ canvas, img { max-width: 100%; }
             <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
             <div class="faq-list" data-faq>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 올라가나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. 변환은 전부 이 브라우저 안에서 일어납니다. .hwpx(ZIP+XML) 해제와 스트림 압축 해제에는 브라우저 내장 기능(DecompressionStream)을, XML 분석과 DOCX(OOXML) 생성에는 순수 JavaScript만 사용하며, 한 번 방문해 페이지가 캐시된 뒤에는 인터넷 연결을 끊고도 동작합니다. (최초 1회는 온라인 방문이 필요합니다.)</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>.hwp 파일과 .hwpx 파일 중 어느 쪽 변환이 더 정확한가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>.hwpx가 정확합니다. .hwpx는 공개된 XML 압축 형식이라 제목 스타일·글자 모양·병합 셀·이미지까지 구조대로 옮기지만, 구형 .hwp는 바이너리 복합 파일을 직접 해석하는 현재 베타 기능이라 텍스트·기본 표·그림 중심으로 단순화됩니다. 가능하면 한글에서 ‘다른 이름으로 저장 → HWPX’로 저장한 파일을 변환하세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>.hwp(구형) 파일도 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 구형 .hwp(한글 5.0 바이너리, 복합 파일 CFB)는 공개된 형식 문서를 바탕으로 직접 파싱해 텍스트·기본 표·그림 위주로 .docx를 만듭니다. 현재 베타 기능이라 글상자·다단·수식·세밀한 여백은 단순화될 수 있고, 감지하지 못한 서식·배치 차이가 있을 수 있습니다. 비밀번호로 잠긴(암호화된) 문서·배포용(보안) 문서·DRM 문서는 변환할 수 없다는 안내와 함께 제외합니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>변환 요약에 ‘누락·단순화 0건’이 나왔는데도 워드에서 모양이 달라요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>요약의 0건은 도구가 인식한 미지원 항목(도형·차트·글상자·수식·각주·머리말·다단 등)이 없다는 뜻입니다. 글꼴 대체, 줄 간격, 쪽 여백, 표 칸 너비처럼 워드와 한글의 조판 차이에서 생기는 변화는 감지 대상이 아니므로 미리보기와 실제 워드 화면에서 한 번 더 확인해 주세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 항목이 누락되거나 단순화되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>변환 요약 카드에 변환된 문단·표·이미지 수와 함께 누락·단순화된 항목의 건수와 사유를 표시합니다. 0건으로 표시되는 것은 도구가 감지한 항목 기준이며, 감지하지 못한 서식·배치·줄바꿈 차이가 있을 수 있으므로 제출 전에 확인해 주세요. 예: 연결된 이미지 데이터를 찾을 수 없는 이미지, 워드에 넣을 수 없는 이미지 형식(WMF 등), 도형·차트, 글상자(안 글자는 별도 문단으로 이동), 수식(스크립트 글자로 단순화), 각주·미주(본문 안 괄호 글자로 단순화), 머리말·꼬리말, 다단(한 단으로 단순화).</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>표의 병합 셀과 이미지도 그대로 들어가나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. .hwpx 표는 행·열 구조를 유지하며 가로 병합(gridSpan)과 세로 병합(vMerge)을 워드 표의 병합 셀로 옮기고, PNG·JPG·GIF·BMP 이미지는 문서 안에 실제로 넣습니다(문서에 연결된 이미지 데이터가 있는 경우). 구형 .hwp의 기본 표와 그림도 같은 방식으로 옮기지만 복잡한 표는 단순화될 수 있습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 문서나 배포용 문서는 왜 안 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>비밀번호로 잠긴 문서는 본문 스트림이 암호화되어 있고, 배포용(보안) 문서는 본문이 암호화된 ViewText 스트림에 들어 있어 브라우저 안에서 해독할 수 없습니다. 한글에서 암호를 해제하거나 “배포용 문서 해제”로 저장한 뒤 다시 시도해 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 문서나 배포용 문서는 왜 변환되지 않나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>비밀번호로 잠긴 문서는 본문 스트림이 암호화되어 있고, 배포용(보안) 문서는 암호화된 별도 스트림에 본문이 들어 있어 브라우저 안에서 해독할 수 없습니다. 한글에서 암호를 해제하거나 ‘배포용 문서 해제’로 저장한 뒤 다시 시도해 주세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>표와 병합 셀, 이미지도 유지되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. .hwpx의 표는 행·열 구조와 가로 병합(colSpan)·세로 병합(rowSpan) 셀을 워드 표의 병합 셀(gridSpan·vMerge)로 옮기고, PNG·JPG·GIF·BMP 이미지는 문서 안에 실제로 넣습니다(연결된 BinData가 있는 경우). .hwp의 기본 표와 그림도 같은 방식으로 옮깁니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>워드에서 열어 보니 글꼴이 원본과 달라 보입니다.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>한글 문서에 쓰인 글꼴(함초롬 등)은 라이선스 문제와 용량 때문에 문서에 넣지 않고, 보는 프로그램의 기본 글꼴로 표시합니다. 글자가 깨지지는 않으며, 글꼴 모양이 꼭 같아야 한다면 워드에서 해당 글꼴을 설치해 적용해 주세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>한글이 깨지지 않나요? 글꼴은 어떻게 되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>텍스트는 유니코드 그대로 옮겨지므로 글자가 깨지지 않습니다. 다만 한글 문서에 쓰인 글꼴(함초롬 등)을 문서에 넣지 않고 보기 프로그램의 글꼴(맑은 고딕 등)로 표시하므로, 글꼴 모양은 원본과 조금 달라 보일 수 있습니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘⬇ .docx 다운로드’를 누르면 파일이 어디에 저장되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>브라우저의 다운로드 폴더에 원본 이름 뒤 .docx가 붙어 저장됩니다. 결과 카드의 ‘⬇ .docx 다시 다운로드’로 다시 받을 수 있고, 저장 이름은 원본 파일 이름을 따릅니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 카카오톡으로 받은 한글 파일도 변환할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아이폰 Safari에서도 문서 변환은 휴대폰 안에서 마칩니다. 카카오톡·메일로 받은 .hwp/.hwpx는 ‘다른 앱으로 저장’이나 ‘파일’ 앱에 먼저 넣어 두고, 파일 선택 창에서 ‘파일 앱’을 택해 불러오세요. ‘⬇ .docx 다운로드’를 누르면 ‘파일’ 앱의 다운로드 폴더에 저장되고, 거기서 워드 앱으로 열 수 있습니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>변환한 .docx로 다시 편집하다가 서식이 깨졌어요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>한글과 워드는 표 너비·문단 간격을 계산하는 방식이 달라, 변환본을 워드에서 고치면 레이아웃이 조금씩 흔들릴 수 있습니다. 서식이 복잡한 문서는 변환 후 워드에서 한 번 정리하고, 원본 한글 파일은 그대로 보관해 두는 것이 안전합니다.</p></div>
             </details>
             <details class="faq-item">
               <summary><span class="faq-q" aria-hidden="true">Q</span><span>한컴·마이크로소프트 공식 도구인가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101 OWPML)를 바탕으로 만든 독립 도구이며, 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없습니다. 한글·HWP·HWPX·워드·DOCX는 각 사의 상표입니다.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>설치나 회원가입이 필요한가요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. 웹페이지에서 바로 사용합니다. 파일은 브라우저 안에서만 처리되고 수집·저장되지 않습니다.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>변환 결과가 이상하거나 필요한 기능이 있으면요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>원본 문서는 보내지 마시고, 어떤 부분이 어떻게 바뀌었는지만 <a class="link-btn" href="mailto:j2doc@naver.com">j2doc@naver.com</a>으로 알려 주세요. 개선에 참고하겠습니다.</p></div>
-            </details>
-            <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 아이폰 Safari에서도 브라우저 안에서만 변환됩니다. ① 파일 선택: ‘파일 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone)을 골라 .hwp/.hwpx 파일을 불러옵니다. ② 결과 저장: ‘⬇ .docx 다운로드’를 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요.</p></div>
+              <div class="faq-a"><p>아니요. 공개된 형식 문서(한글 문서 파일 형식 5.0 · KS X 6101 OWPML)를 바탕으로 만든 독립 도구이며, 한컴(Hancom)·마이크로소프트(Microsoft)와 제휴·보증 관계가 없으며 공식 앱도 아닙니다. 한글·HWP·HWPX·워드·DOCX는 각 사의 상표입니다.</p></div>
             </details>
             </div>
           </section>
         </div>
 
-        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+<div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
           <section aria-labelledby="sec-related">
             <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
-            <div class="related-grid">              <a class="related-card" href="hwpx-markdown.html">
+            <div class="related-grid"><a class="related-card" href="hwpx-markdown.html">
                 <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/></svg></span>
-                <span><strong>HWPX → Markdown 변환기</strong><small>문서 변환 · 편집</small></span>
-              </a>              <a class="related-card" href="csv-fix.html">
+                <span><strong>HWPX → Markdown 변환기</strong><small>문서 변환 · 편집</small><em class="related-why">워드 대신 AI·노트 앱에 넣을 Markdown이 필요할 때</em></span>
+              </a><a class="related-card" href="pdf-merge.html">
+                <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+                <span><strong>PDF 병합</strong><small>PDF 도구</small><em class="related-why">변환한 워드 문서를 PDF로 저장해 다른 서류와 한 파일로 묶기</em></span>
+              </a><a class="related-card" href="csv-fix.html">
                 <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
-                <span><strong>엑셀 한글 깨짐 CSV 복구</strong><small>문서 변환 · 편집</small></span>
-              </a>              <a class="related-card" href="pdf-edit.html">
-                <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65"/><path d="M20 4v5h-5"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>
-                <span><strong>PDF 페이지 편집</strong><small>문서 변환 · 편집</small></span>
+                <span><strong>엑셀 한글 깨짐 CSV 복구</strong><small>문서 변환 · 편집</small><em class="related-why">한글 표를 CSV로 내보낸 파일의 한글이 엑셀에서 깨졌을 때</em></span>
               </a></div>
           </section>
         </div>
@@ -4218,7 +4275,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4244,7 +4301,7 @@ canvas, img { max-width: 100%; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261231f" defer></script>
-  <script type="module" src="js/hwp-docx.js?v=20261231f"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
+  <script type="module" src="js/hwp-docx.js?v=20270102a"></script>
 </body>
 </html>

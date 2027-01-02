@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/pdf-edit.html">
   <meta property="og:url" content="https://workondevice.com/pdf-edit.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="PDF 페이지 편집 — 순서 변경 · 90° 회전 · 삭제 | WorkOnDevice">
   <meta property="og:description" content="PDF 페이지 썸네일을 보며 순서를 바꾸고 90도씩 회전하거나 필요 없는 페이지를 삭제한 뒤 새 PDF로 저장합니다. 서버 전송 없이 브라우저에서만 처리합니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -785,6 +785,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2292,14 +2332,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2325,7 +2365,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2334,7 +2374,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2357,7 +2397,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2365,7 +2405,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2732,6 +2772,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3874,50 +3924,66 @@ canvas, img { max-width: 100%; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "회전은 저장된 각도로 반영되나요?",
+          "name": "회전 버튼을 여러 번 누르면 각도가 더해지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 페이지의 회전(/Rotate) 값을 누적해 저장하므로 PDF 뷰어나 인쇄에서도 회전된 방향으로 보입니다. 원본 텍스트와 벡터는 그대로 유지됩니다."
+            "text": "네. 누를 때마다 시계 방향으로 90도씩 쌓여 90 → 180 → 270 → 0도 순으로 돌아옵니다. 반대로 돌리고 싶다면 세 번 눌러 270도로 맞추면 됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "페이지를 잘못 삭제했어요.",
+          "name": "페이지를 복제하거나 다른 PDF를 끼워 넣을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "저장하기 전이라면 ‘↶ 처음 상태로’를 누르면 원래 순서·회전·삭제 상태로 돌아갑니다. 원본 파일은 수정되지 않으니 파일을 다시 불러와도 됩니다."
+            "text": "이 도구는 순서 바꾸기·회전·삭제만 다룹니다. 페이지를 더하려면 pdf-merge로 다른 파일을 합친 뒤 이 도구에서 순서를 정리하는 순서로 써 주세요. 같은 페이지를 두 번 넣고 싶어도 복제 버튼은 없습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "페이지를 추가하거나 병합할 수는 없나요?",
+          "name": "저장을 누르기 전에 실수로 지운 페이지를 되살리려면요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "페이지 편집은 순서 변경·회전·삭제만 다룹니다. 여러 PDF를 하나로 합치려면 PDF 병합을, 페이지 순서를 바꾸려면 이 도구를 사용해 주세요."
+            "text": "‘↶ 처음 상태로’를 누르면 파일을 불러온 직후 상태로 순서·회전·삭제가 모두 되돌아갑니다. 특정 삭제만 골라 되돌리는 기능은 없으니, 필요하면 처음 상태로 돌린 뒤 다시 편집하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "파일이 서버로 전송되나요?",
+          "name": "회전한 결과가 다른 뷰어에서 다르게 보일 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 썸네일 렌더링(PDF.js)과 새 PDF 작성(pdf-lib) 모두 사이트에 포함된 로컬 라이브러리로 브라우저 안에서 실행됩니다."
+            "text": "회전은 페이지의 회전 값(/Rotate)으로 저장되므로 대부분의 PDF 뷰어와 인쇄에서 같은 방향으로 보입니다. 다만 아주 오래된 뷰어나 일부 모바일 앱은 회전 값을 무시하는 경우가 있어, 제출 전에 받는 쪽에서 쓰는 뷰어로 한 번 열어 보는 것이 안전합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "암호가 걸린 PDF도 편집되나요?",
+          "name": "‘PDF로 저장 · 다운로드’를 눌렀는데 파일이 안 받아져요.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "비밀번호로 잠긴 PDF는 열 수 없습니다. 비밀번호를 해제한 파일을 사용해 주세요."
+            "text": "이 화면은 결과를 자동으로 저장하지 않습니다. 결과 카드가 나타나면 ‘🔍 크게 확인’으로 확인한 다음 ‘⬇ .pdf 다운로드’를 눌러 주세요. 버튼이 안 보이면 결과 카드까지 스크롤하거나, 화면 아래 ‘다음 단계로 바로 이어가기’가 대신 열려 있는지 확인하세요."
           }
         },
         {
           "@type": "Question",
-          "name": "아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?",
+          "name": "아이폰(휴대폰)에서도 되나요? 순서 바꾸기는 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 아이폰 Safari에서도 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘PDF 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone·다운로드)을 골라 PDF를 불러옵니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. (기기 설정에 따라 저장 위치를 묻는 창이 뜰 수 있습니다) ③ 카카오톡·메일로 받은 PDF는 먼저 ‘파일’ 앱에 저장한 뒤 선택하면 편합니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요."
+            "text": "아이폰 Safari에서도 썸네일 편집이 휴대폰 안에서 돌아갑니다. ‘파일 앱’에서 PDF를 불러온 다음, 카드의 ← → 화살표를 탭하거나 손잡이 ⋮⋮를 길게 눌러 끌어 순서를 옮기세요. 회전과 삭제도 카드 버튼으로 하고, ‘⬇ .pdf 다운로드’를 탭하면 ‘파일’ 앱 다운로드 폴더에 저장됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암호가 걸린 PDF의 페이지도 편집할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "암호가 걸린 파일은 썸네일을 만들 수 없어 불러오기가 멈춥니다. 뷰어에서 잠금을 푼 사본으로 다시 시도해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "쪽이 아주 많은 PDF도 편집할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "쪽 수 제한은 없지만 불러올 때 모든 쪽의 썸네일을 만들기 때문에 200쪽이 넘는 문서는 준비에 시간이 걸리고 메모리도 많이 씁니다. 필요한 구간만 pdf-split으로 먼저 떼어 낸 뒤 이 도구로 순서를 정리하면 훨씬 가볍습니다."
           }
         }
       ]
@@ -3934,7 +4000,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3952,7 +4018,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3994,6 +4060,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -4092,34 +4159,54 @@ canvas, img { max-width: 100%; }
     <div class="wrap">
       <div class="tool-article">
 
-        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+                <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
           <section aria-labelledby="sec-howto">
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
-              <li>편집할 <b>PDF</b>를 선택하면 페이지마다 썸네일이 나타납니다.</li>
-              <li>카드를 <b>끌어다 놓거나 ← → 버튼</b>으로 페이지 순서를 바꿉니다.</li>
-              <li><b>↻ 90°</b> 버튼으로 페이지를 시계 방향으로 회전하고, <b>✕</b> 버튼으로 필요 없는 페이지를 삭제합니다. (최소 1페이지는 남아야 합니다)</li>
-              <li>저장 파일 이름을 확인하고 <b>‘PDF로 저장 · 다운로드’</b>를 누릅니다. <b>‘↶ 처음 상태로’</b>로 언제든 되돌릴 수 있습니다.</li>
+              <li>편집할 <b>PDF</b>를 드롭존에 올리면 페이지마다 썸네일 카드가 나타납니다.</li>
+              <li>카드를 위아래로 끌거나 카드의 <b>← → 버튼</b>으로 순서를 바꿉니다. 바꾼 순서는 카드 번호와 ‘원본 N쪽’ 표시로 바로 확인됩니다.</li>
+              <li><b>↻ 90°</b>를 누르면 그 페이지가 시계 방향으로 90도 돌아가고, 누를 때마다 90도씩 더해져 네 번 누르면 원래 각도로 돌아옵니다.</li>
+              <li>버릴 페이지는 <b>✕</b>로 지웁니다. 페이지가 하나만 남았을 때는 삭제가 막히고 ‘최소 1페이지는 남아야 합니다’라는 안내가 뜹니다.</li>
+              <li>잘못 바꿨다면 <b>‘↶ 처음 상태로’</b>를 눌러 순서·회전·삭제를 한 번에 되돌립니다. 저장 파일 이름을 확인하고 <b>‘PDF로 저장 · 다운로드’</b>를 누른 다음, 결과 카드의 ‘🔍 크게 확인’으로 확인하고 <b>‘⬇ .pdf 다운로드’</b>로 저장합니다.</li>
+              <li>정리한 문서에 다른 서류를 더하거나 개인정보를 가리려면 결과 카드 아래 이어받기 줄에서 pdf-mask · pdf-watermark · pdf-split을 눌러 이어서 작업하세요.</li>
             </ol>
-            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+            <div class="howto-check">
+              <h3><span aria-hidden="true">✔</span>저장한 PDF에서 확인할 것</h3>
+              <ul class="check-list">
+                <li>‘🔍 크게 확인’에서 페이지 수가 남겨야 할 쪽 수와 같은지, 맨 앞과 맨 뒤 페이지가 의도한 쪽인지 봅니다.</li>
+                <li>회전한 페이지가 뷰어와 인쇄 미리보기에서 원하는 방향으로 서 있는지 확인합니다. 회전은 페이지의 /Rotate 값으로 저장되어 뷰어마다 같은 방향으로 보입니다.</li>
+                <li>삭제하지 않은 쪽의 글자와 표가 그대로 남아 있는지, 글자 검색(Ctrl/⌘+F)이 되는지 확인합니다.</li>
+                <li>쪽 번호가 인쇄된 스캔 문서라면 순서를 바꾼 뒤 인쇄된 번호와 실제 순서가 달라질 수 있으니, 필요한 경우 쪽 번호를 다시 확인합니다.</li>
+                <li>저장된 파일 이름을 다운로드 폴더에서 확인하고, 이름이 겹쳐 ‘(1)’이 붙었다면 원본과 구분해 정리합니다.</li>
+              </ul>
+            </div>
+            <p class="note-text">순서·회전·삭제는 저장하기 전까지 이 탭의 메모리에서만 바뀌며 원본 PDF는 수정되지 않습니다. ‘↶ 처음 상태로’는 저장 전까지 몇 번이든 되돌릴 수 있습니다.</p>
           </section>
           <section aria-labelledby="sec-usecase">
             <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-            <ul class="tip-list">
-              <li>스캔한 문서에서 <b>빈 페이지·잘못 들어간 페이지</b>를 삭제할 때</li>
-              <li>뒤집혀 스캔된 페이지를 <b>90° 회전</b>해 바로 세울 때</li>
-              <li>계약서 부속 서류의 <b>순서를 제출 순서</b>에 맞게 정리할 때</li>
-              <li>여러 페이지 중 <b>필요한 페이지만 남겨</b> 새 PDF로 만들 때</li>
-            </ul>
+            <div class="case-grid">
+              <article class="case-card">
+                <span class="case-tag">실제 상황 1 · 거꾸로 스캔된 서류 바로잡기</span>
+                <h3>가로로 들어간 증빙 스캔을 90도 돌리고 빈 페이지 삭제</h3>
+                <p>스캐너에 종이를 잘못 넣어 한두 쪽이 옆으로 누워 있고, 뒤에 백지가 한 장 더 스캔된 경우가 있습니다. 썸네일에서 뒤집힌 쪽의 ↻ 90°를 눌러 세우고, 빈 쪽은 ✕로 지웁니다. 회전과 삭제가 마음과 다르면 ‘↶ 처음 상태로’로 되돌린 뒤 다시 손보면 됩니다.</p>
+              </article>
+              <article class="case-card">
+                <span class="case-tag">실제 상황 2 · 제출 순서 맞추기</span>
+                <h3>계약서 본문 뒤에 붙어 있던 특약·서명 쪽을 앞으로 옮기기</h3>
+                <p>발급받은 문서에서 서명 쪽이 맨 뒤에 있는데 제출처는 표지 바로 뒤에 두라고 요구할 때, 카드를 끌어 원하는 자리로 옮깁니다. 페이지를 새로 만들거나 다른 PDF를 끼워 넣는 기능은 없으므로, 다른 서류를 합쳐야 하면 이 도구로 순서를 정리한 뒤 pdf-merge로 넘깁니다.</p>
+              </article>
+            </div>
           </section>
           <section aria-labelledby="sec-care">
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
-              <li><b>상표 안내</b> — Adobe·Acrobat·PDF는 Adobe Systems Incorporated의 상표 또는 등록상표입니다. 이 도구는 Adobe와 제휴·보증 관계가 없는 독립 도구입니다.</li>
-              <li>페이지 회전은 누를 때마다 90°씩 누적되며, 네 번 누르면 원래 각도로 돌아옵니다.</li>
-              <li>최소 1페이지는 남아야 저장할 수 있습니다. 삭제한 페이지는 <b>↶ 처음 상태로</b>로 되돌릴 수 있습니다.</li>
-              <li>페이지 복제·추가·병합은 지원하지 않습니다. 여러 PDF 합치기는 <b>PDF 병합</b>을 이용하세요.</li>
-              <li>원본 PDF는 수정되지 않고 새 파일로 저장됩니다.</li>
+              <li>할 수 있는 일은 순서 바꾸기, 90도 회전, 삭제 세 가지뿐입니다. 페이지 복제·추가·병합, 글자 수정, 여백 자르기는 지원하지 않습니다.</li>
+              <li>최소 1페이지는 남아야 저장할 수 있습니다. 모든 쪽을 지우려 하면 ‘최소 1페이지는 남아야 합니다’ 안내와 함께 마지막 한 쪽이 남습니다.</li>
+              <li>페이지 내용은 원본 그대로 복사되므로 글자·벡터·이미지가 유지되지만, 문서 전체의 책갈피·첨부파일·보안 설정은 새 파일로 옮겨지지 않습니다.</li>
+              <li>페이지 번호가 인쇄된 문서라면 순서를 바꿔도 종이에 찍힌 번호는 그대로입니다. 쪽 번호를 바꾸려면 별도 편집 도구가 필요합니다.</li>
+              <li>결과는 자동으로 내려받지 않고 ‘⬇ .pdf 다운로드’를 눌러야 저장됩니다. 저장 전에 탭을 닫으면 편집 내용이 사라집니다.</li>
+              <li>비밀번호로 잠긴 파일은 목록에 뜨지 않습니다. 잠금 해제된 파일을 준비해 주세요.</li>
+              <li>상표 안내 — Adobe·Acrobat·PDF는 Adobe Systems Incorporated의 상표 또는 등록상표입니다. 이 도구는 Adobe와 제휴·보증 관계가 없는 독립 도구입니다.</li>
             </ul>
           </section>
           <p class="ad-disclosure">이 페이지에는 사이트 운영 비용을 위한 Google AdSense 광고가 자동으로 게재될 수 있으며, 광고 영역은 도구의 파일 선택·처리 영역과 분리되어 있습니다. 광고는 Google이 자동으로 게재하며, 운영자는 선택한 파일이나 입력 내용을 광고에 제공하지 않습니다.</p>
@@ -4130,34 +4217,42 @@ canvas, img { max-width: 100%; }
             <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
             <div class="faq-list" data-faq>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>회전은 저장된 각도로 반영되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 페이지의 회전(/Rotate) 값을 누적해 저장하므로 PDF 뷰어나 인쇄에서도 회전된 방향으로 보입니다. 원본 텍스트와 벡터는 그대로 유지됩니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>회전 버튼을 여러 번 누르면 각도가 더해지나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. 누를 때마다 시계 방향으로 90도씩 쌓여 90 → 180 → 270 → 0도 순으로 돌아옵니다. 반대로 돌리고 싶다면 세 번 눌러 270도로 맞추면 됩니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>페이지를 잘못 삭제했어요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>저장하기 전이라면 <b>‘↶ 처음 상태로’</b>를 누르면 원래 순서·회전·삭제 상태로 돌아갑니다. 원본 파일은 수정되지 않으니 파일을 다시 불러와도 됩니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>페이지를 복제하거나 다른 PDF를 끼워 넣을 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>이 도구는 순서 바꾸기·회전·삭제만 다룹니다. 페이지를 더하려면 pdf-merge로 다른 파일을 합친 뒤 이 도구에서 순서를 정리하는 순서로 써 주세요. 같은 페이지를 두 번 넣고 싶어도 복제 버튼은 없습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>페이지를 추가하거나 병합할 수는 없나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>페이지 편집은 순서 변경·회전·삭제만 다룹니다. 여러 PDF를 하나로 합치려면 <a class="link-btn" href="pdf-merge.html">PDF 병합</a>을, 페이지 순서를 바꾸려면 이 도구를 사용해 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>저장을 누르기 전에 실수로 지운 페이지를 되살리려면요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>‘↶ 처음 상태로’를 누르면 파일을 불러온 직후 상태로 순서·회전·삭제가 모두 되돌아갑니다. 특정 삭제만 골라 되돌리는 기능은 없으니, 필요하면 처음 상태로 돌린 뒤 다시 편집하세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>파일이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. 썸네일 렌더링(PDF.js)과 새 PDF 작성(pdf-lib) 모두 사이트에 포함된 로컬 라이브러리로 브라우저 안에서 실행됩니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>회전한 결과가 다른 뷰어에서 다르게 보일 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>회전은 페이지의 회전 값(/Rotate)으로 저장되므로 대부분의 PDF 뷰어와 인쇄에서 같은 방향으로 보입니다. 다만 아주 오래된 뷰어나 일부 모바일 앱은 회전 값을 무시하는 경우가 있어, 제출 전에 받는 쪽에서 쓰는 뷰어로 한 번 열어 보는 것이 안전합니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 PDF도 편집되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>비밀번호로 잠긴 PDF는 열 수 없습니다. 비밀번호를 해제한 파일을 사용해 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘PDF로 저장 · 다운로드’를 눌렀는데 파일이 안 받아져요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>이 화면은 결과를 자동으로 저장하지 않습니다. 결과 카드가 나타나면 ‘🔍 크게 확인’으로 확인한 다음 ‘⬇ .pdf 다운로드’를 눌러 주세요. 버튼이 안 보이면 결과 카드까지 스크롤하거나, 화면 아래 ‘다음 단계로 바로 이어가기’가 대신 열려 있는지 확인하세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 파일 선택·저장은 어디에서 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 아이폰 Safari에서도 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. ① 파일 선택: ‘PDF 선택’을 누르면 나타나는 메뉴에서 ‘파일 앱’(iCloud Drive·내 iPhone·다운로드)을 골라 PDF를 불러옵니다. ② 결과 저장: 저장을 누르면 Safari가 파일을 내려받아 ‘파일’ 앱의 ‘다운로드’ 폴더에 저장합니다. (기기 설정에 따라 저장 위치를 묻는 창이 뜰 수 있습니다) ③ 카카오톡·메일로 받은 PDF는 먼저 ‘파일’ 앱에 저장한 뒤 선택하면 편합니다. 화면을 닫거나 새로 고치면 처리 중이던 내용은 메모리에서 사라지므로 먼저 저장해 주세요.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 순서 바꾸기는 어떻게 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아이폰 Safari에서도 썸네일 편집이 휴대폰 안에서 돌아갑니다. ‘파일 앱’에서 PDF를 불러온 다음, 카드의 ← → 화살표를 탭하거나 손잡이 ⋮⋮를 길게 눌러 끌어 순서를 옮기세요. 회전과 삭제도 카드 버튼으로 하고, ‘⬇ .pdf 다운로드’를 탭하면 ‘파일’ 앱 다운로드 폴더에 저장됩니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>암호가 걸린 PDF의 페이지도 편집할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>암호가 걸린 파일은 썸네일을 만들 수 없어 불러오기가 멈춥니다. 뷰어에서 잠금을 푼 사본으로 다시 시도해 주세요.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>쪽이 아주 많은 PDF도 편집할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>쪽 수 제한은 없지만 불러올 때 모든 쪽의 썸네일을 만들기 때문에 200쪽이 넘는 문서는 준비에 시간이 걸리고 메모리도 많이 씁니다. 필요한 구간만 pdf-split으로 먼저 떼어 낸 뒤 이 도구로 순서를 정리하면 훨씬 가볍습니다.</p></div>
             </details>
             </div>
           </section>
         </div>
 
-        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+<div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
           <aside class="ext-banner" id="sec-ext" aria-labelledby="sec-ext-title">
             <span class="ext-banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M13 11 9.5 15h2.4L10.8 18 14.5 14h-2.4l.9-3Z"/></svg></span>
             <div class="ext-banner-body">
@@ -4170,13 +4265,13 @@ canvas, img { max-width: 100%; }
             <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
             <div class="related-grid"><a class="related-card" href="pdf-merge.html">
                 <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
-                <span><strong>PDF 병합</strong><small>PDF 도구</small></span>
+                <span><strong>PDF 병합</strong><small>PDF 도구</small><em class="related-why">순서를 정리한 문서에 다른 제출 서류를 이어 붙이기</em></span>
+              </a><a class="related-card" href="pdf-split.html">
+                <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8 11.5h8" stroke-dasharray="1.8 1.8"/><path d="m10.5 15 2 2 2-2"/><path d="M12.5 17v2.2"/></svg></span>
+                <span><strong>PDF 페이지 분할 · 추출</strong><small>PDF 도구</small><em class="related-why">편집할 구간만 먼저 떼어 내 문서를 가볍게 만들기</em></span>
               </a><a class="related-card" href="pdf-mask.html">
                 <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><rect x="8" y="13" width="8" height="3.6" rx="0.6" fill="currentColor" stroke="none"/><path d="M8.5 10h7"/></svg></span>
-                <span><strong>PDF 개인정보 영구 마스킹</strong><small>PDF 도구</small></span>
-              </a><a class="related-card" href="pdf-watermark.html">
-                <span class="tool-ico red"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M8.2 17.6 15.8 10"/><path d="M8.2 13.4 10.8 10.8"/></svg></span>
-                <span><strong>PDF 제출용 한글 워터마크</strong><small>PDF 도구</small></span>
+                <span><strong>PDF 개인정보 영구 마스킹</strong><small>PDF 도구</small><em class="related-why">순서를 맞춘 뒤 개인정보 가리기로 마무리</em></span>
               </a></div>
           </section>
         </div>
@@ -4186,7 +4281,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4212,7 +4307,7 @@ canvas, img { max-width: 100%; }
     </div>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261231f" defer></script>
-  <script type="module" src="js/pdf-pageedit.js?v=20261231f"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
+  <script type="module" src="js/pdf-pageedit.js?v=20270102a"></script>
 </body>
 </html>

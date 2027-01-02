@@ -8,23 +8,23 @@
   <link rel="canonical" href="https://workondevice.com/text-diff.html">
   <meta property="og:url" content="https://workondevice.com/text-diff.html">
   <meta name="theme-color" content="#2563eb">
-  <link rel="manifest" href="manifest.webmanifest?v=20261231f">
+  <link rel="manifest" href="manifest.webmanifest?v=20270102a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="WorkOnDevice">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261231f">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20270102a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorkOnDevice">
   <meta property="og:title" content="텍스트 · JSON 비교(Diff) &amp; 정리 — 줄 단위 비교 | WorkOnDevice">
   <meta property="og:description" content="두 텍스트나 JSON을 줄 단위로 비교해 추가·삭제된 부분을 색으로 보여 주고, JSON은 유효성 검사와 키 정렬로 정리합니다. 입력한 내용은 서버로 전송되지 않습니다.">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261231f">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20270102a">
   <script>(function(){var c='system',t=null;try{t=localStorage.getItem('wod:theme');}catch(e){}if(t==='dark'||t==='light'){c=t;}var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.themeChoice=c;document.documentElement.dataset.theme=d?'dark':'light';})();</script>
-  <script>(function(){var v='20261231f',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
+  <script>(function(){var v='20270102a',bad=false;window.addEventListener('error',function(e){if(e&&e.target&&(e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'))bad=true;},true);function chk(){if(bad||window.__WOD_JS_VERSION===v)return;try{if(sessionStorage.getItem('wod:stale-reload')===v)return;sessionStorage.setItem('wod:stale-reload',v);}catch(e){}var p=[];try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}));}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}Promise.all(p).then(function(){location.reload();},function(){location.reload();});}if(document.readyState==='complete')setTimeout(chk,0);else window.addEventListener('load',function(){setTimeout(chk,0);});})();</script>
   <style id="wod-styles">
-/*! WorkOnDevice styles v20261231f — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
+/*! WorkOnDevice styles v20270102a — 이 파일은 배포 시 20개 HTML(index·about·contact·privacy·404·도구 15종)의
     <style id="wod-styles"> 안에 그대로 인라인됩니다. 외부 CSS를 render-blocking으로 기다리지 않아
     첫 레이아웃이 완성된 상태로 그려지고, 스타일 적용 전 레이아웃이 뒤늦게 바뀌는 CLS(레이아웃 흔들림)를 막습니다.
     (원본 파일은 이 assets/styles.css 하나이며, 수정 후 각 HTML의 인라인 블록도 함께 갱신합니다.)
@@ -785,6 +785,46 @@ a { color: inherit; }
 .related-card .tool-ico { width: 36px; height: 36px; border-radius: 10px; }
 .related-card strong { display: block; font-size: 13.5px; font-weight: 800; color: #0b1a3a; line-height: 1.35; }
 .related-card small { display: block; font-size: 11.6px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+/* =========================================================================
+   20270102a — 도구 페이지 고유 콘텐츠: 실제 상황 카드 · 결과 확인 목록 · 관련 도구 연결 이유
+   ========================================================================= */
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.case-card {
+  background: #f8fafd;
+  border: 1px solid #e3ebf6;
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  padding: 15px 16px 14px;
+}
+.case-card .case-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--brand-dark);
+}
+.case-card h3 { font-size: 15px; font-weight: 800; color: #0b1a3a; line-height: 1.45; margin: 0 0 6px; }
+.case-card p { font-size: 13.5px; line-height: 1.7; color: #334155; margin: 0; }
+.howto-check {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: #f8fafd;
+}
+.howto-check h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #0b1a3a; margin: 0 0 8px; }
+.howto-check h3 span { color: var(--brand-dark); }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.check-list li { position: relative; padding-left: 22px; font-size: 13.5px; line-height: 1.65; color: #334155; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; color: var(--brand-dark); font-weight: 900; font-size: 12.5px; }
+.check-list li b { color: #0f172a; font-weight: 800; }
+.related-card .related-why { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; font-weight: 600; font-style: normal; color: var(--muted); }
+@media (max-width: 720px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
 
 /* =========================================================================
    크롬 확장프로그램 — 홈 설치 카드 · PDF 도구 페이지 배너
@@ -2292,14 +2332,14 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 4px;
+  padding: 6px 12px 2px; /* 20270102a: 하단 라이선스 안내 1줄 추가 수납 */
 }
 
 .side-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 29px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) */
+  min-height: 28px; /* 20261231f: 도구 15종을 1440×900 한 화면에 수납 (31 → 29px) · 20270102a: 하단 안내 4줄 수납 위해 28px */
   padding: 4px 10px;
   border-radius: 9px;
   color: #3b4a60;
@@ -2325,7 +2365,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
   gap: 9px;
 }
 .side-home { margin-bottom: 0; }
-.side-about { margin-bottom: 8px; }
+.side-about { margin-bottom: 6px; }
 .side-home svg,
 .side-about svg { flex: none; color: var(--brand-dark); }
 .side-home:hover, .side-about:hover { color: #0f172a; }
@@ -2334,7 +2374,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 .side-home[aria-current="page"] svg, .side-about[aria-current="page"] svg { color: #ffffff; }
 
 .side-group {
-  padding: 4px 0 2px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px */
+  padding: 3px 0 1px; /* 20261231f: 15종 수납을 위해 그룹 위 여백 6 → 4px · 20270102a: 하단 안내 4줄 수납 */
   border-top: 1px solid #edf1f7;
 }
 /* 대분류 머리글: 하위 도구 링크보다 크고 굵은 글씨 + 통일된 무채색 둥근 배경 바(색 점·파스텔 없음) */
@@ -2357,7 +2397,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 
 .side-foot {
   margin-top: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2365,7 +2405,7 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 }
 .side-foot a {
   display: block;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 8px;
   color: #475569;
   font-size: 12.5px;
@@ -2732,6 +2772,16 @@ input[type="checkbox"] { accent-color: var(--brand); width: 16px; height: 16px; 
 :root[data-theme="dark"] .related-card { background: var(--surface-2); border-color: var(--line); }
 :root[data-theme="dark"] .related-card:hover { border-color: #5b87d6; background: #22324e; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 :root[data-theme="dark"] .related-card strong { color: var(--ink-strong); }
+:root[data-theme="dark"] .case-card { background: var(--surface-2); border-color: var(--line-soft); border-left-color: #60a5fa; }
+:root[data-theme="dark"] .case-card .case-tag { color: #93c5fd; }
+:root[data-theme="dark"] .case-card h3, :root[data-theme="dark"] .howto-check h3 { color: var(--ink-strong); }
+:root[data-theme="dark"] .howto-check h3 span { color: #93c5fd; }
+:root[data-theme="dark"] .case-card p, :root[data-theme="dark"] .check-list li { color: var(--ink-2); }
+:root[data-theme="dark"] .howto-check { background: var(--surface-2); border-color: var(--line-strong); }
+:root[data-theme="dark"] .check-list li b { color: var(--ink-strong); }
+:root[data-theme="dark"] .check-list li::before { color: #93c5fd; }
+:root[data-theme="dark"] .related-card .related-why { color: #94a3b8; }
+
 
 /* ---- 공통 UI — 카드 · 버튼 · 입력 ---- */
 
@@ -3874,50 +3924,66 @@ canvas, img { max-width: 100%; }
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "어떤 방식으로 비교하나요?",
+          "name": "줄 하나를 고쳤는데 삭제와 추가가 여러 줄씩 나와요.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "두 텍스트를 줄 단위로 나눠 최장 공통 부분(LCS)을 기준으로 비교합니다. 같은 줄은 그대로, 한쪽에만 있는 줄은 추가(+) · 삭제(−)로 표시하고 줄 번호를 함께 보여 줍니다."
+            "text": "이 도구는 줄 단위로만 비교하므로, 한 줄을 나눠 쓰거나 합치면 그 뒤의 줄들이 밀려 모두 다른 줄로 인식될 수 있습니다. 또 윈도우(CRLF)와 맥·리눅스(LF) 문서가 섞이면 줄바꿈 문자 차이 때문에 전체가 다르게 보일 수 있으니, 두 문서의 줄바꿈 방식을 먼저 맞춰 보세요."
           }
         },
         {
           "@type": "Question",
-          "name": "JSON 비교는 어떻게 하나요?",
+          "name": "JSON 모드에서 문법 오류가 있다고 나옵니다.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "JSON 모드에서는 두 입력의 문법을 먼저 검증합니다. 문법 오류가 있으면 어느 쪽인지와 오류 메시지를 알려 주고, 둘 다 유효하면 2칸 들여쓰기로 정리한 JSON을 줄 단위로 비교합니다. ‘JSON 키 정렬 후 비교’를 켜면 키 순서가 달라도 같은 내용으로 인식합니다."
+            "text": "입력하는 동안 실시간으로 JSON 문법을 검사해 어느 쪽 입력에 오류가 있는지와 메시지를 보여 줍니다. 흔한 원인은 마지막 쉼표, 큰따옴표 대신 작은따옴표, 주석, 키 이름을 감싸지 않은 경우입니다. 오류를 고치면 상태가 ‘유효한 JSON’으로 바뀝니다."
           }
         },
         {
           "@type": "Question",
-          "name": "‘JSON 정리’ 버튼은 무엇을 하나요?",
+          "name": "‘JSON 키 정렬 후 비교’는 실제로 무엇을 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "입력한 JSON을 검증한 뒤 객체의 키를 알파벳순으로 재배치하고 2칸 들여쓰기로 정리합니다. 배열의 순서는 그대로 둡니다. 정리한 결과는 해당 입력칸에 바로 반영됩니다."
+            "text": "비교하기 전에 두 JSON의 객체 키를 알파벳순으로 재배치해 줄 순서를 맞춥니다. 그래서 {\"b\":1,\"a\":2}와 {\"a\":2,\"b\":1}은 같은 내용으로 판정됩니다. 배열 안의 순서는 의미가 있을 수 있으므로 정렬하지 않습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "입력한 내용이 서버로 전송되나요?",
+          "name": "‘JSON 정리’를 누르면 원본 입력칸이 바뀌나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 비교와 JSON 처리는 모두 이 브라우저 탭 안에서만 실행되며 입력한 내용은 어디에도 저장·전송되지 않습니다."
+            "text": "네. ‘JSON 정리’는 해당 입력칸의 JSON을 검증한 뒤 키를 정렬하고 2칸 들여쓰기로 다시 씁니다. 원본을 남기고 싶다면 정리 전에 내용을 다른 곳에 복사해 두세요."
           }
         },
         {
           "@type": "Question",
-          "name": "줄이 아주 많은 문서도 비교할 수 있나요?",
+          "name": "큰 정수가 있는 JSON은 왜 정밀도 안내가 뜨나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 앞뒤가 같은 부분을 먼저 잘라내고 달라진 가운데 부분만 비교하므로 긴 문서도 빠르게 처리합니다. 비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다."
+            "text": "자바스크립트의 기본 숫자(JSON.parse)는 9,007,199,254,740,991을 넘는 정수를 64비트 실수로 바꾸면서 끝자리를 반올림해 서로 다른 값을 같게 만들 수 있습니다. 이 도구는 숫자를 실수로 바꾸지 않고 원문 그대로 다뤄 정확히 비교하지만, 입력에 그런 정수가 있으면 다른 프로그램에서 다시 열 때 값이 바뀔 수 있어 안내를 띄웁니다. 예를 들어 {\"id\":9007199254740992}와 {\"id\":9007199254740993}은 이 도구에서 서로 다른 값으로 판정됩니다."
           }
         },
         {
           "@type": "Question",
-          "name": "아주 큰 정수(예: 9007199254740992와 9007199254740993)도 정확히 비교되나요?",
+          "name": "결과가 2,500줄을 넘는데 뒤쪽 차이도 보고 싶어요.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 일반 JavaScript의 JSON.parse()는 Number.MAX_SAFE_INTEGER(9,007,199,254,740,991)를 넘는 정수를 IEEE-754 배정밀도 숫자로 바꾸면서 반올림해, 9007199254740992와 9007199254740993을 같은 값으로 만들어 버립니다. 이 도구는 숫자를 숫자로 변환하지 않고 원문 토큰 그대로 보존하는 자체 JSON 파서로 문법 검증·키 정렬·줄 비교를 하므로 두 값이 다르다고 정확히 판정합니다. 입력에 안전 정수 범위를 넘는 정수가 있으면 정밀도 안내 문구를 함께 표시합니다."
+            "text": "화면에는 앞부분 2,500줄만 그리지만 요약에는 전체 추가·삭제 줄 수가 계산됩니다. 뒤쪽을 자세히 보려면 문서를 반으로 나눠 각각 비교하거나, 달라진 구간만 잘라 두 개의 작은 텍스트로 비교하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰(휴대폰)에서도 되나요? 긴 글을 붙여넣을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아이폰 Safari에서도 비교는 휴대폰 안에서만 이뤄집니다. 두 칸에 각각 길게 눌러 붙여넣고 ‘비교하기’를 탭하면 줄 번호가 붙은 결과가 스크롤로 펼쳐집니다. 작은 화면에서는 긴 문서를 보기 힘드니 꼭 필요한 부분만 잘라 비교하는 편이 빠릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "두 텍스트가 같은지 다른지만 알고 싶어요.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "‘비교하기’를 누르면 결과 아래에 “두 내용이 같습니다” 또는 “차이가 있습니다 — 추가 N줄 · 삭제 N줄” 판정이 표시됩니다. 줄이 하나도 다르지 않으면 ‘같습니다’로 나오므로, 그 문구만 확인하면 됩니다."
           }
         }
       ]
@@ -3934,7 +4000,7 @@ canvas, img { max-width: 100%; }
   <header class="site-header">
     <div class="site-header-inner">
       <a class="logo" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="42" height="42" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="42" height="42" decoding="async"></span>
         <span class="logo-text"><strong>WorkOnDevice</strong><small>On-device tools</small></span>
       </a>
       <span class="header-slogan"><span class="slogan-line">파일은 어디에도 올리지 않고,</span> <span class="slogan-line">작업은 이 기기에서만</span></span>
@@ -3952,7 +4018,7 @@ canvas, img { max-width: 100%; }
   <aside class="sidebar" id="site-sidebar" aria-label="도구 메뉴">
     <div class="sidebar-head">
       <a class="sidebar-brand" href="/" aria-label="WorkOnDevice 홈">
-        <span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="36" height="36" decoding="async"></span>
+        <span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="36" height="36" decoding="async"></span>
         <strong>WorkOnDevice</strong>
       </a>
       <button type="button" class="sidebar-close" id="sidebar-close" aria-label="메뉴 닫기">✕</button>
@@ -3994,6 +4060,7 @@ canvas, img { max-width: 100%; }
       <a href="/#extensions">크롬 확장프로그램</a>
       <a href="contact.html">문의</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="third-party-licenses.html">오픈소스·제3자 라이선스</a>
     </div>
   </aside>
   <!-- SIDEBAR:END -->
@@ -4091,34 +4158,52 @@ canvas, img { max-width: 100%; }
     <div class="wrap">
       <div class="tool-article">
 
-        <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+                <div class="tool-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
           <section aria-labelledby="sec-howto">
             <h2 id="sec-howto"><span class="h-ico" aria-hidden="true">🧭</span>사용 방법</h2>
             <ol class="guide-steps">
-              <li><b>원본(A)</b>과 <b>변경 후(B)</b> 입력칸에 비교할 두 텍스트를 붙여 넣습니다. 위쪽에서 <b>‘텍스트 비교’</b> 또는 <b>‘JSON 비교 · 정리’</b> 모드를 고릅니다.</li>
-              <li><b>‘비교하기’</b>(또는 Ctrl/⌘ + Enter)를 누르면 줄 단위로 비교해 <b>추가된 줄(+)</b>은 초록색, <b>삭제된 줄(−)</b>은 빨간색으로 표시합니다.</li>
-              <li><b>JSON 모드</b>에서는 입력하는 즉시 문법을 검사하고, <b>‘JSON 정리’</b> 버튼으로 키를 알파벳순으로 정렬한 2칸 들여쓰기 JSON으로 바꿀 수 있습니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같다고 판별합니다.</li>
-              <li>JSON 모드는 숫자 원문을 그대로 보존합니다. <code>{"id":9007199254740992}</code>와 <code>{"id":9007199254740993}</code>처럼 <b>9,007,199,254,740,991을 넘는 큰 정수</b>도 서로 다른 값으로 정확히 판별하고, 큰 정수가 있으면 정밀도 안내를 함께 보여 줍니다.</li>
+              <li>위쪽에서 <b>‘텍스트 비교’</b> 또는 <b>‘JSON 비교 · 정리’</b> 모드를 고릅니다. 텍스트 비교는 일반 글·코드의 줄 단위 비교, JSON 모드는 문법 검사와 키 정렬이 더해집니다.</li>
+              <li><b>원본(A)</b>과 <b>변경 후(B)</b> 입력칸에 각각 비교할 내용을 붙여넣습니다. JSON 모드에서는 입력하는 즉시 ‘유효한 JSON’ 또는 오류 위치가 표시됩니다.</li>
+              <li><b>‘비교하기’</b> 또는 Ctrl/⌘+Enter를 누르면 줄 단위로 대조해 추가된 줄은 초록색 +, 삭제된 줄은 빨간색 −, 바뀐 줄은 같은 자리에 나란히 표시하고 줄 번호를 함께 보여 줍니다.</li>
+              <li>JSON 모드에서 <b>‘JSON 정리’</b>를 누르면 객체의 키를 알파벳순으로 정렬하고 2칸 들여쓰기로 다시 씁니다(배열 순서는 유지). <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같은 내용으로 판별합니다.</li>
+              <li>결과 아래 요약에서 추가·삭제·같은 줄 수와 “두 내용이 같습니다” 또는 “차이가 있습니다” 판정을 확인합니다.</li>
             </ol>
-            <p class="note-text">입력한 파일과 내용은 서버로 전송되지 않고 지금 보고 있는 브라우저 탭 안에서만 처리됩니다. 페이지를 새로 고치면 메모리에서 사라집니다.</p>
+            <div class="howto-check">
+              <h3><span aria-hidden="true">✔</span>비교 결과에서 확인할 것</h3>
+              <ul class="check-list">
+                <li>요약의 추가 줄 수와 삭제 줄 수가 예상과 맞는지 봅니다. 실제로는 한 줄만 고쳤는데 추가와 삭제가 여러 줄씩 잡히면 줄바꿈(CRLF/LF)이나 앞뒤 공백 때문에 다른 줄로 본 것입니다.</li>
+                <li>바뀐 줄이 많은 문서는 양쪽을 각각 ‘JSON 정리’ 같은 도구로 먼저 다듬고 다시 비교하면 의미 없는 차이가 줄어듭니다.</li>
+                <li>JSON 모드에서 큰 정수가 들어 있다면 ‘정밀도 안내’가 뜨는지 확인합니다. 9,007,199,254,740,991을 넘는 값은 이 도구가 원문 그대로 비교하므로, 다른 도구로 다시 검증할 때 값이 반올림되지 않도록 주의하세요.</li>
+                <li>“키 정렬 후 비교”를 켠 결과가 ‘같은 내용’으로 나왔다면 키 순서만 달라진 것뿐이니, 실제로 키 순서까지 맞춰야 하는 곳이면 원본 순서를 따로 확인합니다.</li>
+                <li>결과가 2,500줄을 넘는 문서라면 아래에 ‘표시하지 않은 줄 N줄이 더 있습니다’ 안내가 붙는지 봅니다. 화면에 보이는 앞부분만 같다고 판단하지 말고 요약 숫자를 보세요.</li>
+              </ul>
+            </div>
+            <p class="note-text">붙여넣은 두 텍스트는 이 탭의 메모리에서만 비교되며 서버로 전송되거나 저장되지 않습니다. 페이지를 새로 고치면 입력과 결과가 사라집니다.</p>
           </section>
           <section aria-labelledby="sec-usecase">
             <h2 id="sec-usecase"><span class="h-ico" aria-hidden="true">💡</span>이런 때 유용합니다</h2>
-            <ul class="tip-list">
-              <li>수정한 문서·코드의 <b>달라진 줄</b>을 빠르게 찾을 때</li>
-              <li>API 응답 JSON 두 개가 <b>내용이 같은지</b> 비교할 때</li>
-              <li>지저분한 <b>JSON을 정렬·검증</b>해 읽기 좋게 정리할 때</li>
-              <li>계약서 조항의 <b>개정 전·후 문구</b>를 대조할 때</li>
-            </ul>
+            <div class="case-grid">
+              <article class="case-card">
+                <span class="case-tag">실제 상황 1 · 계약서 개정 전후 대조</span>
+                <h3>조항 한두 줄만 바뀐 계약서 초안의 달라진 곳 찾기</h3>
+                <p>개정 전 계약서와 개정 후 계약서를 A와 B에 나란히 붙여넣고 ‘비교하기’를 누르면 바뀐 조항만 빨강·초록으로 드러납니다. 같은 부분이 아주 길어도 앞뒤가 같은 구간은 먼저 잘라내고 달라진 가운데만 비교하므로 긴 문서도 빠르게 처리됩니다. 변경 내용을 상대방에게 설명할 때 줄 번호를 그대로 인용하면 편합니다.</p>
+              </article>
+              <article class="case-card">
+                <span class="case-tag">실제 상황 2 · API 응답 JSON 검증</span>
+                <h3>키 순서만 다른 두 JSON이 같은 내용인지, 값 하나가 바뀌었는지 확인</h3>
+                <p>서버 응답 JSON 두 개를 JSON 모드에 넣고 ‘JSON 키 정렬 후 비교’를 켜면, 키 순서가 달라도 내용이 같으면 ‘두 내용이 같습니다’로 나옵니다. 값이 다르면 2칸 들여쓰기로 정리된 줄 중 달라진 줄만 표시되며, 큰 정수(예: 9007199254740992와 …993)도 반올림 없이 서로 다른 값으로 판별합니다.</p>
+              </article>
+            </div>
           </section>
           <section aria-labelledby="sec-care">
             <h2 id="sec-care"><span class="h-ico" aria-hidden="true">⚠️</span>알아두면 좋은 점</h2>
             <ul class="tip-list caution">
-              <li>비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</li>
-              <li>JSON 모드에서 <b>‘JSON 정리’</b>는 객체의 키를 알파벳순으로 정렬하며 배열의 순서는 유지합니다.</li>
-              <li><b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서만 다른 JSON도 같은 내용으로 판단합니다.</li>
-              <li>일반 <code>JSON.parse()</code>는 <code>Number.MAX_SAFE_INTEGER</code>를 넘는 정수를 반올림해 같은 값으로 오인할 수 있습니다. 이 도구는 숫자 원문 토큰을 보존해 이런 오판을 하지 않으며, 입력에 큰 정수가 있으면 <b>정밀도 안내</b>를 표시합니다.</li>
-              <li>문법 검사만 필요하면 입력하는 즉시 상태가 ‘유효한 JSON’ 또는 ‘JSON 오류’로 표시됩니다. JSON 정리 결과는 입력칸에 반영되며 원본 파일은 바뀌지 않습니다.</li>
+              <li>비교는 줄 단위입니다. 한 줄 안에서 글자 하나만 바뀌어도 그 줄 전체가 삭제(−)와 추가(+)로 표시되므로, 문장 안의 미세한 차이는 두 줄을 눈으로 대조해야 합니다.</li>
+              <li>비교 결과가 2,500줄을 넘으면 화면에는 앞부분 2,500줄만 그립니다. 요약 숫자(추가·삭제·같은 줄)는 전체 기준이므로 그 값을 함께 보세요.</li>
+              <li>LCS 비교 표 크기에 상한(약 4,000,000칸)이 있어, 양쪽이 모두 수천 줄인 문서는 앞뒤 공통 구간을 잘라낸 뒤 남은 부분으로 비교합니다. 그래도 너무 큰 문서는 처리하지 못할 수 있으니 나눠 비교하세요.</li>
+              <li>JSON 모드의 ‘JSON 정리’는 객체 키를 알파벳순으로 정렬하며 배열의 순서는 유지합니다. 숫자는 원문 표기를 그대로 보존하므로 1.0과 1은 다른 토큰으로 남습니다.</li>
+              <li>일반 JSON.parse()는 Number.MAX_SAFE_INTEGER를 넘는 정수를 반올림해 9007199254740992와 9007199254740993을 같다고 볼 수 있지만, 이 도구는 자체 무손실 파서로 원문 토큰을 보존해 다르다고 판정합니다. 큰 정수가 있으면 정밀도 안내가 표시됩니다.</li>
+              <li>CRLF와 LF가 섞인 텍스트는 같은 내용이어도 줄바꿈 문자가 달라 차이로 잡힐 수 있습니다. 결과가 이상하면 두 텍스트의 줄바꿈 방식을 확인하세요.</li>
               <li>입력한 내용은 서버로 전송되지 않으며 페이지를 새로 고치면 사라집니다.</li>
             </ul>
           </section>
@@ -4128,47 +4213,55 @@ canvas, img { max-width: 100%; }
         <div class="tool-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
           <section aria-labelledby="sec-faq">
             <h2 id="sec-faq"><span class="h-ico" aria-hidden="true">❓</span>자주 묻는 질문 (FAQ)</h2>
-  <div class="faq-list" data-faq>
+            <div class="faq-list" data-faq>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>어떤 방식으로 비교하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>두 텍스트를 줄 단위로 나눠 최장 공통 부분(LCS)을 기준으로 비교합니다. 같은 줄은 그대로, 한쪽에만 있는 줄은 <b>추가(+) · 삭제(−)</b>로 표시하고 줄 번호를 함께 보여 줍니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>줄 하나를 고쳤는데 삭제와 추가가 여러 줄씩 나와요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>이 도구는 줄 단위로만 비교하므로, 한 줄을 나눠 쓰거나 합치면 그 뒤의 줄들이 밀려 모두 다른 줄로 인식될 수 있습니다. 또 윈도우(CRLF)와 맥·리눅스(LF) 문서가 섞이면 줄바꿈 문자 차이 때문에 전체가 다르게 보일 수 있으니, 두 문서의 줄바꿈 방식을 먼저 맞춰 보세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>JSON 비교는 어떻게 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>JSON 모드에서는 두 입력의 문법을 먼저 검증합니다. 문법 오류가 있으면 어느 쪽인지와 오류 메시지를 알려 주고, 둘 다 유효하면 2칸 들여쓰기로 정리한 JSON을 줄 단위로 비교합니다. <b>‘JSON 키 정렬 후 비교’</b>를 켜면 키 순서가 달라도 같은 내용으로 인식합니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>JSON 모드에서 문법 오류가 있다고 나옵니다.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>입력하는 동안 실시간으로 JSON 문법을 검사해 어느 쪽 입력에 오류가 있는지와 메시지를 보여 줍니다. 흔한 원인은 마지막 쉼표, 큰따옴표 대신 작은따옴표, 주석, 키 이름을 감싸지 않은 경우입니다. 오류를 고치면 상태가 ‘유효한 JSON’으로 바뀝니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘JSON 정리’ 버튼은 무엇을 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>입력한 JSON을 검증한 뒤 객체의 키를 알파벳순으로 재배치하고 2칸 들여쓰기로 정리합니다. 배열의 순서는 그대로 둡니다. 정리한 결과는 해당 입력칸에 바로 반영됩니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘JSON 키 정렬 후 비교’는 실제로 무엇을 하나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>비교하기 전에 두 JSON의 객체 키를 알파벳순으로 재배치해 줄 순서를 맞춥니다. 그래서 {"b":1,"a":2}와 {"a":2,"b":1}은 같은 내용으로 판정됩니다. 배열 안의 순서는 의미가 있을 수 있으므로 정렬하지 않습니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>입력한 내용이 서버로 전송되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>아니요. 비교와 JSON 처리는 모두 이 브라우저 탭 안에서만 실행되며 입력한 내용은 어디에도 저장·전송되지 않습니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>‘JSON 정리’를 누르면 원본 입력칸이 바뀌나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>네. ‘JSON 정리’는 해당 입력칸의 JSON을 검증한 뒤 키를 정렬하고 2칸 들여쓰기로 다시 씁니다. 원본을 남기고 싶다면 정리 전에 내용을 다른 곳에 복사해 두세요.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>줄이 아주 많은 문서도 비교할 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 앞뒤가 같은 부분을 먼저 잘라내고 달라진 가운데 부분만 비교하므로 긴 문서도 빠르게 처리합니다. 비교 결과가 2,500줄을 넘으면 앞부분만 표시합니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>큰 정수가 있는 JSON은 왜 정밀도 안내가 뜨나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>자바스크립트의 기본 숫자(JSON.parse)는 9,007,199,254,740,991을 넘는 정수를 64비트 실수로 바꾸면서 끝자리를 반올림해 서로 다른 값을 같게 만들 수 있습니다. 이 도구는 숫자를 실수로 바꾸지 않고 원문 그대로 다뤄 정확히 비교하지만, 입력에 그런 정수가 있으면 다른 프로그램에서 다시 열 때 값이 바뀔 수 있어 안내를 띄웁니다. 예를 들어 {"id":9007199254740992}와 {"id":9007199254740993}은 이 도구에서 서로 다른 값으로 판정됩니다.</p></div>
             </details>
             <details class="faq-item">
-              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아주 큰 정수(예: 9007199254740992와 9007199254740993)도 정확히 비교되나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
-              <div class="faq-a"><p>네. 일반 JavaScript의 <code>JSON.parse()</code>는 <code>Number.MAX_SAFE_INTEGER</code>(9,007,199,254,740,991)를 넘는 정수를 IEEE-754 배정밀도 숫자로 바꾸면서 반올림해, <code>9007199254740992</code>와 <code>9007199254740993</code>을 같은 값으로 만들어 버립니다. 이 도구는 숫자를 숫자로 변환하지 않고 <b>원문 토큰 그대로 보존</b>하는 자체 JSON 파서로 문법 검증·키 정렬·줄 비교를 하므로 두 값이 다르다고 정확히 판정합니다. 입력에 안전 정수 범위를 넘는 정수가 있으면 정밀도 안내 문구를 함께 표시합니다.</p></div>
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>결과가 2,500줄을 넘는데 뒤쪽 차이도 보고 싶어요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>화면에는 앞부분 2,500줄만 그리지만 요약에는 전체 추가·삭제 줄 수가 계산됩니다. 뒤쪽을 자세히 보려면 문서를 반으로 나눠 각각 비교하거나, 달라진 구간만 잘라 두 개의 작은 텍스트로 비교하세요.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>아이폰(휴대폰)에서도 되나요? 긴 글을 붙여넣을 수 있나요?</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>아이폰 Safari에서도 비교는 휴대폰 안에서만 이뤄집니다. 두 칸에 각각 길게 눌러 붙여넣고 ‘비교하기’를 탭하면 줄 번호가 붙은 결과가 스크롤로 펼쳐집니다. 작은 화면에서는 긴 문서를 보기 힘드니 꼭 필요한 부분만 잘라 비교하는 편이 빠릅니다.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="faq-q" aria-hidden="true">Q</span><span>두 텍스트가 같은지 다른지만 알고 싶어요.</span><span class="faq-arrow" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>‘비교하기’를 누르면 결과 아래에 “두 내용이 같습니다” 또는 “차이가 있습니다 — 추가 N줄 · 삭제 N줄” 판정이 표시됩니다. 줄이 하나도 다르지 않으면 ‘같습니다’로 나오므로, 그 문구만 확인하면 됩니다.</p></div>
             </details>
             </div>
           </section>
         </div>
 
-        <div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
+<div class="tool-panel" id="panel-related" role="tabpanel" aria-labelledby="tab-related" hidden>
           <section aria-labelledby="sec-related">
             <h2 id="sec-related"><span class="h-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
             <div class="related-grid"><a class="related-card" href="text-clean.html">
-                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
-                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small></span>
+                <span class="tool-ico violet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 10h13"/><path d="M4 15h9"/><path d="M4 20h6"/></svg></span>
+                <span><strong>글자수 세기 · 텍스트 정리</strong><small>이미지 · 텍스트 도구</small><em class="related-why">비교 전에 공백·빈 줄을 먼저 정리해 의미 없는 차이 줄이기</em></span>
               </a><a class="related-card" href="hwpx-markdown.html">
-                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/><path d="m11.5 18.6 3.2-2.2 3.2 2.2"/></svg></span>
-                <span><strong>HWPX → Markdown 변환기</strong><small>문서 변환 · 편집</small></span>
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="m8.5 14 2-4 2 4"/><path d="M8.8 12.8h3.4"/><path d="m15.5 10-1.8 4-1.7-4"/></svg></span>
+                <span><strong>HWPX → Markdown 변환기</strong><small>문서 변환 · 편집</small><em class="related-why">한글 문서 개정 전·후를 각각 Markdown으로 바꿔 비교</em></span>
               </a><a class="related-card" href="csv-fix.html">
-                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
-                <span><strong>엑셀 한글 깨짐 CSV 복구</strong><small>문서 변환 · 편집</small></span>
+                <span class="tool-ico teal"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M9.5 9.5V20"/><path d="m13 14.5 2 2 4-4"/></svg></span>
+                <span><strong>엑셀 한글 깨짐 CSV 복구</strong><small>문서 변환 · 편집</small><em class="related-why">CSV 두 버전을 비교하기 전에 한글 깨짐부터 해결</em></span>
               </a></div>
           </section>
         </div>
@@ -4178,7 +4271,7 @@ canvas, img { max-width: 100%; }
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="f-top">
-        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20261231f" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
+        <div class="f-brand"><span class="logo-mark"><img src="assets/favicon.svg?v=20270102a" alt="" width="24" height="24" decoding="async"></span><strong>WorkOnDevice</strong></div>
         <p class="f-desc">파일을 서버로 보내지 않고 브라우저 안에서만 처리하는 웹 도구 모음</p>
         <nav class="f-links" aria-label="사이트 안내">
           <a href="/#guide">도구별 사용법 · FAQ</a>
@@ -4195,7 +4288,7 @@ canvas, img { max-width: 100%; }
     </div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/site.js?v=20261231f" defer></script>
-  <script type="module" src="js/text-diff.js?v=20261231f"></script>
+  <script src="assets/site.js?v=20270102a" defer></script>
+  <script type="module" src="js/text-diff.js?v=20270102a"></script>
 </body>
 </html>

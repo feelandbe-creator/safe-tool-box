@@ -7,7 +7,7 @@
 // 20261231f: 이 모듈의 버전을 노출합니다. 각 HTML <head>의 인라인 점검 스크립트가
 // 페이지(HTML)의 버전과 비교해, 예전 서비스 워커 캐시가 돌려준 낡은 JS(같은 이름의 구버전 파일)를
 // 감지하면 캐시·서비스 워커를 정리하고 한 번 새로고침합니다.
-window.__WOD_JS_VERSION = '20261231f';
+window.__WOD_JS_VERSION = '20270102a';
 
 const LIB_BASE = new URL('../lib/', import.meta.url).href;
 
